@@ -58,4 +58,35 @@ function home(m){mode=m;$('#nav').innerHTML=['Notlar','Konu testi','Deneme','Kar
 function start(a){run=a.map(q=>({...q,opts:sh(q.o.map((v,k)=>({v,k})))}));i=0;answers=[];flip=false;draw()}
 function draw(){let q=run[i],a=answers[i],exam=mode==='Deneme',cards=mode==='Kartlar',tf=mode==='Doğru-yanlış',fill=mode==='Boşluk doldurma';if(!q)return;let opts=q.opts;if(tf){let v=q.opts[0];opts=[{v:'Doğru',k:v.k===q.a?q.a:-1},{v:'Yanlış',k:v.k!==q.a?q.a:-1}]}app.innerHTML='<div class="card">'+name(q.t)+' · '+(i+1)+'/'+run.length+'<div class="prog"><i style="width:'+((i+1)/run.length*100)+'%"></i></div></div><div class="card"><p class="stem">'+esc(q.q)+(tf?'<br>Önerilen cevap: '+esc(q.opts[0].v):'')+'</p>'+ (cards?'<button class="b" id="flip">Cevabı '+(flip?'gizle':'göster')+'</button>':fill?'<input id="fill" type="search" placeholder="Cevabı yaz"><button class="b" id="check">Kontrol et</button>':opts.map((o,k)=>'<button class="opt '+(a===k?'sel':'')+'" data-o="'+k+'">'+esc(o.v)+'</button>').join(''))+((cards&&flip||!exam&&a!==undefined)?'<div class="exp">'+esc(q.o[q.a])+' — '+esc(q.e)+'</div>':'')+'<div class="src">'+esc(q.src)+'</div></div><button class="b s" id="prev">Önceki</button><button class="b" id="next">'+(i===run.length-1?'Bitir':'Sonraki')+'</button>';document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{let k=+b.dataset.o;answers[i]=k;if(!exam){st[q.id]=opts[k].k===q.a;save()}draw()});if(cards)$('#flip').onclick=()=>{flip=!flip;draw()};if(fill)$('#check').onclick=()=>{let v=$('#fill').value.trim().toLocaleLowerCase('tr');st[q.id]=v===q.o[q.a].toLocaleLowerCase('tr');answers[i]=0;save();draw()};$('#prev').onclick=()=>{if(i>0)i--;flip=false;draw()};$('#next').onclick=()=>{if(i<run.length-1){i++;flip=false;draw()}else if(exam){let c=0;app.innerHTML='';run.forEach((q,j)=>{let ok=q.opts[answers[j]]?.k===q.a;if(ok)c++;if(answers[j]!==undefined)st[q.id]=ok;app.innerHTML+='<div class="card">'+(ok?'Doğru':'Yanlış / boş')+' · '+esc(q.q)+'<p>Doğru cevap: '+esc(q.o[q.a])+'</p>'+esc(q.e)+'</div>'});save();app.innerHTML='<h2>'+c*5+'/100 · '+c+'/20 doğru</h2>'+app.innerHTML}else home(mode)}}
 $('#qcount').textContent=Q.length;home('Notlar');
-</script></body></html>
+</script>
+<script>
+(function () {
+    const resetButton = document.createElement('button');
+    resetButton.type = 'button';
+    resetButton.textContent = 'İlerlemeyi sıfırla';
+    resetButton.style.margin = '12px 0';
+    resetButton.addEventListener('click', () => {
+        if (!confirm('Bu derse ait ilerleme sıfırlansın mı?')) {
+            return;
+        }
+
+        const progressKeys = ["turk-final-v1"];
+        try {
+            progressKeys.forEach(key => localStorage.removeItem(key));
+        } catch (error) {
+            alert('Tarayıcı kayıtları silinemedi.');
+            return;
+        }
+
+        location.reload();
+    });
+
+    const heading = document.querySelector('h1');
+    if (heading) {
+        heading.insertAdjacentElement('afterend', resetButton);
+    } else {
+        document.body.prepend(resetButton);
+    }
+})();
+</script>
+</body></html>
