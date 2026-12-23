@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0a1321">
+<meta name="theme-color" content="#f7f9f6">
 <title>Türk Dili Final Kampı</title>
 <style>
 :root{--bg:#0a1321;--card:#132034;--tx:#ecf5ff;--mu:#9ab0ca;--ac:#2dd4b4;--ac2:#10303a;--bd:#2e3f57;--ok:#4ade80;--okb:#123524;--no:#f87171;--nob:#3b1a22;--wa:#fbbf24;--wab:#3a2e12}
@@ -41,6 +41,185 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:20px 10px}
 .qn{display:inline-block;min-width:34px;text-align:center;padding:6px 0;margin:2px;border:1px solid var(--bd);border-radius:8px;cursor:pointer;font-size:14px}.qn.a{background:var(--ac2)}.qn.c{outline:2px solid var(--ac)}
 .stem{font-size:17px;margin:6px 0 8px}
 @media(max-width:560px){.stats{grid-template-columns:1fr 1fr 1fr;gap:6px}.stat{padding:10px}.stat b{font-size:19px}.stat small{font-size:11px}main,header,nav{padding-left:12px;padding-right:12px}}
+
+/* Ortak sınav kampı görünümü */
+:root {
+    color-scheme: light;
+    --bg: #f7f9f6;
+    --card: #ffffff;
+    --tx: #202923;
+    --mu: #657269;
+    --ac: #24583c;
+    --ac2: #e5efe6;
+    --bd: #ccd8ce;
+    --ok: #166534;
+    --okb: #e0f5e7;
+    --no: #a32121;
+    --nob: #ffe5e5;
+    --wa: #805500;
+    --wab: #fff4d8;
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    font: 17px/1.55 system-ui, sans-serif;
+    color: var(--tx);
+    background: var(--bg);
+    max-width: 1000px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+body > main, body > header, body > nav, body > .stats {
+    max-width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+}
+header {
+    padding-top: 0;
+    padding-bottom: 8px;
+}
+h1, header h1 {
+    font-size: clamp(25px, 5vw, 32px);
+    line-height: 1.25;
+    margin: 12px 0 8px;
+}
+h2 {
+    font-size: 23px;
+    line-height: 1.4;
+}
+h3 {
+    font-size: 18px;
+}
+small, footer, #status, .count, .sub, header p {
+    color: var(--mu);
+}
+a {
+    color: var(--ac);
+}
+a[href="../"] {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 14px;
+    border: 1px solid var(--bd);
+    border-radius: 10px;
+    background: var(--card);
+    text-decoration: none;
+    color: var(--ac);
+}
+button, select, input, textarea, button.b, a.b, nav button, .opt {
+    font: inherit;
+    border: 1px solid var(--bd);
+    border-radius: 10px;
+    padding: 10px 14px;
+    background: var(--card);
+    color: var(--tx);
+}
+button, nav button, button.b {
+    cursor: pointer;
+}
+button:hover, nav button:hover, .opt:hover {
+    background: var(--ac2);
+}
+button.primary, button.active, nav button.on, button.b:not(.s), a.b, #toggle {
+    background: var(--ac);
+    border-color: var(--ac);
+    color: white;
+}
+button.b.s, input[type=search], select, .opt {
+    background: var(--card);
+    color: var(--tx);
+    border-color: var(--bd);
+}
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 3px solid #8ab79b;
+    outline-offset: 2px;
+}
+nav, .actions, .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+nav {
+    margin: 16px 0;
+}
+nav button {
+    margin: 0;
+}
+article, .card, .stat, #play, #result {
+    background: var(--card);
+    border: 1px solid var(--bd);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 14px 0;
+}
+.stat {
+    margin: 0;
+    padding: 14px;
+}
+.opt.sel, .fc, .exp, .qn.a {
+    background: var(--ac2);
+}
+.opt.ok, button.good, .ok {
+    background: var(--okb);
+    border-color: var(--ok);
+    color: var(--ok);
+}
+.opt.no, button.bad, button.opt.bad {
+    background: var(--nob);
+    border-color: var(--no);
+    color: var(--no);
+}
+.good {
+    color: var(--ok);
+}
+.bad {
+    color: var(--no);
+}
+progress {
+    accent-color: var(--ac);
+}
+.prog {
+    background: var(--ac2);
+}
+[hidden] {
+    display: none !important;
+}
+.course-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+.course-toolbar a, .course-toolbar button {
+    margin: 0 !important;
+    font-size: 14px;
+    font-weight: 500;
+}
+@media (max-width: 600px) {
+    body {
+        margin: 16px auto;
+        padding: 0 12px;
+    }
+    article, .card, #play, #result {
+        padding: 15px;
+    }
+    button, nav button {
+        white-space: normal;
+    }
+}
+@media print {
+    body {
+        background: white;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+    .course-toolbar, a[href="../"] {
+        display: none !important;
+    }
+}
 </style>
 </head>
 <body>
@@ -82,11 +261,20 @@ $('#qcount').textContent=Q.length;home('Notlar');
     });
 
     const heading = document.querySelector('h1');
+    const homeLink = document.querySelector('a[href="../"]');
+    const toolbar = document.createElement('div');
+    toolbar.className = 'course-toolbar';
+
     if (heading) {
-        heading.insertAdjacentElement('afterend', resetButton);
+        heading.insertAdjacentElement('beforebegin', toolbar);
     } else {
-        document.body.prepend(resetButton);
+        document.body.prepend(toolbar);
     }
+
+    if (homeLink) {
+        toolbar.append(homeLink);
+    }
+    toolbar.append(resetButton);
 })();
 </script>
 </body></html>
