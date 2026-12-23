@@ -1,4 +1,185 @@
-<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fizik 1 · Final Kampı</title><style>*{box-sizing:border-box}body{font:17px system-ui;background:#f1f5f9;color:#17243a;margin:0}main{max-width:760px;margin:auto;padding:20px}header{margin-bottom:20px}h1{font-size:28px;margin:5px 0}small{color:#52627a}section{background:white;border:1px solid #dce3ed;border-radius:16px;padding:20px;margin:14px 0}button,select,input{font:inherit;padding:12px;border:1px solid #b9c7da;border-radius:9px;background:white;color:inherit}button{cursor:pointer}button.primary{background:#1946a0;color:white;border:0}button:disabled{opacity:.5}nav,.actions{display:flex;gap:8px;flex-wrap:wrap}label{display:block;margin:10px 0}select,input{width:100%}.option{display:block;width:100%;text-align:left;margin:8px 0}.good{background:#e0f5e7;border-color:#25824a}.bad{background:#ffe5e5;border-color:#b63c3c}#feedback{white-space:pre-line;line-height:1.6}details{margin:12px 0}summary{cursor:pointer;font-weight:bold}progress{width:100%;accent-color:#1946a0}p{line-height:1.6}#q{font-size:19px;font-weight:600}footer{font-size:13px;color:#52627a}</style><main><a href="../" style="display:inline-flex;align-items:center;padding:9px 14px;margin:8px 0;border:1px solid currentColor;border-radius:8px;text-decoration:none;font:inherit;">← Ana sayfaya dön</a><header><small>FİZİK 1 / SINAV HAZIRLIĞI</small><h1>Fizik final kampı</h1><small>5 sınav başlığı · İşlemli çözümler · Sayısal alıştırmalar</small></header><section><details><summary>Formül defteri</summary><p><b>Sıvı basıncı:</b> P=hdg (sıvıdan kaynaklanan basınç). h, sıvının serbest yüzeyinden dik derinliktir. Aynı sıvıda eşit derinlikte basınç eşittir; kabın biçimine bağlı değildir. Yatay yüzeye F=PA. Düşey düz yüzeyde F=P<sub>ort</sub>A=dgh<sub>ort</sub>A; üst kenar sıvı yüzeyindeyse h<sub>ort</sub>=h/2. Pascal: kapalı sıvıya uygulanan basınç artışı her noktaya aynen iletilir; ideal hidrolik düzende F₁/A₁=F₂/A₂ (aynı seviyedeki pistonlar).</p><p><b>Katı basıncı:</b> P=F⊥/A. Yatay yüzeyde P=mg/A, eğik düzlemde P=mg cosθ/A (başka dik kuvvet yoksa). Katılar basıncı değil uygulanan kuvveti iletir; üst üste cisimlerde toplam ağırlığı alttaki temas alanına böl. Türdeş prizma/silindir: P=hdg; tabanı üzerinde duran türdeş piramit: P=hdg/3. 1 Pa=1 N/m²; 1 cm²=10⁻⁴ m².</p><p><b>Kum ve çözelti:</b> V boşluk = V toplam × boşluk oranı. m = dV. Sıvı kütlesi = son kütle − kap − kuru madde.</p><p><b>Karışım:</b> d = (m₁+m₂)/(V₁+V₂). Eşit hacim: (d₁+d₂)/2. Eşit kütle: 2d₁d₂/(d₁+d₂). Hacimler toplanabilir kabul edilir.</p><p><b>Isı:</b> Q=mcΔT=CΔT; alınan ısı = verilen ısı. Su için c=1 cal/(g°C).</p><p><b>Genleşme:</b> ΔL=L₀αΔT; ΔA=A₀·2αΔT; ΔV=V₀·3αΔT (katı); ΔV=V₀aΔT (sıvı). Taşma = sıvının artışı − kabın artışı. Boruda h=ΔVnet/A. Dönme açısı = ΔL/r (radyan). Delik de levhayla aynı oranda büyür.</p></details><label>Konu<select id="topic"><option value="all">Karma çalışma</option><option value="4">1. Sıvı basıncı</option><option value="5">2. Katı basıncı</option><option value="3">3. Genleşme</option><option value="2">4. Isı alışverişi</option><option value="density">5. Özkütle (tümü)</option><option value="0">Özkütle: kum ve çözeltiler</option><option value="1">Özkütle: karışımlar</option></select></label><label>Mod<select id="mode"><option value="classic">Klasik (sayısal cevap)</option><option value="test">Çoktan seçmeli</option></select></label><div class="actions"><button class="primary" onclick="start(false)">Çalışmaya başla</button><button onclick="start(true)">5 soruluk final</button><button onclick="retry()">Yanlışları tekrar et</button></div></section><section><details><summary>Defterdeki örnekler — hocanın soru tarzı</summary>
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fizik 1 · Final Kampı</title><style>*{box-sizing:border-box}body{font:17px system-ui;background:#f1f5f9;color:#17243a;margin:0}main{max-width:760px;margin:auto;padding:20px}header{margin-bottom:20px}h1{font-size:28px;margin:5px 0}small{color:#52627a}section{background:white;border:1px solid #dce3ed;border-radius:16px;padding:20px;margin:14px 0}button,select,input{font:inherit;padding:12px;border:1px solid #b9c7da;border-radius:9px;background:white;color:inherit}button{cursor:pointer}button.primary{background:#1946a0;color:white;border:0}button:disabled{opacity:.5}nav,.actions{display:flex;gap:8px;flex-wrap:wrap}label{display:block;margin:10px 0}select,input{width:100%}.option{display:block;width:100%;text-align:left;margin:8px 0}.good{background:#e0f5e7;border-color:#25824a}.bad{background:#ffe5e5;border-color:#b63c3c}#feedback{white-space:pre-line;line-height:1.6}details{margin:12px 0}summary{cursor:pointer;font-weight:bold}progress{width:100%;accent-color:#1946a0}p{line-height:1.6}#q{font-size:19px;font-weight:600}footer{font-size:13px;color:#52627a}
+/* Ortak sınav kampı görünümü */
+:root {
+    color-scheme: light;
+    --bg: #f7f9f6;
+    --card: #ffffff;
+    --tx: #202923;
+    --mu: #657269;
+    --ac: #24583c;
+    --ac2: #e5efe6;
+    --bd: #ccd8ce;
+    --ok: #166534;
+    --okb: #e0f5e7;
+    --no: #a32121;
+    --nob: #ffe5e5;
+    --wa: #805500;
+    --wab: #fff4d8;
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    font: 17px/1.55 system-ui, sans-serif;
+    color: var(--tx);
+    background: var(--bg);
+    max-width: 1000px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+body > main, body > header, body > nav, body > .stats {
+    max-width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+}
+header {
+    padding-top: 0;
+    padding-bottom: 8px;
+}
+h1, header h1 {
+    font-size: clamp(25px, 5vw, 32px);
+    line-height: 1.25;
+    margin: 12px 0 8px;
+}
+h2 {
+    font-size: 23px;
+    line-height: 1.4;
+}
+h3 {
+    font-size: 18px;
+}
+small, footer, #status, .count, .sub, header p {
+    color: var(--mu);
+}
+a {
+    color: var(--ac);
+}
+a[href="../"] {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 14px;
+    border: 1px solid var(--bd);
+    border-radius: 10px;
+    background: var(--card);
+    text-decoration: none;
+    color: var(--ac);
+}
+button, select, input, textarea, button.b, a.b, nav button, .opt {
+    font: inherit;
+    border: 1px solid var(--bd);
+    border-radius: 10px;
+    padding: 10px 14px;
+    background: var(--card);
+    color: var(--tx);
+}
+button, nav button, button.b {
+    cursor: pointer;
+}
+button:hover, nav button:hover, .opt:hover {
+    background: var(--ac2);
+}
+button.primary, button.active, nav button.on, button.b:not(.s), a.b, #toggle {
+    background: var(--ac);
+    border-color: var(--ac);
+    color: white;
+}
+button.b.s, input[type=search], select, .opt {
+    background: var(--card);
+    color: var(--tx);
+    border-color: var(--bd);
+}
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 3px solid #8ab79b;
+    outline-offset: 2px;
+}
+nav, .actions, .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+nav {
+    margin: 16px 0;
+}
+nav button {
+    margin: 0;
+}
+article, .card, .stat, #play, #result {
+    background: var(--card);
+    border: 1px solid var(--bd);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 14px 0;
+}
+.stat {
+    margin: 0;
+    padding: 14px;
+}
+.opt.sel, .fc, .exp, .qn.a {
+    background: var(--ac2);
+}
+.opt.ok, button.good, .ok {
+    background: var(--okb);
+    border-color: var(--ok);
+    color: var(--ok);
+}
+.opt.no, button.bad, button.opt.bad {
+    background: var(--nob);
+    border-color: var(--no);
+    color: var(--no);
+}
+.good {
+    color: var(--ok);
+}
+.bad {
+    color: var(--no);
+}
+progress {
+    accent-color: var(--ac);
+}
+.prog {
+    background: var(--ac2);
+}
+[hidden] {
+    display: none !important;
+}
+.course-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+.course-toolbar a, .course-toolbar button {
+    margin: 0 !important;
+    font-size: 14px;
+    font-weight: 500;
+}
+@media (max-width: 600px) {
+    body {
+        margin: 16px auto;
+        padding: 0 12px;
+    }
+    article, .card, #play, #result {
+        padding: 15px;
+    }
+    button, nav button {
+        white-space: normal;
+    }
+}
+@media print {
+    body {
+        background: white;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+    .course-toolbar, a[href="../"] {
+        display: none !important;
+    }
+}
+
+main > section { border-radius: 12px; border-color: var(--bd); }
+</style><main><a href="../" style="display:inline-flex;align-items:center;padding:9px 14px;margin:8px 0;border:1px solid currentColor;border-radius:8px;text-decoration:none;font:inherit;">← Ana sayfaya dön</a><header><small>FİZİK 1 / SINAV HAZIRLIĞI</small><h1>Fizik final kampı</h1><small>5 sınav başlığı · İşlemli çözümler · Sayısal alıştırmalar</small></header><section><details><summary>Formül defteri</summary><p><b>Sıvı basıncı:</b> P=hdg (sıvıdan kaynaklanan basınç). h, sıvının serbest yüzeyinden dik derinliktir. Aynı sıvıda eşit derinlikte basınç eşittir; kabın biçimine bağlı değildir. Yatay yüzeye F=PA. Düşey düz yüzeyde F=P<sub>ort</sub>A=dgh<sub>ort</sub>A; üst kenar sıvı yüzeyindeyse h<sub>ort</sub>=h/2. Pascal: kapalı sıvıya uygulanan basınç artışı her noktaya aynen iletilir; ideal hidrolik düzende F₁/A₁=F₂/A₂ (aynı seviyedeki pistonlar).</p><p><b>Katı basıncı:</b> P=F⊥/A. Yatay yüzeyde P=mg/A, eğik düzlemde P=mg cosθ/A (başka dik kuvvet yoksa). Katılar basıncı değil uygulanan kuvveti iletir; üst üste cisimlerde toplam ağırlığı alttaki temas alanına böl. Türdeş prizma/silindir: P=hdg; tabanı üzerinde duran türdeş piramit: P=hdg/3. 1 Pa=1 N/m²; 1 cm²=10⁻⁴ m².</p><p><b>Kum ve çözelti:</b> V boşluk = V toplam × boşluk oranı. m = dV. Sıvı kütlesi = son kütle − kap − kuru madde.</p><p><b>Karışım:</b> d = (m₁+m₂)/(V₁+V₂). Eşit hacim: (d₁+d₂)/2. Eşit kütle: 2d₁d₂/(d₁+d₂). Hacimler toplanabilir kabul edilir.</p><p><b>Isı:</b> Q=mcΔT=CΔT; alınan ısı = verilen ısı. Su için c=1 cal/(g°C).</p><p><b>Genleşme:</b> ΔL=L₀αΔT; ΔA=A₀·2αΔT; ΔV=V₀·3αΔT (katı); ΔV=V₀aΔT (sıvı). Taşma = sıvının artışı − kabın artışı. Boruda h=ΔVnet/A. Dönme açısı = ΔL/r (radyan). Delik de levhayla aynı oranda büyür.</p></details><label>Konu<select id="topic"><option value="all">Karma çalışma</option><option value="4">1. Sıvı basıncı</option><option value="5">2. Katı basıncı</option><option value="3">3. Genleşme</option><option value="2">4. Isı alışverişi</option><option value="density">5. Özkütle (tümü)</option><option value="0">Özkütle: kum ve çözeltiler</option><option value="1">Özkütle: karışımlar</option></select></label><label>Mod<select id="mode"><option value="classic">Klasik (sayısal cevap)</option><option value="test">Çoktan seçmeli</option></select></label><div class="actions"><button class="primary" onclick="start(false)">Çalışmaya başla</button><button onclick="start(true)">5 soruluk final</button><button onclick="retry()">Yanlışları tekrar et</button></div></section><section><details><summary>Defterdeki örnekler — hocanın soru tarzı</summary>
 <h3>Katı basıncı</h3><p><b>Üst üste cisimler:</b> X: ağırlık G, taban A. Y: ağırlık 2G, taban 4A. Ayrı durduklarında Pₓ=G/A, Pᵧ=G/(2A). X, Y üzerine konursa P=3G/(4A). Katılar kuvveti iletir, basıncı aynı büyüklükte iletmek zorunda değildir.</p><p><b>7P örneği:</b> X'in tabanı 2S ve basıncı 3P; Y'nin tabanı S ve basıncı P. Ağırlıklar 6PS ve PS. X, Y üzerine konursa toplam basınç 7P.</p><p><b>Küp, prizma, piramit:</b> Aynı özkütle ve yükseklikte küp/prizma için P=adg, piramit için P=adg/3.</p>
 <h3>Genleşme</h3><p><b>Boy:</b> 4 m tel, 20°C→100°C, α=5×10⁻⁴/°C. ΔL=4×5×10⁻⁴×80=0,16 m=16 cm. Son boy 416 cm.</p><p><b>Büzülme:</b> 10 m demir ray, 20°C→0°C, α=12×10⁻⁶/°C. ΔL=−0,0024 m=−0,24 cm. Küçülme miktarı 0,24 cm.</p><p><b>Yüzey:</b> 2×5 m alüminyum levha, −20°C→30°C, α=24×10⁻⁶/°C. ΔA=10×2×24×10⁻⁶×50=0,024 m²=240 cm².</p><p><b>Delikli levha:</b> 2×2 m levhada 1 m² delik, α=12×10⁻⁶/°C, ΔT=100°C. Metal alanı artışı 3×2α×100=0,0072 m²; delik artışı 1×2α×100=0,0024 m².</p><p><b>Hacim oranı:</b> Aynı maddeden a×2a×3a ve a×2a×4a cisimler aynı sıcaklık artışında ΔV oranı 6/8=3/4.</p><p><b>Cam balon:</b> 100 cm³ cıva, 0°C→100°C, a=18×10⁻⁵/°C, cam α=1×10⁻⁵/°C, boru alanı 0,5 cm². Cıva 1,8 cm³, cam 0,3 cm³ genleşir; görünen artış 1,5 cm³; yükselme 3 cm.</p><p><b>Taşma:</b> 800 cm³ sıvı, 20°C→60°C, a=5×10⁻³/°C. Kabın genleşmesi ihmal edilirse ΔV=160 cm³ taşar.</p><p><b>Not:</b> Cıva örneğinin bir sayfasında başlangıç hacmi 1 cm³ gibi yazılmış, hesapta 1000 cm³ kullanılmış. Bu tutarsız örneği soru havuzuna aynen almadık.</p>
 <h3>Sıvı basıncı</h3><p>Defterde aynı sıvı yüksekliğine ve aynı taban alanına sahip farklı biçimli üç kapta taban basınçları ve taban kuvvetleri eşit gösteriliyor. Yan yüzeyde basınç derinlikle artar; düşey dikdörtgen yüzeyin orta derinliğindeki basınç alanla çarpılır. Pascal ilkesi kapalı sıvıya uygulanan basınç artışının iletimidir.</p>
@@ -41,11 +222,20 @@ function advance(){if(++idx<list.length){show();return}$('play').hidden=true;$('
     });
 
     const heading = document.querySelector('h1');
+    const homeLink = document.querySelector('a[href="../"]');
+    const toolbar = document.createElement('div');
+    toolbar.className = 'course-toolbar';
+
     if (heading) {
-        heading.insertAdjacentElement('afterend', resetButton);
+        heading.insertAdjacentElement('beforebegin', toolbar);
     } else {
-        document.body.prepend(resetButton);
+        document.body.prepend(toolbar);
     }
+
+    if (homeLink) {
+        toolbar.append(homeLink);
+    }
+    toolbar.append(resetButton);
 })();
 </script>
 </html>
