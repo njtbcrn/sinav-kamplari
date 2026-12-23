@@ -17,4 +17,35 @@ function retry(){if(!wrong.length){alert('Henüz yanlış soru yok.');return}lis
 function show(){locked=false;$('play').hidden=false;$('result').hidden=true;$('next').hidden=true;$('feedback').textContent='';let x=list[idx];$('meta').textContent=names[x.t]+' · '+(idx+1)+' / '+list.length;$('bar').max=list.length;$('bar').value=idx;$('q').textContent=x.q+' ('+x.unit+')';$('options').replaceChildren();if($('mode').value==='classic'){let inp=document.createElement('input');inp.placeholder='Sayısal cevap';inp.inputMode='decimal';let b=document.createElement('button');b.textContent='Kontrol et';b.onclick=()=>{if(inp.value.trim())check(Number(inp.value.replace(',','.')),null)};$('options').append(inp,b)}else{let vals=[x.ans,x.ans*2,x.ans/2,x.ans*1.5].sort(()=>Math.random()-.5);vals.forEach(n=>{let b=document.createElement('button');b.className='option';b.textContent=fmt(n)+' '+x.unit;b.onclick=()=>check(n,b);$('options').append(b)})}}
 function check(n,b){if(locked)return;locked=true;let x=list[idx],ok=Math.abs(n-x.ans)<=Math.max(.000001,Math.abs(x.ans)*.005);if(ok)score++;else wrong.push(x);if(b)b.classList.add(ok?'good':'bad');$('options').querySelectorAll('button,input').forEach(a=>a.disabled=true);$('feedback').textContent=(ok?'Doğru!':'Yanlış.')+'\n'+x.e+'\nCevap: '+fmt(x.ans)+' '+x.unit;$('next').hidden=false;$('bar').value=idx+1}
 function advance(){if(++idx<list.length){show();return}$('play').hidden=true;$('result').hidden=false;$('result').textContent='Sonuç: '+score+' / '+list.length+' doğru · '+Math.round(score/list.length*100)+' puan. Yanlışları tekrar edebilirsin.'}
-</script></html>
+</script>
+<script>
+(function () {
+    const resetButton = document.createElement('button');
+    resetButton.type = 'button';
+    resetButton.textContent = 'İlerlemeyi sıfırla';
+    resetButton.style.margin = '12px 0';
+    resetButton.addEventListener('click', () => {
+        if (!confirm('Bu derse ait ilerleme sıfırlansın mı?')) {
+            return;
+        }
+
+        const progressKeys = [];
+        try {
+            progressKeys.forEach(key => localStorage.removeItem(key));
+        } catch (error) {
+            alert('Tarayıcı kayıtları silinemedi.');
+            return;
+        }
+
+        location.reload();
+    });
+
+    const heading = document.querySelector('h1');
+    if (heading) {
+        heading.insertAdjacentElement('afterend', resetButton);
+    } else {
+        document.body.prepend(resetButton);
+    }
+})();
+</script>
+</html>
