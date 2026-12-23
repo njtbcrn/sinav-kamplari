@@ -383,4 +383,35 @@ pastButton.addEventListener('click', () => {
     pastExam.mc.forEach(([q,o,a,e],i) => item((i+1)+'. '+q,'Cevap: '+String.fromCharCode(65+a)+') '+o[a]+(e?' — '+e:''),o));
 });
 </script>
+
+<script>
+(function () {
+    const resetButton = document.createElement('button');
+    resetButton.type = 'button';
+    resetButton.textContent = 'İlerlemeyi sıfırla';
+    resetButton.style.margin = '12px 0';
+    resetButton.addEventListener('click', () => {
+        if (!confirm('Bu derse ait ilerleme sıfırlansın mı?')) {
+            return;
+        }
+
+        const progressKeys = ["botanik-final-v1"];
+        try {
+            progressKeys.forEach(key => localStorage.removeItem(key));
+        } catch (error) {
+            alert('Tarayıcı kayıtları silinemedi.');
+            return;
+        }
+
+        location.reload();
+    });
+
+    const heading = document.querySelector('h1');
+    if (heading) {
+        heading.insertAdjacentElement('afterend', resetButton);
+    } else {
+        document.body.prepend(resetButton);
+    }
+})();
+</script>
 </html>
