@@ -90,55 +90,57 @@
             <input id="student-name" name="student-name" type="text"
                 placeholder="Adını yaz" autocomplete="given-name" maxlength="60" required>
             <button type="submit">Devam et</button>
+            <p><small>Girdiğin isim ve giriş zamanın site yöneticisinin ziyaretçi listesine kaydedilir.</small></p>
         </form>
     </section>
 
     <section id="courses" hidden>
         <p id="greeting"></p>
+        <p><small>İsim ve giriş zamanı ziyaretçi listesine kaydedilir.</small></p>
         <button type="button" id="change-name" class="change-name">İsmi değiştir</button>
         <p>Çalışmak istediğin dersi seç.</p>
 
-    <a href="botanik-final/">
-        Botanik – Final
-        <br>
-        <small>Flashcard, boşluk doldurma ve çoktan seçmeli</small>
-    </a>
+        <a href="botanik-final/">
+            Botanik – Final
+            <br>
+            <small>Flashcard, boşluk doldurma ve çoktan seçmeli</small>
+        </a>
 
-    <a href="turk-dili/">
-        Türk Dili – Final
-        <br>
-        <small>200 soru, konu testleri ve 20 soruluk deneme</small>
-    </a>
+        <a href="turk-dili/">
+            Türk Dili – Final
+            <br>
+            <small>200 soru, konu testleri ve 20 soruluk deneme</small>
+        </a>
 
-    <a href="kimya-final/">
-        Kimya – Final
-        <br>
-        <small>74 klasik soru, çözümler ve denemeler</small>
-    </a>
+        <a href="kimya-final/">
+            Kimya – Final
+            <br>
+            <small>74 klasik soru, çözümler ve denemeler</small>
+        </a>
 
-    <a href="matematik-final/">
-        Matematik – Final
-        <br>
-        <small>108 soru, formüller ve 20 soruluk deneme</small>
-    </a>
+        <a href="matematik-final/">
+            Matematik – Final
+            <br>
+            <small>108 soru, formüller ve 20 soruluk deneme</small>
+        </a>
 
-    <a href="bahce-bitkileri-final/">
-        Bahçe Bitkilerine Giriş – Final
-        <br>
-        <small>140 orijinal soru, cevapları göster/gizle</small>
-    </a>
+        <a href="bahce-bitkileri-final/">
+            Bahçe Bitkilerine Giriş – Final
+            <br>
+            <small>140 orijinal soru, cevapları göster/gizle</small>
+        </a>
 
-    <a href="fizik-final/">
-        Fizik – Final
-        <br>
-        <small>5 konu, klasik sorular ve denemeler</small>
-    </a>
+        <a href="fizik-final/">
+            Fizik – Final
+            <br>
+            <small>5 konu, klasik sorular ve denemeler</small>
+        </a>
   
-    <a href="tarih-final/">
-        İnkılap Tarihi - Final
-        <br>
-        <small>5 konu, klasik sorular ve denemeler</small>
-    </a>
+        <a href="tarih-final/">
+            İnkılap Tarihi - Final
+            <br>
+            <small>5 konu, klasik sorular ve denemeler</small>
+        </a>
     </section>
 
     <script>
@@ -147,6 +149,20 @@
         const nameInput = document.getElementById('student-name');
         const greeting = document.getElementById('greeting');
         const storageKey = 'sinav-kamplari-name';
+        const logUrl = 'https://script.google.com/macros/s/AKfycbwwQCTZXB7EXUUMlKpj5GtB-G5vNbm1DSc36dmItnbHpP3-2ilaRZLY_WPl303qoho/exec';
+
+        function logEntry(name) {
+            const body = new URLSearchParams({ name });
+
+            fetch(logUrl, {
+                method: 'POST',
+                mode: 'no-cors',
+                body,
+                keepalive: true
+            }).catch(error => {
+                console.warn('Giriş kaydı gönderilemedi.', error);
+            });
+        }
 
         function showCourses(name) {
             greeting.textContent = 'Hoş geldin, ' + name + '!';
@@ -169,6 +185,7 @@
                 // The page still works if browser storage is unavailable.
             }
 
+            logEntry(name);
             showCourses(name);
         });
 
@@ -189,6 +206,7 @@
             const savedName = localStorage.getItem(storageKey);
             if (savedName && savedName.trim()) {
                 showCourses(savedName.trim());
+                logEntry(savedName.trim());
             }
         } catch (error) {
             // Ask for the name again when storage is unavailable.
