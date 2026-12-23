@@ -32,12 +32,71 @@
         small {
             color: #657269;
         }
+        [hidden] {
+            display: none !important;
+        }
+
+        .login {
+            background: white;
+            border: 1px solid #ccd8ce;
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 24px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        input, button {
+            box-sizing: border-box;
+            font: inherit;
+            padding: 12px;
+            border: 1px solid #ccd8ce;
+            border-radius: 8px;
+        }
+
+        input {
+            width: 100%;
+            margin-bottom: 12px;
+        }
+
+        button {
+            cursor: pointer;
+            color: white;
+            background: #24583c;
+        }
+
+        .login button {
+            width: 100%;
+        }
+
+        .change-name {
+            color: #24583c;
+            background: transparent;
+            padding: 6px 12px;
+            font-size: 14px;
+        }
     </style>
 </head>
 
 <body>
     <h1>Sınav Kampları</h1>
-    <p>Çalışmak istediğin dersi seç.</p>
+    <section id="login" class="login">
+        <h2>Hoş geldin</h2>
+        <form id="login-form">
+            <label for="student-name">Adın</label>
+            <input id="student-name" name="student-name" type="text"
+                placeholder="Adını yaz" autocomplete="given-name" maxlength="60" required>
+            <button type="submit">Devam et</button>
+        </form>
+    </section>
+
+    <section id="courses" hidden>
+        <p id="greeting"></p>
+        <button type="button" id="change-name" class="change-name">İsmi değiştir</button>
+        <p>Çalışmak istediğin dersi seç.</p>
 
     <a href="botanik-final/">
         Botanik – Final
@@ -80,6 +139,61 @@
         <br>
         <small>5 konu, klasik sorular ve denemeler</small>
     </a>
+    </section>
+
+    <script>
+        const login = document.getElementById('login');
+        const courses = document.getElementById('courses');
+        const nameInput = document.getElementById('student-name');
+        const greeting = document.getElementById('greeting');
+        const storageKey = 'sinav-kamplari-name';
+
+        function showCourses(name) {
+            greeting.textContent = 'Hoş geldin, ' + name + '!';
+            login.hidden = true;
+            courses.hidden = false;
+        }
+
+        document.getElementById('login-form').addEventListener('submit', (event) => {
+            event.preventDefault();
+            const name = nameInput.value.trim();
+
+            if (!name) {
+                nameInput.focus();
+                return;
+            }
+
+            try {
+                localStorage.setItem(storageKey, name);
+            } catch (error) {
+                // The page still works if browser storage is unavailable.
+            }
+
+            showCourses(name);
+        });
+
+        document.getElementById('change-name').addEventListener('click', () => {
+            try {
+                localStorage.removeItem(storageKey);
+            } catch (error) {
+                // Storage may be unavailable.
+            }
+
+            courses.hidden = true;
+            login.hidden = false;
+            nameInput.value = '';
+            nameInput.focus();
+        });
+
+        try {
+            const savedName = localStorage.getItem(storageKey);
+            if (savedName && savedName.trim()) {
+                showCourses(savedName.trim());
+            }
+        } catch (error) {
+            // Ask for the name again when storage is unavailable.
+        }
+    </script>
 </body>
 
 </html>
