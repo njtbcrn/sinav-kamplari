@@ -1,0 +1,2333 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>İnkılap Tarihi – Final Kampı</title>
+    <!-- Created by: ChatGPT | Model: GPT-6.2 | Date: 2026-12-24 -->
+    <style>
+        * { box-sizing: border-box; }
+        body { max-width: 1000px; margin: 24px auto; padding: 0 16px; font: 17px/1.55 system-ui, sans-serif; background: #f7f9f6; color: #202923; }
+        h1 { font-size: clamp(25px, 5vw, 32px); line-height: 1.25; }
+        h2 { font-size: 23px; }
+        a { color: #24583c; }
+        button, select, .back { font: inherit; padding: 10px 14px; background: white; color: #202923; border: 1px solid #ccd8ce; border-radius: 10px; }
+        button { cursor: pointer; }
+        button:hover { background: #e5efe6; }
+        .back { text-decoration: none; color: #24583c; }
+        .primary { background: #24583c; color: white; }
+        .primary:hover { background: #19442c; }
+        .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+        .card { background: white; border: 1px solid #ccd8ce; border-radius: 12px; padding: 20px; margin: 14px 0; }
+        .option { display: block; width: 100%; text-align: left; margin: 8px 0; }
+        .selected { background: #e5efe6; border-color: #24583c; }
+        .correct { background: #e0f5e7; color: #166534; }
+        .incorrect { background: #ffe5e5; color: #a32121; }
+        small, footer { color: #657269; }
+        progress { width: 100%; accent-color: #24583c; }
+        [hidden] { display: none !important; }
+        select { max-width: 100%; }
+        details { margin: 10px 0; }
+        summary { cursor: pointer; }
+        @media (max-width: 600px) { body { margin: 16px auto; padding: 0 12px; } .card { padding: 15px; } }
+    </style>
+</head>
+<body>
+    <div class="row">
+        <a class="back" href="../">← Ana sayfaya dön</a>
+        <button id="reset" type="button">İlerlemeyi sıfırla</button>
+    </div>
+    <h1>İnkılap Tarihi – Final Kampı</h1>
+    <p>11 ders sunumu ve eski vize kampının kapsamına dayalı özgün çalışma soruları.</p>
+    <p id="status"></p>
+    <div class="card">
+        <h2>Çalışmaya başla</h2>
+        <div class="row">
+            <button class="primary" id="final">20 soruluk final denemesi</button>
+            <button id="wrong">Yanlışlarım</button>
+            <button id="notes">Konu tekrarları</button>
+        </div>
+        <div class="row">
+            <select id="topic" aria-label="Konu"></select>
+            <button id="practice">Konu testi</button>
+        </div>
+        <small>Final denemesinde 2 vize sorusu, 18 final konusu sorusu bulunur. Şıklar ve sorular karıştırılır. Konu testinde seçilen konunun tüm soruları gelir.</small>
+    </div>
+    <section id="panel" aria-live="polite"></section>
+    <footer>Hazırlayan: ChatGPT (GPT-6.2), 24.12.2026. Ders materyallerinden hazırlanmıştır; gerçek sınav sorusu garantisi yoktur.</footer>
+    <script>
+        const groups = [
+    {
+        "title": "Vize tekrarı — Tarih felsefesi ve kavramlar",
+        "questions": [
+            {
+                "q": "Geçmişi bugünün değerleriyle değerlendirme hatası?",
+                "a": [
+                    "Anakronizm",
+                    "Pozitivizm",
+                    "Hümanizm",
+                    "Determinizm"
+                ]
+            },
+            {
+                "q": "Toplumların yükseliş ve çöküşünü toplumsal koşullarla açıklayan düşünür?",
+                "a": [
+                    "İbn Haldun",
+                    "Livius",
+                    "Herodot",
+                    "Thukydides"
+                ]
+            },
+            {
+                "q": "Sarmal tarih anlayışıyla ilişkilendirilen düşünür?",
+                "a": [
+                    "Vico",
+                    "Marx",
+                    "Kant",
+                    "Livius"
+                ]
+            },
+            {
+                "q": "Maddi koşullar ve sınıf mücadelesini öne çıkaran düşünür?",
+                "a": [
+                    "Marx",
+                    "Hegel",
+                    "Vico",
+                    "Herodot"
+                ]
+            },
+            {
+                "q": "Uzun süreli sosyal ve ekonomik yapıları inceleyen ekol?",
+                "a": [
+                    "Annales",
+                    "Skolastik",
+                    "Jakoben",
+                    "Metternich"
+                ]
+            },
+            {
+                "q": "Annales Ekolü kuruluş yılı?",
+                "a": [
+                    "1929",
+                    "1789",
+                    "1876",
+                    "1517"
+                ]
+            },
+            {
+                "q": "Belge ve gözlemi öne çıkaran tarih yaklaşımı?",
+                "a": [
+                    "Pozitivizm",
+                    "Hümanizm",
+                    "Feodalizm",
+                    "Romantizm"
+                ]
+            },
+            {
+                "q": "Mevcut düzeni yıkmadan iyileştirme?",
+                "a": [
+                    "Islahat",
+                    "İhtilal",
+                    "Darbe",
+                    "İsyan"
+                ]
+            },
+            {
+                "q": "Mevcut siyasi düzenin zorla yıkılması?",
+                "a": [
+                    "İhtilal",
+                    "Islahat",
+                    "Modernleşme",
+                    "Meşrutiyet"
+                ]
+            },
+            {
+                "q": "Yıkılan düzen yerine köklü yeni kurumlar kurulması?",
+                "a": [
+                    "İnkılap",
+                    "İsyan",
+                    "Islahat",
+                    "Darbe"
+                ]
+            },
+            {
+                "q": "Devlet içindeki güçlerin iktidarı ele geçirmesi?",
+                "a": [
+                    "Darbe",
+                    "Reform",
+                    "Rönesans",
+                    "Meşrutiyet"
+                ]
+            },
+            {
+                "q": "Anayasa ve temsilî meclisli monarşi?",
+                "a": [
+                    "Meşrutiyet",
+                    "Mutlak monarşi",
+                    "Teokrasi",
+                    "Feodalite"
+                ]
+            },
+            {
+                "q": "Halk egemenliğine dayanan yönetim ilkesi?",
+                "a": [
+                    "Demokrasi",
+                    "Teokrasi",
+                    "Mutlak monarşi",
+                    "Feodalite"
+                ]
+            },
+            {
+                "q": "Din ve devlet işlerinin ayrılması?",
+                "a": [
+                    "Laiklik",
+                    "Teokrasi",
+                    "Monarşi",
+                    "Skolastik"
+                ]
+            },
+            {
+                "q": "Cumhuriyeti monarşiden ayıran temel özellik?",
+                "a": [
+                    "Devlet başkanlığının hanedan yoluyla geçmemesi",
+                    "Meclisin bulunmaması",
+                    "Anayasanın bulunmaması",
+                    "Halkın yönetim dışında kalması"
+                ]
+            },
+            {
+                "q": "Hegel tarih yorumunda hangi kavramları vurgular?",
+                "a": [
+                    "Akıl ve özgürlük",
+                    "Toprak vergileri",
+                    "Ticaret yolları",
+                    "Sınıf mücadelesi"
+                ]
+            }
+        ]
+    },
+    {
+        "title": "Vize tekrarı — Avrupa modernleşmesi",
+        "questions": [
+            {
+                "q": "Feodalitenin ekonomik temeli?",
+                "a": [
+                    "Toprak",
+                    "Petrol",
+                    "Buhar gücü",
+                    "Fabrika sermayesi"
+                ]
+            },
+            {
+                "q": "Lord-vassal ilişkisi neye dayanır?",
+                "a": [
+                    "Sadakat ve himaye",
+                    "Genel oy",
+                    "Milli egemenlik",
+                    "Sanayi üretimi"
+                ]
+            },
+            {
+                "q": "Skolastik düşüncede belirleyici kurum?",
+                "a": [
+                    "Kilise",
+                    "Parlamento",
+                    "Sendika",
+                    "Elçilik"
+                ]
+            },
+            {
+                "q": "Rönesans ilk nerede gelişti?",
+                "a": [
+                    "İtalya",
+                    "Rusya",
+                    "İngiltere",
+                    "Belçika"
+                ]
+            },
+            {
+                "q": "Rönesans'ın kelime anlamı?",
+                "a": [
+                    "Yeniden doğuş",
+                    "Yeni düzen",
+                    "Dayanışma",
+                    "Devrim"
+                ]
+            },
+            {
+                "q": "Hümanizm neyi merkeze alır?",
+                "a": [
+                    "İnsanı",
+                    "Hanedanı",
+                    "Feodaliteyi",
+                    "Kilise hiyerarşisini"
+                ]
+            },
+            {
+                "q": "1517 ve 95 tez hangi isimle ilişkilidir?",
+                "a": [
+                    "Martin Luther",
+                    "James Watt",
+                    "Napolyon",
+                    "Rousseau"
+                ]
+            },
+            {
+                "q": "Reform'un dinî sonucu?",
+                "a": [
+                    "Protestanlığın yayılması",
+                    "Feodalitenin kuruluşu",
+                    "Sanayi Devrimi",
+                    "Milli devletlerin tümünün yıkılması"
+                ]
+            },
+            {
+                "q": "Coğrafi Keşifler hangi güzergâhları güçlendirdi?",
+                "a": [
+                    "Atlas Okyanusu",
+                    "Yalnız Akdeniz",
+                    "İpek Yolu",
+                    "Yalnız kara yolları"
+                ]
+            },
+            {
+                "q": "Coğrafi Keşiflerle ekonomik gücü artan kesim?",
+                "a": [
+                    "Tüccarlar ve burjuvazi",
+                    "Serfler",
+                    "Yeniçeriler",
+                    "Ayanlar"
+                ]
+            },
+            {
+                "q": "Aydınlanma hangi yaklaşımı öne çıkardı?",
+                "a": [
+                    "Akıl ve sorgulama",
+                    "Sorgusuz dogma",
+                    "Feodal bağlılık",
+                    "Hanedan ayrıcalıkları"
+                ]
+            },
+            {
+                "q": "Sanayi Devrimi ilk hangi ülkede gelişti?",
+                "a": [
+                    "İngiltere",
+                    "İtalya",
+                    "Rusya",
+                    "Osmanlı"
+                ]
+            },
+            {
+                "q": "James Watt hangi buluşla ilişkilendirilir?",
+                "a": [
+                    "Buhar makinesi",
+                    "Matbaa",
+                    "Dizel motor",
+                    "Petrol kuyusu"
+                ]
+            },
+            {
+                "q": "Fransız Devrimi başlangıç yılı?",
+                "a": [
+                    "1789",
+                    "1815",
+                    "1848",
+                    "1876"
+                ]
+            },
+            {
+                "q": "Fransız Devrimi'nin önemli siyasi ilkesi?",
+                "a": [
+                    "Milli egemenlik",
+                    "Feodal ayrıcalık",
+                    "Mutlak monarşi",
+                    "Ruhban egemenliği"
+                ]
+            },
+            {
+                "q": "Viyana Kongresi'nin amacı?",
+                "a": [
+                    "Monarşik düzeni yeniden kurmak",
+                    "Protestanlığı başlatmak",
+                    "Sanayileşmeyi başlatmak",
+                    "Osmanlı anayasasını hazırlamak"
+                ]
+            },
+            {
+                "q": "Belçika bağımsızlığı hangi devrim dalgasıyla ilişkilidir?",
+                "a": [
+                    "1830",
+                    "1789",
+                    "1815",
+                    "1848"
+                ]
+            },
+            {
+                "q": "1848 devrimlerinde öne çıkan talepler?",
+                "a": [
+                    "İşçi hakları ve milliyetçilik",
+                    "Feodal ayrıcalıklar",
+                    "Engizisyon",
+                    "Daimi elçiliklerin kaldırılması"
+                ]
+            }
+        ]
+    },
+    {
+        "title": "Osmanlı Modernleşmesi I",
+        "questions": [
+            {
+                "q": "Kösedağ Savaşı hangi yıl yapıldı?",
+                "a": [
+                    "1243",
+                    "1299",
+                    "1453",
+                    "1718"
+                ]
+            },
+            {
+                "q": "Osmanlı Beyliği'nin kurulduğu yerler?",
+                "a": [
+                    "Söğüt ve Domaniç",
+                    "Bursa ve Edirne",
+                    "Konya ve Kayseri",
+                    "Selanik ve Manastır"
+                ]
+            },
+            {
+                "q": "Osmanlı kuruluşuna ortam hazırlayan gelişme?",
+                "a": [
+                    "Anadolu Selçuklu otoritesinin zayıflaması",
+                    "Sanayi Devrimi",
+                    "Viyana Kongresi",
+                    "Tanzimat"
+                ]
+            },
+            {
+                "q": "Osmanlı yükselişinde dış siyasi avantaj?",
+                "a": [
+                    "Bizans'ın iç karışıklıkları",
+                    "Avrupa'nın tam siyasi birliği",
+                    "Sömürgecilik yarışı",
+                    "Balkan devletlerinin birleşmesi"
+                ]
+            },
+            {
+                "q": "Bizans'taki toprak sisteminin adı?",
+                "a": [
+                    "Pronoia",
+                    "İkta",
+                    "İrad-ı Cedid",
+                    "Sened-i İttifak"
+                ]
+            },
+            {
+                "q": "Selçuklu toprak sistemi?",
+                "a": [
+                    "İkta",
+                    "Pronoia",
+                    "Müsadere",
+                    "Kafes"
+                ]
+            },
+            {
+                "q": "Sınırların aşırı genişlemesinin idari sonucu?",
+                "a": [
+                    "Merkezi idarenin güçleşmesi",
+                    "Daimi elçiliklerin kapanması",
+                    "Meclis kurulması",
+                    "Sanayinin hızlanması"
+                ]
+            },
+            {
+                "q": "Ekber ve Erşed sistemiyle şehzadelerin sancak uygulaması yerine ne getirildi?",
+                "a": [
+                    "Kafes sistemi",
+                    "Meşrutiyet",
+                    "Tımar",
+                    "Nazırlık"
+                ]
+            },
+            {
+                "q": "Kafes sisteminin yönetim açısından olumsuz sonucu?",
+                "a": [
+                    "Deneyimsiz hükümdarların yetişmesi",
+                    "Avrupa ticaretinin artması",
+                    "Yeni ordunun kurulması",
+                    "Meclis yetkilerinin artması"
+                ]
+            },
+            {
+                "q": "Osmanlı ticaret hacmini olumsuz etkileyen dış gelişme?",
+                "a": [
+                    "Yeni deniz yollarının keşfi",
+                    "Daimi elçilikler",
+                    "Takvim-i Vekayi",
+                    "Sened-i İttifak"
+                ]
+            },
+            {
+                "q": "Avrupa'da feodalitenin çözülmesi hangi sonucu doğurdu?",
+                "a": [
+                    "Merkezi otoritelerin güçlenmesi",
+                    "Merkezi otoritelerin ortadan kalkması",
+                    "Osmanlı meclisinin açılması",
+                    "Tımarın yayılması"
+                ]
+            },
+            {
+                "q": "Lale Devri hangi antlaşmayla başladı?",
+                "a": [
+                    "Pasarofça",
+                    "Karlofça",
+                    "Uşi",
+                    "Londra"
+                ]
+            },
+            {
+                "q": "Lale Devri hangi yılları kapsar?",
+                "a": [
+                    "1718–1730",
+                    "1808–1826",
+                    "1839–1856",
+                    "1876–1908"
+                ]
+            },
+            {
+                "q": "Lale Devri'nin sadrazamı?",
+                "a": [
+                    "Nevşehirli Damat İbrahim Paşa",
+                    "Mustafa Reşit Paşa",
+                    "Mithat Paşa",
+                    "Mahmut Şevket Paşa"
+                ]
+            },
+            {
+                "q": "Lale Devri'nde Batılılaşmada özellikle örnek alınan ülke?",
+                "a": [
+                    "Fransa",
+                    "Rusya",
+                    "İtalya",
+                    "Almanya"
+                ]
+            },
+            {
+                "q": "Lale Devri öncesi ıslahatların temel hedefi neydi?",
+                "a": [
+                    "Öze dönmek",
+                    "Anayasal meclis kurmak",
+                    "Cumhuriyet ilan etmek",
+                    "Federal yönetim kurmak"
+                ]
+            },
+            {
+                "q": "Lale Devri Batılılaşması sunumda nasıl nitelenir?",
+                "a": [
+                    "Yüzeysel",
+                    "Tam sanayileşmiş",
+                    "Anayasal",
+                    "Federal"
+                ]
+            },
+            {
+                "q": "Lale Devri'nde Paris'e gönderilen elçi?",
+                "a": [
+                    "Yirmisekiz Mehmed Çelebi",
+                    "Mustafa Reşit Paşa",
+                    "Enver Bey",
+                    "Prens Sabahaddin"
+                ]
+            },
+            {
+                "q": "Lale Devri matbaasıyla anılan kişi?",
+                "a": [
+                    "İbrahim Müteferrika",
+                    "Ziya Gökalp",
+                    "Namık Kemal",
+                    "Yusuf Akçura"
+                ]
+            },
+            {
+                "q": "Matbaanın kuruluş yılı (vize kampındaki kabul)?",
+                "a": [
+                    "1727",
+                    "1718",
+                    "1730",
+                    "1831"
+                ]
+            },
+            {
+                "q": "Lale Devri'ni sona erdiren olay?",
+                "a": [
+                    "Patrona Halil İsyanı",
+                    "Vakay-ı Hayriye",
+                    "31 Mart Vakası",
+                    "Babıali Baskını"
+                ]
+            },
+            {
+                "q": "Lale Devri'nde elçilikler hangi nitelikteydi?",
+                "a": [
+                    "Geçici",
+                    "Daimi",
+                    "Yalnız askerî",
+                    "Yalnız ticari"
+                ]
+            },
+            {
+                "q": "Daimi elçiliklerden önce hangi uygulama vardı?",
+                "a": [
+                    "Geçici elçilikler",
+                    "Meclis-i Ayan",
+                    "Düyun-u Umumiye",
+                    "Halaskar Zabitan"
+                ]
+            },
+            {
+                "q": "Hangisi Osmanlı gerilemesinin iç nedenidir?",
+                "a": [
+                    "Eğitim sisteminin bozulması",
+                    "Avrupa'da Rönesans",
+                    "Coğrafi Keşifler",
+                    "Avrupa ittifakları"
+                ]
+            },
+            {
+                "q": "Hangisi gerilemenin dış nedenidir?",
+                "a": [
+                    "Avrupa'nın bilimsel ve ekonomik gelişmesi",
+                    "Kafes sistemi",
+                    "İç harcamaların artması",
+                    "Tımar sisteminin bozulması"
+                ]
+            }
+        ]
+    },
+    {
+        "title": "Osmanlı Modernleşmesi II — III. Selim, II. Mahmud, Tanzimat",
+        "questions": [
+            {
+                "q": "III. Selim'in yenileşme programı?",
+                "a": [
+                    "Nizam-ı Cedid",
+                    "Sened-i İttifak",
+                    "Islahat Fermanı",
+                    "Kanun-i Esasi"
+                ]
+            },
+            {
+                "q": "III. Selim programını hazırlarken ileri gelenlerden ne aldı?",
+                "a": [
+                    "Layihalar",
+                    "Jurnaller",
+                    "Ültimatomlar",
+                    "Fetihnameler"
+                ]
+            },
+            {
+                "q": "İlk daimi Osmanlı elçiliği hangi şehirde?",
+                "a": [
+                    "Londra",
+                    "Paris",
+                    "Roma",
+                    "Berlin"
+                ]
+            },
+            {
+                "q": "Nizam-ı Cedid ordusunun finansman hazinesi?",
+                "a": [
+                    "İrad-ı Cedid",
+                    "Düyun-u Umumiye",
+                    "Hazine-i Hassa",
+                    "Meclis-i Ayan"
+                ]
+            },
+            {
+                "q": "III. Selim döneminde yapılan kışlalar?",
+                "a": [
+                    "Levent ve Selimiye",
+                    "Taksim ve Yıldız",
+                    "Beylerbeyi ve Gülhane",
+                    "Söğüt ve Domaniç"
+                ]
+            },
+            {
+                "q": "İlk devlet matbaasının adı?",
+                "a": [
+                    "Matbaa-ı Amire",
+                    "Takvim-i Vekayi",
+                    "İçtihad",
+                    "Türk Yurdu"
+                ]
+            },
+            {
+                "q": "III. Selim döneminde askerî okullarda zorunlu kılınan yabancı dil?",
+                "a": [
+                    "Fransızca",
+                    "İngilizce",
+                    "Almanca",
+                    "Rusça"
+                ]
+            },
+            {
+                "q": "İTÜ'nün çekirdeği olarak sunulan kurum?",
+                "a": [
+                    "Mühendishane-i Berri Hümayun",
+                    "Harbiye",
+                    "Tıbbiye",
+                    "Tercüme Odası"
+                ]
+            },
+            {
+                "q": "Aydın despot olarak nitelenen padişah?",
+                "a": [
+                    "II. Mahmud",
+                    "III. Ahmed",
+                    "II. Abdülhamid",
+                    "V. Mehmed"
+                ]
+            },
+            {
+                "q": "II. Mahmud ilk yıllarında hangi siyaseti izledi?",
+                "a": [
+                    "Denge siyaseti",
+                    "Federal yönetim",
+                    "Cumhuriyetçilik",
+                    "Tam yerel özerklik"
+                ]
+            },
+            {
+                "q": "II. Mahmud kimin yarım kalan reformlarını ilerletti?",
+                "a": [
+                    "III. Selim",
+                    "II. Abdülhamid",
+                    "V. Murad",
+                    "III. Ahmed"
+                ]
+            },
+            {
+                "q": "Sened-i İttifak hangi kesimle uzlaşmadır?",
+                "a": [
+                    "Ayanlar",
+                    "Jön Türkler",
+                    "İtilaf devletleri",
+                    "Yeni Osmanlılar"
+                ]
+            },
+            {
+                "q": "Sened-i İttifak yılı?",
+                "a": [
+                    "1808",
+                    "1826",
+                    "1839",
+                    "1876"
+                ]
+            },
+            {
+                "q": "Sened-i İttifak hangi yönüyle Magna Carta'ya benzetilir?",
+                "a": [
+                    "Padişah yetkilerinin sınırlandırılması",
+                    "Cumhuriyet ilanı",
+                    "Yeniçerilerin kaldırılması",
+                    "Dış borçların yönetimi"
+                ]
+            },
+            {
+                "q": "Sened-i İttifak'a göre padişahın vergi koyması hangi koşula bağlandı?",
+                "a": [
+                    "Ayanlarla anlaşmasına",
+                    "Halkoylamasına",
+                    "İtilaf devletlerinin onayına",
+                    "Meclis-i Ayan kararına"
+                ]
+            },
+            {
+                "q": "Ayanların Sened-i İttifak'taki yükümlülüğü?",
+                "a": [
+                    "Padişahı isyanlara karşı desteklemek",
+                    "Meclisi feshetmek",
+                    "Dış borçları ödemek",
+                    "Daimi elçilik açmak"
+                ]
+            },
+            {
+                "q": "Ayanların önde gelen ismi?",
+                "a": [
+                    "Alemdar Mustafa Paşa",
+                    "Mustafa Reşit Paşa",
+                    "Mithat Paşa",
+                    "Talat Paşa"
+                ]
+            },
+            {
+                "q": "II. Mahmud'un süreçte ortadan kaldırdığı iki güç?",
+                "a": [
+                    "Ayanlar ve Yeniçeriler",
+                    "Jön Türkler ve İttihatçılar",
+                    "İtilaf ve İttifak",
+                    "Ayan ve Mebusan meclisleri"
+                ]
+            },
+            {
+                "q": "Vakay-ı Hayriye hangi yıl?",
+                "a": [
+                    "1826",
+                    "1808",
+                    "1839",
+                    "1909"
+                ]
+            },
+            {
+                "q": "Vakay-ı Hayriye neyi ifade eder?",
+                "a": [
+                    "Yeniçeri Ocağı'nın kaldırılmasını",
+                    "Meşrutiyetin ilanını",
+                    "Matbaanın kurulmasını",
+                    "Tanzimat'ın ilanını"
+                ]
+            },
+            {
+                "q": "Yeniçerilerin yerine kurulan ordu?",
+                "a": [
+                    "Asakir-i Mansure-i Muhammediye",
+                    "Nizam-ı Cedid",
+                    "Hareket Ordusu",
+                    "Halaskar Zabitan"
+                ]
+            },
+            {
+                "q": "Mehterhane yerine kurulan kurum?",
+                "a": [
+                    "Mızıka-yı Hümayun",
+                    "Matbaa-ı Amire",
+                    "Düyun-u Umumiye",
+                    "Tercüme Odası"
+                ]
+            },
+            {
+                "q": "Divan-ı Hümayun yerine getirilen yapı?",
+                "a": [
+                    "Nazırlıklar",
+                    "Ayan meclisleri",
+                    "İttihat ve Terakki",
+                    "Sened-i İttifak"
+                ]
+            },
+            {
+                "q": "İlk Osmanlı nüfus sayımında sunuma göre kimler sayılmadı?",
+                "a": [
+                    "Kadınlar",
+                    "Askerler",
+                    "Memurlar",
+                    "Erkekler"
+                ]
+            },
+            {
+                "q": "İlk resmî Osmanlı gazetesi?",
+                "a": [
+                    "Takvim-i Vekayi",
+                    "Türk Yurdu",
+                    "Volkan",
+                    "İştirak"
+                ]
+            },
+            {
+                "q": "II. Mahmud döneminde eğitimde hangi uygulama getirildi?",
+                "a": [
+                    "İlköğretimin zorunlu olması",
+                    "Üniversitelerin tamamının kapanması",
+                    "Medreselerin tümünün kaldırılması",
+                    "Eğitimin yalnızca askerlerle sınırlandırılması"
+                ]
+            },
+            {
+                "q": "Avrupa'ya ilk kez öğrenci gönderilmesi sunumda hangi döneme bağlanır?",
+                "a": [
+                    "II. Mahmud",
+                    "II. Abdülhamid",
+                    "V. Murad",
+                    "Lale Devri"
+                ]
+            },
+            {
+                "q": "Pasaport uygulaması hangi padişah döneminde başladı?",
+                "a": [
+                    "II. Mahmud",
+                    "III. Ahmed",
+                    "II. Abdülhamid",
+                    "V. Mehmed"
+                ]
+            },
+            {
+                "q": "Harbiye ve Tıbbiye hangi dönem yenilikleri arasında sayılır?",
+                "a": [
+                    "II. Mahmud",
+                    "Lale Devri",
+                    "II. Meşrutiyet",
+                    "III. Ahmed"
+                ]
+            },
+            {
+                "q": "Tanzimat Fermanı'nın diğer adı?",
+                "a": [
+                    "Gülhane Hatt-ı Hümayunu",
+                    "Kanun-i Esasi",
+                    "Muharrem Kararnamesi",
+                    "Sened-i İttifak"
+                ]
+            },
+            {
+                "q": "Tanzimat Fermanı'nın ilan tarihi?",
+                "a": [
+                    "3 Kasım 1839",
+                    "23 Aralık 1876",
+                    "13 Nisan 1909",
+                    "23 Ocak 1913"
+                ]
+            },
+            {
+                "q": "Tanzimat Fermanı'nı okuyan devlet adamı?",
+                "a": [
+                    "Mustafa Reşit Paşa",
+                    "Alemdar Mustafa Paşa",
+                    "Mithat Paşa",
+                    "Enver Bey"
+                ]
+            },
+            {
+                "q": "Tanzimat Fermanı nerede okundu?",
+                "a": [
+                    "Gülhane Parkı",
+                    "Yıldız Sarayı",
+                    "Beylerbeyi Sarayı",
+                    "Taksim Kışlası"
+                ]
+            },
+            {
+                "q": "Tanzimat'ın hukuk anlayışında temel ilke?",
+                "a": [
+                    "Hukukun üstünlüğü",
+                    "Hükümdarın sınırsız ceza yetkisi",
+                    "Müsaderenin yaygınlaşması",
+                    "Yargının kaldırılması"
+                ]
+            },
+            {
+                "q": "Tanzimat'a göre ceza verilmesi hangi koşula bağlıdır?",
+                "a": [
+                    "Mahkeme kararı",
+                    "Padişahın kişisel kanaati",
+                    "Ayanların isteği",
+                    "Elçilerin onayı"
+                ]
+            },
+            {
+                "q": "Tanzimat hangi hakkı güvenceye alıp müsadereyi kaldırdı?",
+                "a": [
+                    "Mülkiyet hakkı",
+                    "Sürgün hakkı",
+                    "Fesih hakkı",
+                    "Sansür hakkı"
+                ]
+            },
+            {
+                "q": "Tanzimat ile devlet politikası olan düşünce?",
+                "a": [
+                    "Osmanlıcılık",
+                    "Sosyalizm",
+                    "Turancılık",
+                    "Adem-i merkeziyetçilik"
+                ]
+            },
+            {
+                "q": "1856 Islahat Fermanı hangi belgenin devamıdır?",
+                "a": [
+                    "Tanzimat Fermanı",
+                    "Sened-i İttifak",
+                    "Kanun-i Esasi",
+                    "Muharrem Kararnamesi"
+                ]
+            },
+            {
+                "q": "III. Selim ile II. Mahmud arasındaki süreklilik?",
+                "a": [
+                    "Askerî ve idari modernleşme",
+                    "Meclisin sürekli açık tutulması",
+                    "Cumhuriyet yönetimi",
+                    "Dış borçların tasfiyesi"
+                ]
+            },
+            {
+                "q": "Doğru kronolojik sıra hangisidir?",
+                "a": [
+                    "Nizam-ı Cedid → Sened-i İttifak → Vakay-ı Hayriye → Tanzimat",
+                    "Tanzimat → Nizam-ı Cedid → Sened-i İttifak → Vakay-ı Hayriye",
+                    "Sened-i İttifak → Tanzimat → Nizam-ı Cedid → Vakay-ı Hayriye",
+                    "Vakay-ı Hayriye → Tanzimat → Sened-i İttifak → Nizam-ı Cedid"
+                ]
+            }
+        ]
+    },
+    {
+        "title": "I. Meşrutiyet ve II. Abdülhamid",
+        "questions": [
+            {
+                "q": "Genç Osmanlıların yetiştiği çevrelerden biri?",
+                "a": [
+                    "Tercüme Odası",
+                    "Düyun-u Umumiye",
+                    "Halaskar Zabitan",
+                    "Türk Ocakları"
+                ]
+            },
+            {
+                "q": "Genç Osmanlılar ülkenin kurtuluşunu nerede görüyordu?",
+                "a": [
+                    "Anayasal ve meşruti yönetimde",
+                    "Kafes sisteminde",
+                    "Mutlak monarşinin güçlendirilmesinde",
+                    "Feodaliteye dönüşte"
+                ]
+            },
+            {
+                "q": "Meşrutiyet öncesinde tahttan indirilen padişah?",
+                "a": [
+                    "Abdülaziz",
+                    "III. Selim",
+                    "III. Ahmed",
+                    "V. Mehmed"
+                ]
+            },
+            {
+                "q": "V. Murad'dan sonra tahta çıkan padişah?",
+                "a": [
+                    "II. Abdülhamid",
+                    "II. Mahmud",
+                    "Abdülaziz",
+                    "III. Selim"
+                ]
+            },
+            {
+                "q": "I. Meşrutiyet'in ilan yılı?",
+                "a": [
+                    "1876",
+                    "1839",
+                    "1856",
+                    "1908"
+                ]
+            },
+            {
+                "q": "İlk yazılı Osmanlı anayasası?",
+                "a": [
+                    "Kanun-i Esasi",
+                    "Tanzimat Fermanı",
+                    "Sened-i İttifak",
+                    "Mecelle"
+                ]
+            },
+            {
+                "q": "I. Meşrutiyet ile yönetim biçimi nasıl değişti?",
+                "a": [
+                    "Mutlak monarşiden meşruti monarşiye",
+                    "Monarşiden cumhuriyete",
+                    "Meşrutiyetten feodaliteye",
+                    "Cumhuriyetten monarşiye"
+                ]
+            },
+            {
+                "q": "I. Meşrutiyet'te güç dengesi kimin lehineydi?",
+                "a": [
+                    "Padişahın",
+                    "Meclis-i Mebusan'ın",
+                    "Siyasi partilerin",
+                    "Ayanların"
+                ]
+            },
+            {
+                "q": "Ayan Meclisi üyelerini kim belirlerdi?",
+                "a": [
+                    "Padişah",
+                    "Halk",
+                    "Yabancı elçiler",
+                    "Ordu"
+                ]
+            },
+            {
+                "q": "Mebusan Meclisi nasıl oluşurdu?",
+                "a": [
+                    "Temsilî seçimle",
+                    "Yalnız padişah atamasıyla",
+                    "Yabancı devlet atamasıyla",
+                    "Hanedan üyelerinden"
+                ]
+            },
+            {
+                "q": "93 Harbi hangi savaştır?",
+                "a": [
+                    "1877–78 Osmanlı-Rus Savaşı",
+                    "Trablusgarp Savaşı",
+                    "I. Balkan Savaşı",
+                    "Kırım Savaşı"
+                ]
+            },
+            {
+                "q": "II. Abdülhamid meclisi hangi savaşı gerekçe göstererek tatil etti?",
+                "a": [
+                    "93 Harbi",
+                    "Trablusgarp",
+                    "II. Balkan Savaşı",
+                    "I. Dünya Savaşı"
+                ]
+            },
+            {
+                "q": "Meclisin süresiz tatil edilmesinin sonucu?",
+                "a": [
+                    "Meşruti yönetimin fiilen sona ermesi",
+                    "Cumhuriyetin ilanı",
+                    "Çok partili hayata geçilmesi",
+                    "Padişahın sembolikleşmesi"
+                ]
+            },
+            {
+                "q": "II. Abdülhamid döneminde izleme teşkilatı?",
+                "a": [
+                    "Hafiye teşkilatı",
+                    "Hareket Ordusu",
+                    "Nizam-ı Cedid",
+                    "Mızıka-yı Hümayun"
+                ]
+            },
+            {
+                "q": "II. Abdülhamid'in yönetim merkezi olarak anılan saray?",
+                "a": [
+                    "Yıldız Sarayı",
+                    "Topkapı Sarayı",
+                    "Beylerbeyi Sarayı",
+                    "Dolmabahçe Sarayı"
+                ]
+            },
+            {
+                "q": "Dış borç yönetimiyle bağlantılı 1881 belgesi?",
+                "a": [
+                    "Muharrem Kararnamesi",
+                    "Kanun-i Esasi",
+                    "Islahat Fermanı",
+                    "Sened-i İttifak"
+                ]
+            },
+            {
+                "q": "1881'de kurulan borç idaresi?",
+                "a": [
+                    "Düyun-u Umumiye",
+                    "İrad-ı Cedid",
+                    "Tercüme Odası",
+                    "Meclis-i Mebusan"
+                ]
+            },
+            {
+                "q": "II. Abdülhamid döneminde modernleşmenin öne çıktığı alan?",
+                "a": [
+                    "Eğitim",
+                    "Feodalite",
+                    "Sömürgecilik",
+                    "Mutlak yerel özerklik"
+                ]
+            },
+            {
+                "q": "Sunumda medeni kanun niteliğinde anılan düzenleme?",
+                "a": [
+                    "Mecelle",
+                    "Kanun-i Esasi",
+                    "Muharrem Kararnamesi",
+                    "Sened-i İttifak"
+                ]
+            },
+            {
+                "q": "II. Abdülhamid dış politikada neyi hedefledi?",
+                "a": [
+                    "Denge siyasetiyle savaşlardan uzak kalmayı",
+                    "Her devletle aynı anda savaşmayı",
+                    "Daimi elçilikleri kaldırmayı",
+                    "Avrupa'dan tamamen kopmayı"
+                ]
+            },
+            {
+                "q": "II. Abdülhamid yönetimine karşı çıkan iki farklı isim?",
+                "a": [
+                    "Tevfik Fikret ve Mehmed Akif",
+                    "Enver ve Talat",
+                    "Luther ve Watt",
+                    "Alemdar ve Reşit Paşa"
+                ]
+            },
+            {
+                "q": "Tanzimat ile I. Meşrutiyet arasındaki fark?",
+                "a": [
+                    "Meşrutiyet anayasa ve temsilî meclis getirdi",
+                    "Tanzimat cumhuriyet ilan etti",
+                    "Meşrutiyet matbaayı kurdu",
+                    "Tanzimat Yeniçerileri kaldırdı"
+                ]
+            }
+        ]
+    },
+    {
+        "title": "II. Meşrutiyet ve siyasi olaylar",
+        "questions": [
+            {
+                "q": "İttihad-ı Osmani'yi kuran öğrenciler hangi okuldaydı?",
+                "a": [
+                    "Askerî Tıbbiye",
+                    "Harbiye",
+                    "Mühendishane",
+                    "Mülkiye"
+                ]
+            },
+            {
+                "q": "İttihad-ı Osmani hangi çevreyle birleşerek İttihat ve Terakki'yi oluşturdu?",
+                "a": [
+                    "Paris'teki Jön Türkler",
+                    "Halaskar Zabitan",
+                    "Hürriyet ve İtilaf",
+                    "Osmanlı Sosyalist Fırkası"
+                ]
+            },
+            {
+                "q": "İttihat ve Terakki'nin başlangıç hedefi?",
+                "a": [
+                    "Kanun-i Esasi'yi yeniden yürürlüğe koymak",
+                    "Yeniçeri Ocağı'nı kurmak",
+                    "Saltanatı doğrudan kaldırmak",
+                    "Müsadereyi geri getirmek"
+                ]
+            },
+            {
+                "q": "İttihat ve Terakki'nin güçlü olduğu bölge?",
+                "a": [
+                    "Selanik ve Makedonya",
+                    "Trablusgarp ve Tunus",
+                    "Söğüt ve Domaniç",
+                    "Londra ve Roma"
+                ]
+            },
+            {
+                "q": "1908 Reval görüşmesi hangi devletler arasındaydı?",
+                "a": [
+                    "İngiltere ve Rusya",
+                    "Almanya ve İtalya",
+                    "Fransa ve İtalya",
+                    "Osmanlı ve Bulgaristan"
+                ]
+            },
+            {
+                "q": "1908 ayaklanmasında öne çıkan iki isim?",
+                "a": [
+                    "Resneli Niyazi ve Enver Bey",
+                    "Talat ve Cemal Paşa",
+                    "Mustafa Reşit ve Mithat Paşa",
+                    "Gazi Ahmet Muhtar ve Kamil Paşa"
+                ]
+            },
+            {
+                "q": "II. Meşrutiyet hangi yıl ilan edildi?",
+                "a": [
+                    "1908",
+                    "1876",
+                    "1909",
+                    "1913"
+                ]
+            },
+            {
+                "q": "II. Meşrutiyet'in diğer adı?",
+                "a": [
+                    "Hürriyet'in ilanı",
+                    "Vakay-ı Hayriye",
+                    "Tanzimat",
+                    "Restorasyon"
+                ]
+            },
+            {
+                "q": "II. Meşrutiyet'in sloganları?",
+                "a": [
+                    "Hürriyet, adalet, uhuvvet, müsavat",
+                    "Saltanat, sansür, sürgün, müsadere",
+                    "Toprak, feodalite, serflik, himaye",
+                    "İhtilal, darbe, işgal, abluka"
+                ]
+            },
+            {
+                "q": "Sloganlarda hangi devrimin etkisi görülür?",
+                "a": [
+                    "Fransız İhtilali",
+                    "Sanayi Devrimi",
+                    "Reform",
+                    "Rönesans"
+                ]
+            },
+            {
+                "q": "31 Mart Vakası miladi takvimde hangi tarihtedir?",
+                "a": [
+                    "13 Nisan 1909",
+                    "31 Mart 1908",
+                    "23 Ocak 1913",
+                    "11 Haziran 1913"
+                ]
+            },
+            {
+                "q": "31 Mart ayaklanmasının temel talebi?",
+                "a": [
+                    "Meşrutiyetin sonlandırılması",
+                    "Anayasanın yeniden ilanı",
+                    "Daimi elçilikler",
+                    "İtalya ile barış"
+                ]
+            },
+            {
+                "q": "31 Mart Vakası'nı bastıran ordu?",
+                "a": [
+                    "Hareket Ordusu",
+                    "Nizam-ı Cedid",
+                    "Asakir-i Mansure",
+                    "Yeniçeri Ocağı"
+                ]
+            },
+            {
+                "q": "Hareket Ordusu'nun komutanı (sunumdaki isim)?",
+                "a": [
+                    "Mahmut Şevket Paşa",
+                    "Mustafa Reşit Paşa",
+                    "Enver Paşa",
+                    "Kamil Paşa"
+                ]
+            },
+            {
+                "q": "31 Mart sonrasında tahttan indirilen padişah?",
+                "a": [
+                    "II. Abdülhamid",
+                    "V. Mehmed",
+                    "II. Mahmud",
+                    "Abdülaziz"
+                ]
+            },
+            {
+                "q": "31 Mart sonrasında tahta geçen padişah?",
+                "a": [
+                    "Mehmed Reşad",
+                    "V. Murad",
+                    "III. Selim",
+                    "II. Mahmud"
+                ]
+            },
+            {
+                "q": "1909 değişiklikleriyle hükümet kime karşı sorumlu oldu?",
+                "a": [
+                    "Meclise",
+                    "Yalnız padişaha",
+                    "Düyun-u Umumiye'ye",
+                    "Ayanlara"
+                ]
+            },
+            {
+                "q": "1909 değişiklikleri hangi uygulamaları kaldırdı?",
+                "a": [
+                    "Sansür ve sürgün maddeleri",
+                    "Meclis ve anayasa",
+                    "Seçim ve temsil",
+                    "Hukuk ve mülkiyet"
+                ]
+            },
+            {
+                "q": "1909 değişiklikleriyle yasa teklifi için hangi zorunluluk kaldırıldı?",
+                "a": [
+                    "Padişah izni",
+                    "Meclis görüşmesi",
+                    "Yasa metni",
+                    "Temsilî seçim"
+                ]
+            },
+            {
+                "q": "II. Meşrutiyet döneminde ilk kez hangi siyasi gelişme yaşandı?",
+                "a": [
+                    "Çok partili hayata geçiş",
+                    "Cumhuriyetin ilanı",
+                    "Saltanatın kaldırılması",
+                    "Tek partili cumhuriyet"
+                ]
+            },
+            {
+                "q": "İttihat ve Terakki'nin başlıca muhalif partisi?",
+                "a": [
+                    "Hürriyet ve İtilaf Fırkası",
+                    "Türk Ocakları",
+                    "İttihad-ı Osmani",
+                    "Meclis-i Ayan"
+                ]
+            },
+            {
+                "q": "İttihat ve Terakki'ye muhalif askerî grup?",
+                "a": [
+                    "Halaskar Zabitan",
+                    "Nizam-ı Cedid",
+                    "Hareket Ordusu",
+                    "Asakir-i Mansure"
+                ]
+            },
+            {
+                "q": "Partiler üstü hükümeti kuran isim?",
+                "a": [
+                    "Gazi Ahmet Muhtar Paşa",
+                    "Mustafa Reşit Paşa",
+                    "Ziya Gökalp",
+                    "Mithat Paşa"
+                ]
+            },
+            {
+                "q": "Gazi Ahmet Muhtar Paşa'dan sonra hükümete gelen isim?",
+                "a": [
+                    "Kamil Paşa",
+                    "Talat Paşa",
+                    "Mithat Paşa",
+                    "Alemdar Mustafa Paşa"
+                ]
+            },
+            {
+                "q": "Babıali Baskını'nın tarihi?",
+                "a": [
+                    "23 Ocak 1913",
+                    "13 Nisan 1909",
+                    "11 Haziran 1913",
+                    "3 Kasım 1839"
+                ]
+            },
+            {
+                "q": "Babıali Baskını ile iktidara dönen hareket?",
+                "a": [
+                    "İttihat ve Terakki",
+                    "Hürriyet ve İtilaf",
+                    "Genç Osmanlılar",
+                    "Ahrar Fırkası"
+                ]
+            },
+            {
+                "q": "Babıali Baskını'nın siyasi gerekçelerinden biri?",
+                "a": [
+                    "Edirne'nin kaybını önlemek",
+                    "Yeniçerileri geri getirmek",
+                    "Tanzimat'ı ilan etmek",
+                    "Matbaayı kapatmak"
+                ]
+            },
+            {
+                "q": "Mahmut Şevket Paşa suikastı hangi yıl?",
+                "a": [
+                    "1913",
+                    "1908",
+                    "1909",
+                    "1876"
+                ]
+            },
+            {
+                "q": "Suikast sonrasında İttihat ve Terakki'nin siyasi tutumu?",
+                "a": [
+                    "Muhalefeti tasfiye ederek otoritesini artırmak",
+                    "İktidarı tamamen bırakmak",
+                    "Mutlak monarşiyi geri getirmek",
+                    "Meclisi yabancılara devretmek"
+                ]
+            },
+            {
+                "q": "İttihatçı üçlü kimlerden oluşur?",
+                "a": [
+                    "Enver, Talat, Cemal",
+                    "Niyazi, Mithat, Reşit",
+                    "Kamil, Mahmud, Selim",
+                    "Gökalp, Akçura, Sabahaddin"
+                ]
+            },
+            {
+                "q": "Doğru sıra hangisidir?",
+                "a": [
+                    "II. Meşrutiyet → 31 Mart → Babıali Baskını",
+                    "31 Mart → Babıali → II. Meşrutiyet",
+                    "Babıali → II. Meşrutiyet → 31 Mart",
+                    "31 Mart → II. Meşrutiyet → Babıali"
+                ]
+            }
+        ]
+    },
+    {
+        "title": "Meşrutiyet dönemi düşünce akımları",
+        "questions": [
+            {
+                "q": "Dönemi Cumhuriyet'in siyaset laboratuvarı olarak niteleyen kişi?",
+                "a": [
+                    "Tarık Zafer Tunaya",
+                    "Ziya Gökalp",
+                    "Prens Sabahaddin",
+                    "Yusuf Akçura"
+                ]
+            },
+            {
+                "q": "Düşünce akımlarının ortak sorusu?",
+                "a": [
+                    "Bu devlet nasıl kurtulur?",
+                    "Sanayi nasıl durdurulur?",
+                    "Feodalite nasıl kurulur?",
+                    "Matbaa nasıl kaldırılır?"
+                ]
+            },
+            {
+                "q": "Meşrutiyet sonrası aydınların yeni odak noktası?",
+                "a": [
+                    "İçtimai inkılap",
+                    "Yalnız hürriyetin ilanı",
+                    "Kafes sistemi",
+                    "Mutlak monarşi"
+                ]
+            },
+            {
+                "q": "Sınıflar arası uyumu savunan düşünce?",
+                "a": [
+                    "Solidarizm",
+                    "Marksizm",
+                    "Feodalizm",
+                    "Skolastik"
+                ]
+            },
+            {
+                "q": "Solidarizmde örnek alınan düşünür?",
+                "a": [
+                    "Durkheim",
+                    "Luther",
+                    "Metternich",
+                    "Napolyon"
+                ]
+            },
+            {
+                "q": "Tesanütçülüğü Osmanlı düşüncesine aktaran kişi?",
+                "a": [
+                    "Ziya Gökalp",
+                    "Prens Sabahaddin",
+                    "Mustafa Reşit Paşa",
+                    "Kamil Paşa"
+                ]
+            },
+            {
+                "q": "Organizmacı anlayışla ilişkilendirilen düşünür?",
+                "a": [
+                    "Herbert Spencer",
+                    "Martin Luther",
+                    "James Watt",
+                    "Franz Ferdinand"
+                ]
+            },
+            {
+                "q": "Osmanlıcılık temel olarak neyi savunur?",
+                "a": [
+                    "Din ve etnik kökenden bağımsız ortak vatandaşlığı",
+                    "Yalnız Türklerin vatandaşlığını",
+                    "Yalnız Müslümanların vatandaşlığını",
+                    "Yerel beyliklerin bağımsızlığını"
+                ]
+            },
+            {
+                "q": "Osmanlıcılık hangi akımın parçalayıcı etkisini azaltmayı amaçlar?",
+                "a": [
+                    "Milliyetçilik",
+                    "Pozitivizm",
+                    "Hümanizm",
+                    "Solidarizm"
+                ]
+            },
+            {
+                "q": "1876 anayasasının 8. maddesi hangi düşünceyi yansıtır?",
+                "a": [
+                    "Osmanlıcılık",
+                    "Sosyalizm",
+                    "Turancılık",
+                    "Liberalizm"
+                ]
+            },
+            {
+                "q": "Osmanlıcılığı zayıflatan temel gelişme?",
+                "a": [
+                    "Balkan Savaşları",
+                    "Lale Devri",
+                    "Rönesans",
+                    "Coğrafi Keşifler"
+                ]
+            },
+            {
+                "q": "Osmanlıcılıkla ilişkilendirilen isim?",
+                "a": [
+                    "Mithat Paşa",
+                    "Prens Sabahaddin",
+                    "Hüseyin Hilmi",
+                    "Abdullah Cevdet"
+                ]
+            },
+            {
+                "q": "Batıcılığın temel fikri?",
+                "a": [
+                    "Batı'nın belirli ölçülerde örnek alınması",
+                    "Batı ile bütün ilişkilerin kesilmesi",
+                    "Yerel beyliklere dönüş",
+                    "Sanayinin reddedilmesi"
+                ]
+            },
+            {
+                "q": "Batıcılığın temsilcilerinden biri?",
+                "a": [
+                    "Abdullah Cevdet",
+                    "Yusuf Akçura",
+                    "Hüseyin Hilmi",
+                    "Prens Sabahaddin"
+                ]
+            },
+            {
+                "q": "Batıcılıkla ilişkili yayın organı?",
+                "a": [
+                    "İçtihad",
+                    "Türk Yurdu",
+                    "İştirak",
+                    "Sebilürreşad"
+                ]
+            },
+            {
+                "q": "Pek Uyanık Bir Uyku yazısının sahibi?",
+                "a": [
+                    "Kılıçzade Hakkı",
+                    "Mehmed Akif",
+                    "Yusuf Akçura",
+                    "Hüseyin Hilmi"
+                ]
+            },
+            {
+                "q": "İslamcılığın birlik için temel aldığı kurum?",
+                "a": [
+                    "Halifelik",
+                    "Meclis-i Ayan",
+                    "Düyun-u Umumiye",
+                    "Türk Ocakları"
+                ]
+            },
+            {
+                "q": "İslamcıların Batı'dan alınmasını savunduğu unsurlar?",
+                "a": [
+                    "Bilim, teknik ve sanayi",
+                    "Tüm dinî ve toplumsal kurumlar",
+                    "Yalnız kıyafet",
+                    "Feodalite"
+                ]
+            },
+            {
+                "q": "İslamcılığın temsilcilerinden biri?",
+                "a": [
+                    "Mehmed Akif",
+                    "Abdullah Cevdet",
+                    "Prens Sabahaddin",
+                    "Hüseyin Hilmi"
+                ]
+            },
+            {
+                "q": "İslamcılıkla ilişkilendirilen yayın?",
+                "a": [
+                    "Sebilürreşad",
+                    "Türk Yurdu",
+                    "İştirak",
+                    "İçtihad"
+                ]
+            },
+            {
+                "q": "Sunuma göre İslamcılığın zayıflamasına yol açan gelişmeler?",
+                "a": [
+                    "Arap isyanları ve Arnavutluk'un ayrılması",
+                    "Matbaanın kurulması",
+                    "Rönesans",
+                    "Sened-i İttifak"
+                ]
+            },
+            {
+                "q": "Türkçülük ilk hangi alanlardaki çalışmalarla gelişti?",
+                "a": [
+                    "Edebiyat ve tarih",
+                    "Yalnız askerî eğitim",
+                    "Yalnız maliye",
+                    "Yalnız denizcilik"
+                ]
+            },
+            {
+                "q": "Türkçülüğe öncülük eden kesim?",
+                "a": [
+                    "Rusya'daki Türkler",
+                    "İtalyan tüccarlar",
+                    "Fransız soylular",
+                    "İngiliz sanayiciler"
+                ]
+            },
+            {
+                "q": "Türkçülük temsilcisi?",
+                "a": [
+                    "Yusuf Akçura",
+                    "Prens Sabahaddin",
+                    "Hüseyin Hilmi",
+                    "Abdullah Cevdet"
+                ]
+            },
+            {
+                "q": "1912'de kurulan Türkçü kuruluş?",
+                "a": [
+                    "Türk Ocakları",
+                    "Ahrar Fırkası",
+                    "İştirak Fırkası",
+                    "Hürriyet ve İtilaf"
+                ]
+            },
+            {
+                "q": "Türkçülükle ilişkili yayın?",
+                "a": [
+                    "Türk Yurdu",
+                    "Volkan",
+                    "İştirak",
+                    "İçtihad"
+                ]
+            },
+            {
+                "q": "Balkan Savaşları sonrası güçlenen akım?",
+                "a": [
+                    "Türkçülük",
+                    "Osmanlıcılık",
+                    "Feodalizm",
+                    "Skolastik"
+                ]
+            },
+            {
+                "q": "Adem-i merkeziyetçiliğin önde gelen temsilcisi?",
+                "a": [
+                    "Prens Sabahaddin",
+                    "Ziya Gökalp",
+                    "Mehmed Akif",
+                    "Hüseyin Hilmi"
+                ]
+            },
+            {
+                "q": "Adem-i merkeziyetçilik hangi yönetim anlayışını savunur?",
+                "a": [
+                    "Yerel idarelerin güçlendirilmesi",
+                    "Tüm yetkinin merkezde toplanması",
+                    "Meclisin kaldırılması",
+                    "Müsadere"
+                ]
+            },
+            {
+                "q": "Prens Sabahaddin'in ekonomi anlayışı?",
+                "a": [
+                    "Teşebbüs-ü şahsi",
+                    "Tam devlet tekeli",
+                    "Feodal bağlılık",
+                    "Müsadere"
+                ]
+            },
+            {
+                "q": "Adem-i merkeziyetçiliği savunan fırka?",
+                "a": [
+                    "Ahrar Fırkası",
+                    "Osmanlı Sosyalist Fırkası",
+                    "İttihad-ı Osmani",
+                    "Meclis-i Ayan"
+                ]
+            },
+            {
+                "q": "Sosyalizmin Osmanlı'da sınırlı kalmasının sunumdaki nedeni?",
+                "a": [
+                    "Sanayileşmenin ve işçi sınıfının yeterince gelişmemesi",
+                    "Matbaanın bulunmaması",
+                    "Tüm işçilerin soylu olması",
+                    "Balkan Savaşlarının hiç yaşanmaması"
+                ]
+            },
+            {
+                "q": "Osmanlı Sosyalist Fırkası'nın kurucusu?",
+                "a": [
+                    "İştirakçi Hüseyin Hilmi",
+                    "Prens Sabahaddin",
+                    "Ziya Gökalp",
+                    "Mithat Paşa"
+                ]
+            },
+            {
+                "q": "Osmanlı Sosyalist Fırkası'nın kuruluş yılı?",
+                "a": [
+                    "1910",
+                    "1876",
+                    "1908",
+                    "1912"
+                ]
+            },
+            {
+                "q": "Sosyalizmin yayın organı?",
+                "a": [
+                    "İştirak",
+                    "Türk Yurdu",
+                    "Sebilürreşad",
+                    "İçtihad"
+                ]
+            },
+            {
+                "q": "Düşünce akımları arasındaki sınırlar nasıldı?",
+                "a": [
+                    "Kesin değildi, kişiler birden fazla akıma yakın olabilirdi",
+                    "Tamamen kapalı ve değişmezdi",
+                    "Sadece iki akım vardı",
+                    "Her düşünür yalnız bir akıma bağlıydı"
+                ]
+            }
+        ]
+    },
+    {
+        "title": "Trablusgarp ve Balkan Savaşları",
+        "questions": [
+            {
+                "q": "İtalya'nın Trablusgarp'a yönelmesinin ekonomik nedeni?",
+                "a": [
+                    "Hammadde ve pazar arayışı",
+                    "Feodaliteyi yeniden kurmak",
+                    "Osmanlıcılığı yaymak",
+                    "Dış borçları ödemek"
+                ]
+            },
+            {
+                "q": "Trablusgarp'ın Osmanlı için önemi?",
+                "a": [
+                    "Afrika'daki son toprak parçası olması",
+                    "İlk daimi elçilik olması",
+                    "Anayasanın ilan edildiği yer olması",
+                    "İlk sanayi şehri olması"
+                ]
+            },
+            {
+                "q": "Osmanlı'nın Trablusgarp'a kara ulaşımının zorluğu neden kaynaklandı?",
+                "a": [
+                    "Mısır ve Tunus'un kaybedilmesi",
+                    "Edirne'nin geri alınması",
+                    "Reval görüşmesi",
+                    "Meşrutiyetin ilanı"
+                ]
+            },
+            {
+                "q": "Trablusgarp Savaşı'nda Mısır'ı kontrol eden ülke?",
+                "a": [
+                    "İngiltere",
+                    "İtalya",
+                    "Rusya",
+                    "Almanya"
+                ]
+            },
+            {
+                "q": "Osmanlı Trablusgarp'ta nasıl direniş örgütledi?",
+                "a": [
+                    "Gönüllü subayların yerli halkla işbirliğiyle",
+                    "Bütün ordusunu kara yoluyla göndererek",
+                    "Rus donanmasını kullanarak",
+                    "Hiç direniş göstermeyerek"
+                ]
+            },
+            {
+                "q": "İtalyan mallarına yönelik iç tepki?",
+                "a": [
+                    "Boykot",
+                    "İttifak",
+                    "Müsadere fermanı",
+                    "Anayasa değişikliği"
+                ]
+            },
+            {
+                "q": "İtalya Osmanlı'yı barışa zorlamak için hangi adaları işgal etti?",
+                "a": [
+                    "On İki Ada",
+                    "Kıbrıs",
+                    "Girit",
+                    "Kırım"
+                ]
+            },
+            {
+                "q": "Trablusgarp Savaşı'nı bitiren antlaşma?",
+                "a": [
+                    "Uşi",
+                    "Londra",
+                    "Pasarofça",
+                    "Karlofça"
+                ]
+            },
+            {
+                "q": "Osmanlı'nın Trablusgarp'tan dikkatini çekmesine yol açan gelişme?",
+                "a": [
+                    "Balkan Savaşları",
+                    "Fransız İhtilali",
+                    "Lale Devri",
+                    "Viyana Kongresi"
+                ]
+            },
+            {
+                "q": "I. Balkan Savaşı sonrasında en büyük payı alan Balkan devleti?",
+                "a": [
+                    "Bulgaristan",
+                    "Karadağ",
+                    "Sırbistan",
+                    "Yunanistan"
+                ]
+            },
+            {
+                "q": "II. Balkan Savaşı'nın temel nedeni?",
+                "a": [
+                    "Balkan devletleri arasındaki paylaşım anlaşmazlığı",
+                    "Osmanlı'nın İtalya'ya savaş ilanı",
+                    "Reval görüşmesi",
+                    "Tanzimat'ın ilanı"
+                ]
+            },
+            {
+                "q": "II. Balkan Savaşı'nı başlatan Bulgaristan hangi devletlere saldırdı?",
+                "a": [
+                    "Sırbistan ve Yunanistan",
+                    "İngiltere ve Fransa",
+                    "Rusya ve Almanya",
+                    "İtalya ve Osmanlı"
+                ]
+            },
+            {
+                "q": "II. Balkan Savaşı Osmanlı'ya hangi fırsatı sağladı?",
+                "a": [
+                    "Edirne'yi geri almak",
+                    "Trablusgarp'ı geri almak",
+                    "Mısır'ı geri almak",
+                    "Tunus'u geri almak"
+                ]
+            },
+            {
+                "q": "Balkan Savaşları sonucunda bağımsızlığını ilan eden ülke?",
+                "a": [
+                    "Arnavutluk",
+                    "İtalya",
+                    "Almanya",
+                    "İngiltere"
+                ]
+            },
+            {
+                "q": "Balkan Savaşları sonrasında tamamen kaybedilen bölge?",
+                "a": [
+                    "Makedonya",
+                    "Anadolu",
+                    "İstanbul",
+                    "Suriye"
+                ]
+            },
+            {
+                "q": "Sunumda Osmanlı'nın Avrupa topraklarının kayıp oranı?",
+                "a": [
+                    "%83",
+                    "%30",
+                    "%10",
+                    "%50"
+                ]
+            },
+            {
+                "q": "Balkan Savaşları'nın toplumsal sonucu?",
+                "a": [
+                    "Türk ve Müslüman nüfusun göç etmek zorunda kalması",
+                    "Balkanlardan göçün tamamen durması",
+                    "Feodalitenin ortadan kalkması",
+                    "Sanayi Devrimi'nin başlaması"
+                ]
+            },
+            {
+                "q": "Osmanlı ordusunun Balkan yenilgilerinde etkili unsur?",
+                "a": [
+                    "Haberleşme eksikliği ve plansızlık",
+                    "Eksiksiz koordinasyon",
+                    "Siyasi çekişmelerin bulunmaması",
+                    "Düşmanların savaşmaması"
+                ]
+            }
+        ]
+    },
+    {
+        "title": "I. Dünya Savaşı — nedenler, cepheler, sonuçlar",
+        "questions": [
+            {
+                "q": "Sunuma göre I. Dünya Savaşı'nın temel nedeni?",
+                "a": [
+                    "Hammadde ve pazar paylaşımı mücadelesi",
+                    "Yalnız hanedan evlilikleri",
+                    "Yalnız bir suikast",
+                    "Matbaanın kurulması"
+                ]
+            },
+            {
+                "q": "Geç siyasi birliklerini kurup sanayileşen iki ülke?",
+                "a": [
+                    "Almanya ve İtalya",
+                    "İngiltere ve Fransa",
+                    "Rusya ve İngiltere",
+                    "Osmanlı ve Fransa"
+                ]
+            },
+            {
+                "q": "Alsas-Loren meselesi hangi savaşın ikincil nedenleri arasında?",
+                "a": [
+                    "I. Dünya Savaşı",
+                    "Trablusgarp",
+                    "93 Harbi",
+                    "Kösedağ"
+                ]
+            },
+            {
+                "q": "Balkanlarda Rusya'nın izlediği ideoloji?",
+                "a": [
+                    "Panslavizm",
+                    "Pangermenizm",
+                    "Solidarizm",
+                    "Osmanlıcılık"
+                ]
+            },
+            {
+                "q": "Balkanlarda Avusturya-Macaristan ile ilişkilendirilen akım?",
+                "a": [
+                    "Pangermenizm",
+                    "Panslavizm",
+                    "Hümanizm",
+                    "Osmanlıcılık"
+                ]
+            },
+            {
+                "q": "Savaşın başlamasına yol açan suikast nerede gerçekleşti?",
+                "a": [
+                    "Saraybosna",
+                    "Reval",
+                    "Londra",
+                    "Paris"
+                ]
+            },
+            {
+                "q": "Suikast sonucu öldürülen Avusturya-Macaristan veliahtı?",
+                "a": [
+                    "Franz Ferdinand",
+                    "Wilhelm II",
+                    "Napolyon",
+                    "Metternich"
+                ]
+            },
+            {
+                "q": "I. Dünya Savaşı'nın başlangıç tarihi?",
+                "a": [
+                    "28 Temmuz 1914",
+                    "28 Haziran 1914",
+                    "23 Ocak 1913",
+                    "13 Nisan 1909"
+                ]
+            },
+            {
+                "q": "Avusturya-Macaristan'ın savaş ilan ettiği ülke?",
+                "a": [
+                    "Sırbistan",
+                    "Almanya",
+                    "İtalya",
+                    "İngiltere"
+                ]
+            },
+            {
+                "q": "Savaşın başında Sırbistan'ı destekleyen büyük devlet?",
+                "a": [
+                    "Rusya",
+                    "Almanya",
+                    "Avusturya-Macaristan",
+                    "Osmanlı"
+                ]
+            },
+            {
+                "q": "Osmanlı savaştan önce hangi tarafla yakınlaşma girişiminde bulunup sonuç alamadı?",
+                "a": [
+                    "İtilaf devletleri",
+                    "Yalnız Bulgaristan",
+                    "Yalnız İtalya",
+                    "Yalnız Japonya"
+                ]
+            },
+            {
+                "q": "Osmanlı gizli ittifakı hangi ülkeyle yaptı?",
+                "a": [
+                    "Almanya",
+                    "İngiltere",
+                    "Rusya",
+                    "Fransa"
+                ]
+            },
+            {
+                "q": "Osmanlı'nın savaşa girişine yol açan olay?",
+                "a": [
+                    "Yavuz ve Midilli'nin Rus limanlarını bombalaması",
+                    "Reval görüşmesi",
+                    "Babıali Baskını",
+                    "Uşi Antlaşması"
+                ]
+            },
+            {
+                "q": "Almanya Osmanlı'nın halifelik gücünden niçin yararlanmak istedi?",
+                "a": [
+                    "İngiliz sömürgelerindeki Müslümanları harekete geçirmek",
+                    "Fransız monarşisini geri getirmek",
+                    "Balkanlarda feodalite kurmak",
+                    "Daimi elçilik açmak"
+                ]
+            },
+            {
+                "q": "Savaşa girişten sonra cihat ilan eden padişah?",
+                "a": [
+                    "Mehmed Reşad",
+                    "II. Mahmud",
+                    "III. Selim",
+                    "II. Abdülhamid"
+                ]
+            },
+            {
+                "q": "Almanya'nın Osmanlı'yı savaşa sokmak istemesinde stratejik amaç?",
+                "a": [
+                    "İngiltere'nin sömürgeleriyle bağlantısını zayıflatmak",
+                    "Rusya'yı Osmanlı müttefiki yapmak",
+                    "Osmanlı'yı savaş dışında tutmak",
+                    "İtalya'nın sanayisini geliştirmek"
+                ]
+            },
+            {
+                "q": "Osmanlı'nın taarruz cepheleri?",
+                "a": [
+                    "Kafkas ve Kanal",
+                    "Çanakkale ve Irak",
+                    "Hicaz ve Yemen",
+                    "Galiçya ve Makedonya"
+                ]
+            },
+            {
+                "q": "Hangisi savunma cephesidir?",
+                "a": [
+                    "Çanakkale",
+                    "Kanal",
+                    "Kafkas",
+                    "Galiçya"
+                ]
+            },
+            {
+                "q": "Hangisi yardım cephesidir?",
+                "a": [
+                    "Galiçya",
+                    "Kanal",
+                    "Irak",
+                    "Kafkas"
+                ]
+            },
+            {
+                "q": "Kafkas Cephesi'nde başlıca rakip?",
+                "a": [
+                    "Rusya",
+                    "İtalya",
+                    "Almanya",
+                    "Bulgaristan"
+                ]
+            },
+            {
+                "q": "Kanal Cephesi'nde başlıca rakip?",
+                "a": [
+                    "İngiltere",
+                    "Almanya",
+                    "Avusturya-Macaristan",
+                    "Bulgaristan"
+                ]
+            },
+            {
+                "q": "Schlieffen Planı'nın genel amacı?",
+                "a": [
+                    "Fransa'yı kısa sürede savaş dışı bırakmak",
+                    "Osmanlı'yı savaş dışında tutmak",
+                    "Balkan Savaşlarını bitirmek",
+                    "İtalya'yı işgal etmek"
+                ]
+            },
+            {
+                "q": "Almanya'nın Belçika'yı işgal etmesi hangi ülkenin savaşa girişine yol açtı?",
+                "a": [
+                    "İngiltere",
+                    "Osmanlı",
+                    "Bulgaristan",
+                    "Avusturya-Macaristan"
+                ]
+            },
+            {
+                "q": "Batı Cephesi'nde Alman ilerleyişinin durduğu muharebe bölgesi?",
+                "a": [
+                    "Marne",
+                    "Kafkas",
+                    "Galiçya",
+                    "Trablusgarp"
+                ]
+            },
+            {
+                "q": "Batı Cephesi savaşının genel niteliği?",
+                "a": [
+                    "Uzun süreli siper savaşı",
+                    "Birkaç günde kesin zafer",
+                    "Yalnız deniz savaşı",
+                    "Hiç kara muharebesi olmaması"
+                ]
+            }
+        ]
+    }
+];
+        const key = 'tarih-final-v1';
+        const $ = id => document.getElementById(id);
+        const all = groups.flatMap((g,t) => g.questions.map((q,i) => ({ ...q, t, id: t + '-' + i })));
+        let saved = {};
+        try { saved = JSON.parse(localStorage.getItem(key) || '{}'); } catch {}
+        let run = [], answers = [], pos = 0, exam = false;
+
+        function shuffle(items) {
+            const a = [...items];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function status() {
+            const correct = all.filter(q => saved[q.id] === true).length;
+            const wrong = all.filter(q => saved[q.id] === false).length;
+            $('status').textContent = all.length + ' soru · ' + correct + ' doğru · ' + wrong + ' tekrar bekliyor';
+        }
+
+        function save(q, value) {
+            saved[q.id] = value;
+            try { localStorage.setItem(key, JSON.stringify(saved)); } catch {}
+            status();
+        }
+
+        function element(tag, text, cls) {
+            const node = document.createElement(tag);
+            if (text !== undefined) node.textContent = text;
+            if (cls) node.className = cls;
+            return node;
+        }
+
+        function button(text, fn, cls) {
+            const node = element('button', text, cls);
+            node.type = 'button';
+            node.onclick = fn;
+            return node;
+        }
+
+        function start(pool, isExam) {
+            exam = isExam;
+            run = shuffle(pool).map(q => ({ ...q, choices: shuffle(q.a) }));
+            answers = Array(run.length).fill(null);
+            pos = 0;
+            render();
+            $('panel').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function render() {
+            const panel = $('panel');
+            panel.replaceChildren();
+            if (!run.length) {
+                panel.append(element('p', 'Bu bölümde çözülecek soru bulunmuyor.'));
+                return;
+            }
+            const q = run[pos];
+            const card = element('div', undefined, 'card');
+            const progress = element('progress');
+            progress.max = run.length;
+            progress.value = answers.filter(a => a !== null).length;
+            card.append(element('small', groups[q.t].title + ' · Soru ' + (pos + 1) + '/' + run.length), progress, element('h2', q.q));
+            q.choices.forEach((choice, i) => {
+                let cls = 'option';
+                if (answers[pos] === choice) cls += ' selected';
+                if (!exam && answers[pos] !== null) {
+                    if (choice === q.a[0]) cls += ' correct';
+                    else if (answers[pos] === choice) cls += ' incorrect';
+                }
+                const b = button(String.fromCharCode(65 + i) + ') ' + choice, () => {
+                    answers[pos] = choice;
+                    if (!exam) save(q, choice === q.a[0]);
+                    render();
+                }, cls);
+                b.disabled = !exam && answers[pos] !== null;
+                card.append(b);
+            });
+            if (!exam && answers[pos] !== null) {
+                card.append(element('p', 'Doğru cevap: ' + q.a[0], 'correct'));
+            }
+            const row = element('div', undefined, 'row');
+            const prev = button('← Önceki', () => { pos--; render(); });
+            prev.disabled = pos === 0;
+            row.append(prev, button(pos === run.length - 1 ? 'Testi bitir' : 'Sonraki →', () => {
+                if (pos === run.length - 1) finish();
+                else { pos++; render(); }
+            }, 'primary'));
+            card.append(row);
+            panel.append(card);
+        }
+
+        function finish() {
+            const panel = $('panel');
+            panel.replaceChildren();
+            let score = 0;
+            run.forEach((q,i) => {
+                const ok = answers[i] === q.a[0];
+                if (ok) score++;
+                if (answers[i] !== null) save(q, ok);
+            });
+            const summary = element('div', undefined, 'card');
+            summary.append(element('h2', score + '/' + run.length + ' doğru · ' + Math.round(score / run.length * 100) + '/100'), element('p', answers.filter(a => a === null).length + ' boş soru'));
+            panel.append(summary);
+            run.forEach((q,i) => {
+                const card = element('div', undefined, 'card');
+                card.append(element('small', groups[q.t].title), element('h3', (i + 1) + '. ' + q.q), element('p', 'Cevabın: ' + (answers[i] || 'Boş')), element('p', 'Doğru cevap: ' + q.a[0], answers[i] === q.a[0] ? 'correct' : 'incorrect'));
+                panel.append(card);
+            });
+            panel.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        groups.forEach((g,i) => {
+            const opt = element('option', g.title + ' (' + g.questions.length + ')');
+            opt.value = i;
+            $('topic').append(opt);
+        });
+
+        $('final').onclick = () => {
+            const counts = [1, 1, 2, 4, 3, 3, 2, 2, 2];
+            start(counts.flatMap((n,t) => shuffle(all.filter(q => q.t === t)).slice(0,n)), true);
+        };
+        $('practice').onclick = () => start(all.filter(q => q.t === Number($('topic').value)), false);
+        $('wrong').onclick = () => start(all.filter(q => saved[q.id] === false), false);
+        $('notes').onclick = () => {
+            const panel = $('panel');
+            panel.replaceChildren(element('h2', 'Konu tekrarları'));
+            groups.forEach((g,t) => {
+                const d = element('details', undefined, 'card');
+                d.append(element('summary', g.title));
+                const list = element('ul');
+                all.filter(q => q.t === t).forEach(q => list.append(element('li', q.q + ' — ' + q.a[0])));
+                d.append(list);
+                panel.append(d);
+            });
+        };
+        $('reset').onclick = () => {
+            if (!confirm('İnkılap Tarihi ilerlemesi sıfırlansın mı?')) return;
+            try { localStorage.removeItem(key); } catch {}
+            saved = {};
+            run = [];
+            $('panel').replaceChildren();
+            status();
+        };
+        status();
+    </script>
+</body>
+</html>
