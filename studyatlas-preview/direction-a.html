@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Kütüphane — StudyAtlas Tasarım Yönü A</title>
+<style>
+  :root {
+    --bg: #F1EDE0;
+    --surface: #FBF9F2;
+    --surface-alt: #E6E0CF;
+    --ink: #1E2A22;
+    --ink-muted: #4A5347;
+    --border: #C9C1AB;
+    --accent: #1F4D36;
+    --accent-ink: #FBF9F2;
+    --secondary: #734806;
+    --secondary-soft: #F0DDB0;
+    --correct: #1F6038;
+    --wrong: #9A2B1E;
+    --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+    --font-sans: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    --font-mono: Consolas, Menlo, 'Roboto Mono', monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 15px; line-height: 1.5; overflow-x: hidden; }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--ink); }
+  button, input, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .proto-strip { background: #1E2A22; color: #F1EDE0; font-size: 12px; padding: 6px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .proto-strip a { color: #F0DDB0; font-weight: 600; }
+  .proto-strip .views { display: flex; gap: 12px; }
+
+  /* Masthead 72px */
+  .masthead { height: 72px; border-bottom: 1px solid var(--border); background: var(--bg); position: sticky; top: 0; z-index: 20; }
+  .masthead-inner { max-width: 1440px; height: 100%; margin: 0 auto; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .wordmark { font-family: var(--font-serif); font-size: 22px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+  .wordmark svg { color: var(--accent); }
+  .top-nav { display: flex; gap: 28px; align-items: center; }
+  .top-nav button { background: none; border: 0; padding: 24px 0 21px; border-bottom: 3px solid transparent; cursor: pointer; font-size: 15px; color: var(--ink-muted); }
+  .top-nav button[aria-current="page"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--accent); }
+  .top-nav button:hover { color: var(--ink); }
+  .mast-right { display: flex; align-items: center; gap: 14px; }
+  .mast-search { border: 1px solid var(--ink-muted); background: var(--surface); padding: 7px 12px; width: 210px; font-size: 14px; border-radius: 2px; }
+  .lang-btn { border: 1px solid var(--border); background: transparent; padding: 6px 10px; font-size: 13px; border-radius: 2px; cursor: pointer; min-height: 36px; }
+
+  /* 3-column editorial desk: 248 | 700 | 316 */
+  .desk { max-width: 1440px; margin: 0 auto; padding: 36px 40px 64px; display: grid; grid-template-columns: 248px minmax(0, 700px) 316px; gap: 48px; align-items: start; }
+  .rail-left, .rail-right { position: sticky; top: 108px; }
+  .rail-title { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .center-sheet { background: var(--surface); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--border); padding: 40px 44px 48px; min-height: 620px; }
+
+  /* Left shelf */
+  .shelf-list { list-style: none; margin: 0; padding: 0; }
+  .shelf-list li { border-bottom: 1px solid var(--border); }
+  .shelf-list button, .shelf-list a { display: block; width: 100%; text-align: left; background: none; border: 0; border-left: 3px solid transparent; padding: 11px 10px 11px 12px; font-size: 14px; color: var(--ink); text-decoration: none; cursor: pointer; }
+  .shelf-list .active { border-left-color: var(--secondary); font-weight: 600; background: var(--surface-alt); }
+  .shelf-meta { display: block; font-size: 12px; color: var(--ink-muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .text-action { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 14px; font-weight: 600; color: var(--accent); background: none; border: 0; padding: 6px 0; cursor: pointer; }
+
+  /* Typography */
+  h1.book-h1 { font-family: var(--font-serif); font-size: 40px; line-height: 1.15; font-weight: 400; margin: 0 0 12px; letter-spacing: -0.015em; }
+  h2.book-h2 { font-family: var(--font-serif); font-size: 26px; line-height: 1.25; font-weight: 400; margin: 32px 0 12px; }
+  h3.book-h3 { font-family: var(--font-serif); font-size: 20px; line-height: 1.3; font-weight: 600; margin: 24px 0 8px; }
+  .eyebrow { font-size: 13px; color: var(--secondary); font-weight: 600; margin: 0 0 8px; letter-spacing: 0.02em; }
+  .lead { font-family: var(--font-serif); font-size: 19px; line-height: 1.6; color: var(--ink-muted); margin: 0 0 22px; }
+  .prose { font-family: var(--font-serif); font-size: 19px; line-height: 1.68; max-width: 68ch; margin: 0 0 16px; }
+  .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); padding: 12px 22px; min-height: 44px; font-size: 15px; font-weight: 600; border-radius: 2px; cursor: pointer; text-decoration: none; }
+  .btn-primary:hover { background: #173a29; color: var(--accent-ink); }
+  .btn-secondary { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--ink); border: 1px solid var(--ink-muted); padding: 10px 18px; min-height: 44px; font-size: 14px; font-weight: 600; border-radius: 2px; cursor: pointer; }
+
+  /* Table of contents with dot leaders */
+  .toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 36px; margin-top: 16px; }
+  .toc-group-title { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--secondary); margin: 0 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
+  .toc-list { list-style: none; margin: 0; padding: 0; }
+  .toc-list li { display: flex; align-items: baseline; gap: 6px; padding: 5px 0; font-size: 15px; }
+  .toc-list .dots { flex: 1; border-bottom: 1px dotted var(--border); transform: translateY(-4px); }
+  .toc-list .cnt { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--ink-muted); white-space: nowrap; }
+  .fact-line { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 13px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+
+  /* Right rail */
+  .today-row { display: block; padding: 13px 0; border-bottom: 1px solid var(--border); text-decoration: none; color: inherit; cursor: pointer; background: none; border-left: 0; border-right: 0; border-top: 0; width: 100%; text-align: left; }
+  .today-row:hover .today-val { color: var(--accent); text-decoration: underline; }
+  .today-lbl { font-size: 12px; color: var(--ink-muted); display: block; }
+  .today-val { font-family: var(--font-serif); font-size: 20px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .today-sub { font-size: 13px; color: var(--secondary); display: block; margin-top: 1px; }
+  .margin-note { border-left: 3px solid var(--secondary); background: var(--secondary-soft); padding: 12px 14px; font-size: 14px; line-height: 1.5; margin-bottom: 16px; }
+  .margin-note strong { color: var(--secondary); display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+
+  /* Catalog tree & rows */
+  .tree { list-style: none; margin: 12px 0 0; padding: 0; font-size: 14px; }
+  .tree summary { cursor: pointer; padding: 7px 6px; font-weight: 600; color: var(--ink); border-bottom: 1px solid var(--border); list-style: none; }
+  .tree summary::before { content: "▸ "; color: var(--accent); }
+  .tree details[open] > summary::before { content: "▾ "; }
+  .tree .sub { list-style: none; margin: 0; padding: 0 0 6px 14px; }
+  .tree .sub button { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 6px 8px; cursor: pointer; color: var(--ink-muted); border-left: 2px solid transparent; font-size: 13.5px; }
+  .tree .sub button.sel { color: var(--ink); font-weight: 600; border-left-color: var(--secondary); background: var(--surface-alt); }
+  .chapter-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--border); }
+  .chapter-row h3 { font-family: var(--font-serif); font-size: 19px; font-weight: 600; margin: 0 0 4px; }
+  .chapter-row p { margin: 0; font-size: 14px; color: var(--ink-muted); }
+  .chapter-cnt { font-size: 13px; color: var(--ink-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .hl { background: var(--secondary-soft); padding: 0 2px; }
+
+  /* Study formula & quiz & card */
+  .formula-band { margin: 22px 0; padding: 18px 20px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); text-align: center; font-family: var(--font-serif); font-size: 22px; background: var(--bg); }
+  .q-block { margin-top: 28px; padding-top: 20px; border-top: 2px solid var(--ink); }
+  .q-opt { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; min-height: 48px; padding: 10px 14px; margin-bottom: 8px; background: var(--bg); border: 1px solid var(--border); border-radius: 2px; cursor: pointer; font-size: 15px; }
+  .q-opt:hover { border-color: var(--accent); }
+  .q-opt.correct { border-color: var(--correct); background: #E3EFE7; font-weight: 600; }
+  .q-opt.wrong { border-color: var(--wrong); background: #F7E5E3; }
+  .q-letter { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--ink-muted); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; flex-shrink: 0; }
+  .q-explain { margin-top: 10px; padding: 12px 14px; border-left: 3px solid var(--correct); background: var(--surface-alt); font-size: 14px; }
+  .flashcard-sheet { border: 1px solid var(--ink-muted); background: var(--surface); padding: 28px; margin-top: 24px; min-height: 200px; }
+  .flashcard-back { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); font-family: var(--font-serif); font-size: 18px; }
+  .rate-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+  .rate-btn { min-height: 44px; border: 1px solid var(--border); background: var(--bg); cursor: pointer; font-size: 13px; font-weight: 600; border-radius: 2px; }
+  .rate-btn:hover { border-color: var(--accent); }
+
+  /* Mobile bottom bar */
+  .mobile-nav { display: none; }
+  [hidden] { display: none !important; }
+
+  @media (max-width: 1120px) {
+    .desk { grid-template-columns: 1fr; padding: 20px 16px 88px; gap: 24px; }
+    .rail-left, .rail-right { position: static; }
+    .center-sheet { padding: 24px 20px 32px; min-height: 0; }
+    .masthead { height: 54px; }
+    .masthead-inner { padding: 0 16px; }
+    .top-nav, .mast-search { display: none; }
+    .toc-grid { grid-template-columns: 1fr; }
+    h1.book-h1 { font-size: 30px; }
+    .prose { font-size: 17px; }
+    .mobile-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 60px; background: var(--bg); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); z-index: 30; }
+    .mobile-nav button { background: none; border: 0; border-top: 2px solid transparent; font-size: 12px; font-weight: 600; color: var(--ink-muted); cursor: pointer; }
+    .mobile-nav button[aria-current="page"] { color: var(--ink); border-top-color: var(--accent); }
+    .rate-row { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+  <div class="proto-strip">
+    <span><strong>PROTOTİP VERİSİ</strong> · Yön A: <em>Kütüphane</em> (Warm Editorial Reading Desk)</span>
+    <span class="views">
+      <a href="index.html">← Tüm Yönler</a>
+      <a href="?view=home">Ana Sayfa</a>
+      <a href="?view=catalog">Katalog</a>
+      <a href="?view=study">Çalışma</a>
+    </span>
+  </div>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="wordmark" href="?view=home">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        StudyAtlas
+      </a>
+      <nav class="top-nav" aria-label="Ana menü">
+        <button data-nav="home" aria-current="page">Bugün</button>
+        <button data-nav="catalog">Katalog</button>
+        <button data-nav="study">Çalışma</button>
+        <button type="button">İlerleme</button>
+      </nav>
+      <div class="mast-right">
+        <input class="mast-search" type="search" aria-label="Ders veya konu ara" placeholder="Ders veya konu ara…" />
+        <button class="lang-btn" type="button">TR / EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW: HOME -->
+  <main id="view-home" class="desk">
+    <aside class="rail-left">
+      <h2 class="rail-title">Rafım</h2>
+      <ul class="shelf-list">
+        <li><a class="active" href="?view=study">TYT · Matematik<span class="shelf-meta">8 bölüm · 68 soru</span></a></li>
+        <li><a href="?view=catalog">Üniversite · Lineer Cebir<span class="shelf-meta">6 bölüm · 48 soru</span></a></li>
+        <li><a href="?view=catalog">YÖKDİL · Fen<span class="shelf-meta">2 bölüm · 12 soru</span></a></li>
+      </ul>
+      <button class="text-action" type="button">+ Hedef ekle (sınav veya ders)</button>
+      <p style="font-size:12px;color:var(--ink-muted);margin-top:16px;line-height:1.45;">
+        Birden fazla sınav ve üniversite dersi seçebilirsin; tüm katalog zorla atanmaz.
+      </p>
+    </aside>
+
+    <article class="center-sheet">
+      <p class="eyebrow">TYT Matematik · Bölüm 1 / 8</p>
+      <h1 class="book-h1">Fonksiyonlar ve İkinci Dereceden Denklemler</h1>
+      <p class="lead">Bileşke fonksiyon, diskriminant, Vieta bağıntıları ve parabolün tepe noktası. Çalışılmış örnekler ve özgün sorular tek okuma akışında.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+        <a class="btn-primary" href="?view=study">Okumaya devam et →</a>
+        <a class="btn-secondary" href="?view=catalog">Kataloğu aç</a>
+      </div>
+
+      <h2 class="book-h2">İçindekiler</h2>
+      <div class="toc-grid">
+        <div>
+          <h3 class="toc-group-title">Ulusal Sınavlar</h3>
+          <ul class="toc-list">
+            <li><span>YKS (TYT + AYT)</span><span class="dots"></span><span class="cnt">27 ders</span></li>
+            <li><span>KPSS</span><span class="dots"></span><span class="cnt">16 ders</span></li>
+            <li><span>LGS</span><span class="dots"></span><span class="cnt">8 ders</span></li>
+            <li><span>ALES &amp; DGS</span><span class="dots"></span><span class="cnt">8 ders</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="toc-group-title">Sağlık &amp; Mesleki</h3>
+          <ul class="toc-list">
+            <li><span>TUS</span><span class="dots"></span><span class="cnt">12 ders</span></li>
+            <li><span>Hukuk</span><span class="dots"></span><span class="cnt">4 ders</span></li>
+            <li><span>İSG</span><span class="dots"></span><span class="cnt">2 ders</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="toc-group-title">Yabancı Dil</h3>
+          <ul class="toc-list">
+            <li><span>YDS</span><span class="dots"></span><span class="cnt">5 ders</span></li>
+            <li><span>YÖKDİL</span><span class="dots"></span><span class="cnt">3 ders</span></li>
+            <li><span>IELTS</span><span class="dots"></span><span class="cnt">1 ders</span></li>
+            <li><span>TOEFL</span><span class="dots"></span><span class="cnt">1 ders</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="toc-group-title">Üniversite</h3>
+          <ul class="toc-list">
+            <li><span>Bilgisayar Bilimleri</span><span class="dots"></span><span class="cnt">8 ders</span></li>
+            <li><span>Matematik</span><span class="dots"></span><span class="cnt">4 ders</span></li>
+            <li><span>Fen &amp; Mühendislik</span><span class="dots"></span><span class="cnt">5 ders</span></li>
+            <li><span>Ekonomi &amp; Sağlık</span><span class="dots"></span><span class="cnt">4 ders</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="toc-group-title">Yazılım &amp; BT</h3>
+          <ul class="toc-list">
+            <li><span>Sistem, Ağ &amp; Bulut</span><span class="dots"></span><span class="cnt">11 ders</span></li>
+            <li><span>SQL, API &amp; Mimari</span><span class="dots"></span><span class="cnt">9 ders</span></li>
+            <li><span>Proje Yönetimi</span><span class="dots"></span><span class="cnt">1 ders</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="fact-line">129 ders · 502 bölüm · 3.504 özgün soru · 3.012 hafıza kartı</p>
+    </article>
+
+    <aside class="rail-right">
+      <h2 class="rail-title">Bugün</h2>
+      <a class="today-row" href="?view=study">
+        <span class="today-lbl">Tekrar bekleyen</span>
+        <span class="today-val">12 kart</span>
+        <span class="today-sub">Zamanı gelen · FSRS</span>
+      </a>
+      <a class="today-row" href="?view=study">
+        <span class="today-lbl">Yeni materyal</span>
+        <span class="today-val">15 yeni kart</span>
+        <span class="today-sub">Rafındaki derslerden</span>
+      </a>
+      <a class="today-row" href="?view=study">
+        <span class="today-lbl">Sıradaki test</span>
+        <span class="today-val">TYT Karma Pratik</span>
+        <span class="today-sub">20 soru · 4 yanlış 1 doğru</span>
+      </a>
+      <p style="font-size:12px;color:var(--ink-muted);margin-top:18px;line-height:1.5;">
+        Görülmemiş kartlar gecikmiş tekrar olarak sayılmaz; verilerin yalnızca bu tarayıcıda tutulur.
+      </p>
+    </aside>
+  </main>
+
+  <!-- VIEW: CATALOG -->
+  <main id="view-catalog" class="desk" hidden>
+    <aside class="rail-left">
+      <h2 class="rail-title">Katalog Ağacı</h2>
+      <input type="search" id="cat-search-a" class="mast-search" style="width:100%;" placeholder="Sınav, disiplin, ders…" aria-label="Katalogda ara" />
+      <ul class="tree" id="cat-tree-a">
+        <li>
+          <details open><summary>Sınavlar</summary>
+            <ul class="sub">
+              <li><button class="sel" data-node="tyt-mat">YKS → TYT → Matematik (5)</button></li>
+              <li><button data-node="kpss">KPSS → GY/GK (16)</button></li>
+              <li><button data-node="yokdil">YÖKDİL → Fen/Sağlık/Sosyal (3)</button></li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <details open><summary>Üniversite</summary>
+            <ul class="sub">
+              <li><button data-node="uni-mat">Matematik (4 ders)</button></li>
+              <li><button data-node="uni-cs">Bilgisayar Bilimleri (8 ders)</button></li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <details><summary>Yazılım &amp; BT</summary>
+            <ul class="sub">
+              <li><button data-node="tech">Sistem, Bulut &amp; SQL (20)</button></li>
+            </ul>
+          </details>
+        </li>
+      </ul>
+    </aside>
+
+    <article class="center-sheet">
+      <p class="eyebrow" id="cat-crumb-a">Sınavlar / YKS / TYT / Matematik</p>
+      <h1 class="book-h1" id="cat-title-a">TYT Matematik</h1>
+      <p class="lead" id="cat-lead-a">Temel cebir, problemler, fonksiyonlar ve geometriyi kapsayan 5 özgün ders.</p>
+
+      <div id="cat-rows-a">
+        <div class="chapter-row">
+          <div>
+            <h3><a href="?view=study">YKS Matematik: <span class="hl">Fonksiyon</span>, Denklem, Türev ve Olasılık</a></h3>
+            <p>Bileşke fonksiyon, ikinci derece denklemler, limit, türev ve olasılık.</p>
+          </div>
+          <span class="chapter-cnt">8 bölüm · 68 soru · 56 kart</span>
+        </div>
+        <div class="chapter-row">
+          <div>
+            <h3>YKS Geometri: Üçgen, Çember ve Analitik Düzlem</h3>
+            <p>Temel üçgen bağıntıları, çemberde açı, doğru ve analitik düzlem.</p>
+          </div>
+          <span class="chapter-cnt">4 bölüm · 28 soru · 24 kart</span>
+        </div>
+        <div class="chapter-row">
+          <div>
+            <h3>YKS Olasılık ve Kombinatorik</h3>
+            <p>Sayma ilkeleri, permütasyon, kombinasyon ve koşullu olasılık.</p>
+          </div>
+          <span class="chapter-cnt">4 bölüm · 28 soru · 24 kart</span>
+        </div>
+        <div class="chapter-row">
+          <div>
+            <h3>YKS Matematik: Mantık ve Kümeler</h3>
+            <p>Önermeler, bileşik mantık, küme işlemleri ve Venn şemaları.</p>
+          </div>
+          <span class="chapter-cnt">4 bölüm · 28 soru · 24 kart</span>
+        </div>
+      </div>
+    </article>
+
+    <aside class="rail-right">
+      <h2 class="rail-title">Seçili Ders Önizlemesi</h2>
+      <h3 style="font-family:var(--font-serif);font-size:19px;margin:0 0 8px;">Lineer Cebir: Matrisler, Determinant, Özdeğer ve Rank</h3>
+      <p style="font-size:13px;color:var(--ink-muted);margin:0 0 12px;">6 bölüm · 48 soru · 40 kart</p>
+      <ol style="padding-left:18px;font-size:14px;line-height:1.7;margin:0 0 16px;">
+        <li>Matris Çarpımı, Determinant ve Ters Matris</li>
+        <li>Lineer Denklem Sistemleri ve Gauss</li>
+        <li>Vektör Uzayları ve Taban</li>
+        <li>Özdeğer ve Özvektör</li>
+      </ol>
+      <a class="btn-primary" style="width:100%;justify-content:center;" href="?view=study">Derse başla</a>
+    </aside>
+  </main>
+
+  <!-- VIEW: STUDY -->
+  <main id="view-study" class="desk" hidden>
+    <aside class="rail-left">
+      <h2 class="rail-title">Bölüm İçeriği</h2>
+      <ul class="shelf-list">
+        <li><a class="active" href="#s1">1. Bileşke Fonksiyon</a></li>
+        <li><a href="#s2">2. Diskriminant &amp; Kökler</a></li>
+        <li><a href="#s3">3. Alıştırma Sorusu</a></li>
+        <li><a href="#s4">4. Hafıza Kartı</a></li>
+      </ul>
+      <p style="margin-top:20px;font-size:13px;color:var(--ink-muted);">Okuma süresi: ~25 dk<br/>Odak sayacı: <strong>25:00</strong></p>
+    </aside>
+
+    <article class="center-sheet">
+      <p class="eyebrow">TYT Matematik · Bölüm 1</p>
+      <h1 class="book-h1" id="s1">Fonksiyonlar ve İkinci Dereceden Denklemler</h1>
+      <p class="prose">Bir <em>g</em> fonksiyonunun çıktısı <em>f</em> fonksiyonuna girdi olarak verildiğinde bileşke fonksiyon oluşur. İşlemde önce sağdaki (içteki) fonksiyon uygulanır; bu nedenle genel olarak sıra değiştirilemez.</p>
+      <div class="formula-band">(f ∘ g)(x) = f(g(x)) &nbsp;&nbsp;·&nbsp;&nbsp; Δ = b² − 4ac</div>
+      <p class="prose" id="s2">İkinci dereceden <em>ax² + bx + c = 0</em> denkleminde <strong>Δ &gt; 0</strong> ise iki farklı gerçel kök, <strong>Δ = 0</strong> ise çakışık tek kök vardır.</p>
+
+      <section class="q-block" id="s3" aria-labelledby="q-title-a">
+        <p class="eyebrow">Alıştırma 1 / 1</p>
+        <h2 class="book-h3" id="q-title-a" style="margin-top:0;">f(x) = 2x + 3 ve g(x) = x² − 1 ise (f ∘ g)(2) değeri kaçtır?</h2>
+        <div id="quiz-opts-a">
+          <button class="q-opt" data-idx="0"><span class="q-letter">A</span>5</button>
+          <button class="q-opt" data-idx="1"><span class="q-letter">B</span>7</button>
+          <button class="q-opt" data-idx="2"><span class="q-letter">C</span>9</button>
+          <button class="q-opt" data-idx="3"><span class="q-letter">D</span>11</button>
+          <button class="q-opt" data-idx="4"><span class="q-letter">E</span>13</button>
+        </div>
+        <div class="q-explain" id="quiz-exp-a" hidden>
+          <strong>Doğru (C):</strong> Önce g(2) = 2² − 1 = 3 bulunur. Ardından f(3) = 2(3) + 3 = <strong>9</strong> elde edilir.
+        </div>
+      </section>
+
+      <section class="flashcard-sheet" id="s4">
+        <p class="eyebrow">Hafıza Kartı · Yeni</p>
+        <p class="prose" style="margin-bottom:0;"><strong>Soru:</strong> Bileşke işleminde neden sıra önemlidir?</p>
+        <button class="btn-secondary" id="fc-reveal-a" style="margin-top:16px;" type="button">Cevabı göster (Boşluk)</button>
+        <div class="flashcard-back" id="fc-back-a" hidden>
+          Genel olarak <em>f ∘ g ≠ g ∘ f</em>; önce sağdaki (içteki) fonksiyon uygulanır.
+          <div class="rate-row">
+            <button class="rate-btn" type="button">Tekrar · 1 dk</button>
+            <button class="rate-btn" type="button">Zor · 6 dk</button>
+            <button class="rate-btn" type="button">İyi · 10 dk</button>
+            <button class="rate-btn" type="button">Kolay · 4 gün</button>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <aside class="rail-right">
+      <h2 class="rail-title">Kenar Notları</h2>
+      <div class="margin-note">
+        <strong>Dikkat</strong>
+        Sınavlarda en sık yapılan hata <em>(f ∘ g)(2)</em> yerine <em>(g ∘ f)(2)</em> hesaplamaktır.
+      </div>
+      <div class="margin-note">
+        <strong>Kişisel Not</strong>
+        Parabol tepe noktası <em>r = −b / 2a</em> formülünü karta ekle.
+      </div>
+      <p style="font-size:12px;color:var(--ink-muted);line-height:1.5;">
+        Kaynak: MEB Ortaöğretim Matematik Dersi Öğretim Programı (özgün konu anlatımı).
+      </p>
+    </aside>
+  </main>
+
+  <nav class="mobile-nav" aria-label="Alt menü">
+    <button data-nav="home" aria-current="page">Bugün</button>
+    <button data-nav="catalog">Katalog</button>
+    <button data-nav="study">Çalışma</button>
+    <button data-nav="home">İlerleme</button>
+  </nav>
+
+<script>
+  function showView(v) {
+    const valid = ['home', 'catalog', 'study'].includes(v) ? v : 'home';
+    for (const k of ['home', 'catalog', 'study']) {
+      document.getElementById('view-' + k).hidden = k !== valid;
+    }
+    document.querySelectorAll('[data-nav]').forEach(btn => {
+      if (btn.dataset.nav === valid) btn.setAttribute('aria-current', 'page');
+      else btn.removeAttribute('aria-current');
+    });
+    const url = new URL(location.href);
+    url.searchParams.set('view', valid);
+    history.replaceState({}, '', url);
+  }
+  document.querySelectorAll('[data-nav]').forEach(btn => btn.addEventListener('click', () => showView(btn.dataset.nav)));
+  showView(new URLSearchParams(location.search).get('view') || 'home');
+
+  document.querySelectorAll('#quiz-opts-a .q-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.idx);
+      document.querySelectorAll('#quiz-opts-a .q-opt').forEach(b => b.classList.remove('correct', 'wrong'));
+      if (idx === 2) btn.classList.add('correct');
+      else { btn.classList.add('wrong'); document.querySelector('#quiz-opts-a .q-opt[data-idx="2"]').classList.add('correct'); }
+      document.getElementById('quiz-exp-a').hidden = false;
+    });
+  });
+
+  document.getElementById('fc-reveal-a').addEventListener('click', (e) => {
+    document.getElementById('fc-back-a').hidden = false;
+    e.currentTarget.hidden = true;
+  });
+</script>
+</body>
+</html>

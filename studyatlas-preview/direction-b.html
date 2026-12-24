@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Atölye — StudyAtlas Tasarım Yönü B</title>
+<style>
+  :root {
+    --bg: #EEF1F4;
+    --surface: #FFFFFF;
+    --surface-alt: #E1E6EB;
+    --ink: #16191D;
+    --ink-muted: #4A535E;
+    --border: #BCC5CE;
+    --accent: #0B3FBF;
+    --accent-ink: #FFFFFF;
+    --secondary: #863A00;
+    --secondary-soft: #FFE3CC;
+    --correct: #0A5C3B;
+    --wrong: #A81C1C;
+    --font-head: Bahnschrift, 'DIN Alternate', 'Avenir Next', 'Segoe UI', Roboto, sans-serif;
+    --font-body: 'Segoe UI', 'Helvetica Neue', Arial, Roboto, sans-serif;
+    --font-mono: 'Cascadia Mono', Consolas, Menlo, 'Roboto Mono', monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5; overflow-x: hidden; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button, input { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: -2px; }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 13px; }
+
+  .proto-strip { background: #16191D; color: #EEF1F4; font-size: 12px; padding: 5px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+  .proto-strip a { color: #FFE3CC; font-weight: 600; }
+  .proto-strip .views { display: flex; gap: 12px; }
+
+  /* 56px Command Bar */
+  .cmdbar { height: 56px; background: var(--surface); border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 168px minmax(220px, 560px) 1fr auto; align-items: center; gap: 16px; padding: 0 20px; position: sticky; top: 0; z-index: 20; }
+  .brand { font-family: var(--font-head); font-weight: 700; font-size: 19px; letter-spacing: -0.01em; color: var(--ink); display: inline-flex; align-items: center; gap: 8px; }
+  .brand .sq { width: 14px; height: 14px; background: var(--accent); display: inline-block; }
+  .cmd-input { width: 100%; height: 36px; border: 1px solid var(--ink-muted); background: var(--bg); padding: 0 12px; font-size: 14px; }
+  .nav-links { display: flex; gap: 6px; }
+  .nav-links button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 17px 12px 15px; cursor: pointer; font-weight: 600; font-size: 14px; color: var(--ink-muted); }
+  .nav-links button[aria-current="page"] { color: var(--accent); border-bottom-color: var(--accent); }
+  .lang { border: 1px solid var(--border); background: var(--surface); height: 34px; padding: 0 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+
+  /* Full-bleed split panes */
+  .split-home { display: grid; grid-template-columns: 2fr 1fr; min-height: calc(100vh - 86px); border-bottom: 1px solid var(--border); }
+  .pane-left { background: var(--surface); padding: 28px 32px; border-right: 1px solid var(--border); }
+  .pane-right { background: var(--surface-alt); padding: 28px 28px; }
+
+  h1.tool-h1 { font-family: var(--font-head); font-size: 28px; line-height: 1.2; font-weight: 700; margin: 0 0 6px; }
+  h2.tool-h2 { font-family: var(--font-head); font-size: 18px; font-weight: 700; margin: 0 0 12px; }
+  .sub { color: var(--ink-muted); font-size: 14px; margin: 0 0 20px; }
+
+  /* Index Table */
+  table.idx { width: 100%; border-collapse: collapse; border-top: 2px solid var(--ink); }
+  table.idx th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); padding: 10px 8px; border-bottom: 1px solid var(--border); }
+  table.idx td { padding: 12px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; font-size: 14px; }
+  table.idx tr:hover td { background: var(--bg); }
+  .grp { font-weight: 700; font-family: var(--font-head); font-size: 15px; white-space: nowrap; }
+  .tracks { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .tracks a { color: var(--ink); font-weight: 500; border-bottom: 1px solid var(--border); }
+  .tracks a:hover { color: var(--accent); border-bottom-color: var(--accent); text-decoration: none; }
+  .btn-go { background: var(--accent); color: var(--accent-ink); border: 0; padding: 11px 18px; min-height: 44px; font-weight: 700; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-go:hover { background: #082f91; color: var(--accent-ink); text-decoration: none; }
+  .btn-out { background: var(--surface); color: var(--ink); border: 1px solid var(--ink-muted); padding: 8px 14px; min-height: 40px; font-weight: 600; font-size: 13px; cursor: pointer; }
+
+  /* Queue */
+  .q-card { background: var(--surface); border-left: 4px solid var(--accent); padding: 16px; margin-bottom: 16px; }
+  .q-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+  .due-tag { background: var(--secondary-soft); color: var(--secondary); padding: 2px 7px; font-size: 12px; font-weight: 700; }
+
+  /* 4-column Catalog Drilldown: 240|300|420|480 */
+  .cat-4 { display: grid; grid-template-columns: 200px 250px minmax(260px, 1fr) 360px; min-height: calc(100vh - 86px); background: var(--surface); }
+  .col { border-right: 1px solid var(--border); overflow-y: auto; }
+  .col:last-child { border-right: 0; background: var(--bg); padding: 24px; }
+  .col-hdr { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); padding: 12px 14px; border-bottom: 1px solid var(--border); background: var(--surface-alt); }
+  .col button { display: flex; justify-content: space-between; align-items: center; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--border); padding: 12px 14px; font-size: 14px; cursor: pointer; color: var(--ink); }
+  .col button:hover { background: var(--bg); }
+  .col button.sel { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  .col button.sel .mono { color: var(--accent-ink); }
+  .col .mono { color: var(--ink-muted); }
+
+  /* Study 50/50 split */
+  .study-split { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 134px); }
+  .study-q { background: var(--surface); padding: 36px 40px; border-right: 1px solid var(--border); }
+  .study-a { background: var(--bg); padding: 36px 40px; display: flex; flex-direction: column; gap: 16px; }
+  .opt-row { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 54px; padding: 12px 16px; background: var(--surface); border: 1px solid var(--border); text-align: left; cursor: pointer; font-size: 15px; }
+  .opt-row:hover { border-color: var(--accent); }
+  .opt-row.ok { border-color: var(--correct); background: #DEF1E8; font-weight: 700; }
+  .opt-row.no { border-color: var(--wrong); background: #FBE4E4; }
+  .opt-key { font-family: var(--font-mono); font-weight: 700; width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--ink-muted); font-size: 13px; }
+  .solution { background: var(--surface); border-left: 4px solid var(--correct); padding: 16px; font-size: 14px; line-height: 1.55; }
+  .study-bar { height: 48px; background: var(--surface); border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; position: sticky; bottom: 0; }
+  .mob-cmd { display: none; }
+  [hidden] { display: none !important; }
+
+  @media (max-width: 1120px) {
+    .cmdbar { grid-template-columns: 1fr auto; height: 52px; padding: 0 14px; }
+    .cmd-input, .nav-links { display: none; }
+    .split-home, .cat-4, .study-split { grid-template-columns: 1fr; min-height: 0; }
+    .pane-left, .pane-right, .study-q, .study-a { padding: 20px 16px; border-right: 0; border-bottom: 1px solid var(--border); }
+    .cat-4 .col { border-right: 0; border-bottom: 1px solid var(--border); }
+    .study-bar { bottom: 54px; }
+    .mob-cmd { display: flex; position: fixed; bottom: 0; left: 0; right: 0; height: 54px; background: var(--surface); border-top: 1px solid var(--ink-muted); padding: 8px 12px; gap: 8px; z-index: 30; align-items: center; }
+    .mob-cmd button { flex: 1; height: 36px; border: 1px solid var(--border); background: var(--bg); font-size: 13px; font-weight: 600; }
+    .mob-cmd button[aria-current="page"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    body { padding-bottom: 56px; }
+  }
+</style>
+</head>
+<body>
+  <div class="proto-strip">
+    <span><strong>PROTOTİP VERİSİ</strong> · Yön B: <em>Atölye</em> (Swiss Precision Index)</span>
+    <span class="views">
+      <a href="index.html">← Tüm Yönler</a>
+      <a href="?view=home">Ana Sayfa</a>
+      <a href="?view=catalog">Katalog</a>
+      <a href="?view=study">Çalışma</a>
+    </span>
+  </div>
+
+  <header class="cmdbar">
+    <span class="brand"><span class="sq" aria-hidden="true"></span>StudyAtlas</span>
+    <input class="cmd-input" type="search" aria-label="Komut ve arama" placeholder="Ders, konu veya sınav ara…  (Ctrl+K)" />
+    <nav class="nav-links" aria-label="Ana menü">
+      <button data-nav="home" aria-current="page">İndeks</button>
+      <button data-nav="catalog">Katalog</button>
+      <button data-nav="study">Çalışma</button>
+    </nav>
+    <button class="lang" type="button">TR / EN</button>
+  </header>
+
+  <!-- VIEW: HOME -->
+  <main id="view-home" class="split-home">
+    <section class="pane-left">
+      <h1 class="tool-h1">Müfredat İndeksi</h1>
+      <p class="sub">Tüm sınavlar, yabancı diller, üniversite dersleri ve yazılım konuları tek ekranda.</p>
+      <table class="idx">
+        <thead>
+          <tr><th>Grup</th><th>Alt Dallar</th><th style="text-align:right;">Ders</th><th style="text-align:right;">İşlem</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="grp">Ulusal Sınavlar</td>
+            <td class="tracks"><a href="?view=catalog">TYT (17)</a><a href="?view=catalog">AYT (16)</a><a href="?view=catalog">KPSS (16)</a><a href="?view=catalog">LGS (8)</a><a href="?view=catalog">ALES (5)</a><a href="?view=catalog">DGS (3)</a></td>
+            <td class="mono" style="text-align:right;">65</td>
+            <td style="text-align:right;"><a href="?view=catalog">Aç →</a></td>
+          </tr>
+          <tr>
+            <td class="grp">Sağlık &amp; Mesleki</td>
+            <td class="tracks"><a href="?view=catalog">TUS (12)</a><a href="?view=catalog">Hukuk (4)</a><a href="?view=catalog">İSG (2)</a></td>
+            <td class="mono" style="text-align:right;">18</td>
+            <td style="text-align:right;"><a href="?view=catalog">Aç →</a></td>
+          </tr>
+          <tr>
+            <td class="grp">Yabancı Dil</td>
+            <td class="tracks"><a href="?view=catalog">YDS (5)</a><a href="?view=catalog">YÖKDİL (3)</a><a href="?view=catalog">IELTS (1)</a><a href="?view=catalog">TOEFL (1)</a></td>
+            <td class="mono" style="text-align:right;">10</td>
+            <td style="text-align:right;"><a href="?view=catalog">Aç →</a></td>
+          </tr>
+          <tr>
+            <td class="grp">Üniversite</td>
+            <td class="tracks"><a href="?view=catalog">Bilgisayar (8)</a><a href="?view=catalog">Matematik (4)</a><a href="?view=catalog">Fen (3)</a><a href="?view=catalog">Mühendislik (2)</a><a href="?view=catalog">Ekonomi (2)</a><a href="?view=catalog">Sağlık (2)</a></td>
+            <td class="mono" style="text-align:right;">21</td>
+            <td style="text-align:right;"><a href="?view=catalog">Aç →</a></td>
+          </tr>
+          <tr>
+            <td class="grp">Yazılım &amp; BT</td>
+            <td class="tracks"><a href="?view=catalog">Git/Docker/K8s</a><a href="?view=catalog">SQL &amp; API</a><a href="?view=catalog">Sistem Tasarımı</a><a href="?view=catalog">Algoritmalar</a></td>
+            <td class="mono" style="text-align:right;">20</td>
+            <td style="text-align:right;"><a href="?view=catalog">Aç →</a></td>
+          </tr>
+          <tr>
+            <td class="grp">Proje Yönetimi</td>
+            <td class="tracks"><a href="?view=catalog">Scrum / Agile</a></td>
+            <td class="mono" style="text-align:right;">1</td>
+            <td style="text-align:right;"><a href="?view=catalog">Aç →</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="mono" style="margin-top:16px;color:var(--ink-muted);">129 ders · 502 bölüm · 3.504 özgün soru · 3.012 hafıza kartı</p>
+    </section>
+
+    <aside class="pane-right">
+      <h2 class="tool-h2">Sıradaki</h2>
+      <div class="q-card">
+        <span class="mono" style="color:var(--ink-muted);">TYT · MATEMATİK · BÖLÜM 1/8</span>
+        <p style="font-weight:700;font-size:17px;margin:6px 0 4px;">Fonksiyonlar ve İkinci Dereceden Denklemler</p>
+        <p style="font-size:13px;color:var(--ink-muted);margin:0 0 14px;">~25 dk · 68 soru hazır</p>
+        <a class="btn-go" href="?view=study">Devam et →</a>
+      </div>
+
+      <div class="q-row"><span>Tekrar bekleyen kartlar</span><span class="due-tag mono">12 tekrar</span></div>
+      <div class="q-row"><span>Yeni / görülmemiş</span><span class="mono">15 yeni</span></div>
+      <div class="q-row"><span>Zayıf konu: Bileşke</span><span class="mono">%54</span></div>
+      <div class="q-row"><span>Odak sayacı</span><span class="mono">25:00</span></div>
+
+      <div style="margin-top:20px;">
+        <button class="btn-out" type="button" style="width:100%;">+ Sınav veya üniversite dersi ekle</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- VIEW: CATALOG (4-COLUMN DRILLDOWN) -->
+  <main id="view-catalog" class="cat-4" hidden>
+    <div class="col">
+      <div class="col-hdr">1 · Alan</div>
+      <button class="sel"><span>Sınavlar</span><span class="mono">83</span></button>
+      <button><span>Yabancı Dil</span><span class="mono">10</span></button>
+      <button><span>Üniversite</span><span class="mono">21</span></button>
+      <button><span>Yazılım &amp; BT</span><span class="mono">20</span></button>
+    </div>
+    <div class="col">
+      <div class="col-hdr">2 · Sınav / Disiplin</div>
+      <button class="sel"><span>YKS · TYT</span><span class="mono">17</span></button>
+      <button><span>YKS · AYT</span><span class="mono">16</span></button>
+      <button><span>KPSS</span><span class="mono">16</span></button>
+      <button><span>TUS</span><span class="mono">12</span></button>
+      <button><span>LGS</span><span class="mono">8</span></button>
+      <button><span>ALES</span><span class="mono">5</span></button>
+    </div>
+    <div class="col">
+      <div class="col-hdr">3 · Ders</div>
+      <button class="sel"><span>Matematik: Fonksiyon &amp; Türev</span><span class="mono">68q</span></button>
+      <button><span>Geometri: Üçgen &amp; Çember</span><span class="mono">28q</span></button>
+      <button><span>Olasılık &amp; Kombinatorik</span><span class="mono">28q</span></button>
+      <button><span>Mantık ve Kümeler</span><span class="mono">28q</span></button>
+      <button><span>Limit, Türev &amp; İntegral</span><span class="mono">28q</span></button>
+    </div>
+    <div class="col">
+      <h2 class="tool-h2">YKS Matematik: Fonksiyon, Denklem, Türev ve Olasılık</h2>
+      <p class="mono" style="color:var(--ink-muted);margin:0 0 14px;">8 bölüm · 68 soru · 56 kart</p>
+      <ol style="padding-left:18px;font-size:14px;line-height:1.9;margin:0 0 20px;">
+        <li>Fonksiyonlar ve İkinci Dereceden Denklemler</li>
+        <li>Polinomlar ve Çarpanlara Ayırma</li>
+        <li>Limit ve Süreklilik</li>
+        <li>Türev Uygulamaları</li>
+      </ol>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn-go" href="?view=study">Çalışmaya başla</a>
+        <button class="btn-out" type="button">Sadece quiz (20)</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- VIEW: STUDY (50/50 SIDE BY SIDE) -->
+  <main id="view-study" hidden>
+    <div class="study-split">
+      <section class="study-q">
+        <p class="mono" style="color:var(--secondary);margin:0 0 8px;">SORU 1 / 20 · TYT MATEMATİK · PRATİK</p>
+        <h1 class="tool-h1" style="font-size:24px;line-height:1.4;margin:0 0 20px;">
+          f(x) = 2x + 3 ve g(x) = x² − 1 ise (f ∘ g)(2) değeri kaçtır?
+        </h1>
+        <p style="font-size:14px;color:var(--ink-muted);margin:0 0 16px;">İpucu: Önce içteki fonksiyon olan g(2) değerini hesapla.</p>
+        <div style="border-top:1px solid var(--border);padding-top:14px;font-size:14px;color:var(--ink-muted);">
+          <strong style="color:var(--ink);">Formül:</strong> &nbsp; <span class="mono">(f ∘ g)(x) = f(g(x))</span> &nbsp;·&nbsp; <span class="mono">Δ = b² − 4ac</span>
+        </div>
+      </section>
+
+      <section class="study-a">
+        <button class="opt-row" data-idx="0"><span class="opt-key">A</span>5</button>
+        <button class="opt-row" data-idx="1"><span class="opt-key">B</span>7</button>
+        <button class="opt-row" data-idx="2"><span class="opt-key">C</span>9</button>
+        <button class="opt-row" data-idx="3"><span class="opt-key">D</span>11</button>
+        <button class="opt-row" data-idx="4"><span class="opt-key">E</span>13</button>
+        <div class="solution" id="sol-b" hidden>
+          <strong style="color:var(--correct);">✓ Doğru yanıt: C (9)</strong><br/>
+          g(2) = 2² − 1 = 3 → f(3) = 2(3) + 3 = <strong>9</strong>.
+        </div>
+      </section>
+    </div>
+    <footer class="study-bar">
+      <button class="btn-out" type="button">← Önceki</button>
+      <span class="mono">1 / 20 &nbsp;·&nbsp; Klavye: A–E / ← → / F işaretle</span>
+      <button class="btn-go" type="button" style="min-height:36px;padding:6px 14px;">Sonraki →</button>
+    </footer>
+  </main>
+
+  <nav class="mob-cmd" aria-label="Mobil menü">
+    <button data-nav="home" aria-current="page">İndeks</button>
+    <button data-nav="catalog">Katalog</button>
+    <button data-nav="study">Çalışma</button>
+  </nav>
+
+<script>
+  function showView(v) {
+    const valid = ['home', 'catalog', 'study'].includes(v) ? v : 'home';
+    for (const k of ['home', 'catalog', 'study']) document.getElementById('view-' + k).hidden = k !== valid;
+    document.querySelectorAll('[data-nav]').forEach(btn => {
+      if (btn.dataset.nav === valid) btn.setAttribute('aria-current', 'page');
+      else btn.removeAttribute('aria-current');
+    });
+    const url = new URL(location.href);
+    url.searchParams.set('view', valid);
+    history.replaceState({}, '', url);
+  }
+  document.querySelectorAll('[data-nav]').forEach(btn => btn.addEventListener('click', () => showView(btn.dataset.nav)));
+  showView(new URLSearchParams(location.search).get('view') || 'home');
+
+  document.querySelectorAll('#view-study .opt-row').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.idx);
+      document.querySelectorAll('#view-study .opt-row').forEach(b => b.classList.remove('ok', 'no'));
+      if (idx === 2) btn.classList.add('ok');
+      else { btn.classList.add('no'); document.querySelector('#view-study .opt-row[data-idx="2"]').classList.add('ok'); }
+      document.getElementById('sol-b').hidden = false;
+    });
+  });
+</script>
+</body>
+</html>

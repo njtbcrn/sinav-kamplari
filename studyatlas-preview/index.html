@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>StudyAtlas — 3 Tasarım Yönü Karşılaştırması</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; background: #F4F5F7; color: #16191D; padding: 32px 24px 64px; }
+  .wrap { max-width: 1280px; margin: 0 auto; }
+  h1 { font-size: 28px; margin: 0 0 6px; }
+  p.lead { color: #4A535E; margin: 0 0 28px; font-size: 15px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card { background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  .thumb { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 1px solid #E5E7EB; display: block; background: #E5E7EB; }
+  .body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .swatches { display: flex; gap: 6px; }
+  .sw { width: 24px; height: 24px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.12); }
+  h2 { margin: 0; font-size: 20px; }
+  .tag { font-size: 13px; color: #4A535E; font-style: italic; }
+  ul { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.55; color: #374151; }
+  .links { margin-top: auto; padding-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .links a { display: inline-block; padding: 8px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; text-decoration: none; border: 1px solid #D1D5DB; color: #16191D; }
+  .links a.primary { background: #16191D; color: #FFFFFF; border-color: #16191D; }
+  .rec { margin-top: 28px; background: #FFFFFF; border-left: 4px solid #4A2A6B; padding: 18px 20px; border-radius: 0 8px 8px 0; font-size: 14px; line-height: 1.6; }
+  @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>StudyAtlas — 3 Tasarım Yönü</h1>
+    <p class="lead">Opus 5.6 tasarım oturumundan çıkan 3 farklı masaüstü/mobil mimari. Hiçbiri canlı siteye uygulanmadı; seçimin bekleniyor.</p>
+    <div class="grid">
+      <article class="card">
+        <img class="thumb" src="shots/a-home-desktop.png" alt="Yön A Kütüphane masaüstü önizleme" />
+        <div class="body">
+          <div class="swatches">
+            <span class="sw" style="background:#F1EDE0" title="Zemin"></span>
+            <span class="sw" style="background:#FBF9F2" title="Sayfa"></span>
+            <span class="sw" style="background:#1F4D36" title="Orman Yeşili"></span>
+            <span class="sw" style="background:#734806" title="Ochre"></span>
+          </div>
+          <h2>A · Kütüphane</h2>
+          <div class="tag">“Aç, oku, kenarına not al.”</div>
+          <ul>
+            <li>3 kolonlu editoryal okuma masası (248 | 700 | 316)</li>
+            <li>Serif metin, noktalı içindekiler, kenar notları</li>
+            <li>Uzun okuma ve ders çalışma için en güçlü</li>
+          </ul>
+          <div class="links">
+            <a class="primary" href="direction-a.html?view=home">Ana Sayfa</a>
+            <a href="direction-a.html?view=catalog">Katalog</a>
+            <a href="direction-a.html?view=study">Çalışma</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img class="thumb" src="shots/b-home-desktop.png" alt="Yön B Atölye masaüstü önizleme" />
+        <div class="body">
+          <div class="swatches">
+            <span class="sw" style="background:#EEF1F4" title="Zemin"></span>
+            <span class="sw" style="background:#FFFFFF" title="Yüzey"></span>
+            <span class="sw" style="background:#0B3FBF" title="Kobalt"></span>
+            <span class="sw" style="background:#863A00" title="Turuncu"></span>
+          </div>
+          <h2>B · Atölye</h2>
+          <div class="tag">“Konuyu bul, soruyu çöz, sıradakine geç.”</div>
+          <ul>
+            <li>56px komut çubuğu + tam ekran paneller</li>
+            <li>4 kolonlu Katalog drilldown (Alan → Sınav → Ders → Önizleme)</li>
+            <li>Yan yana Soru / Çözüm ile en hızlı pratik</li>
+          </ul>
+          <div class="links">
+            <a class="primary" href="direction-b.html?view=home">Ana Sayfa</a>
+            <a href="direction-b.html?view=catalog">Katalog</a>
+            <a href="direction-b.html?view=study">Çalışma</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img class="thumb" src="shots/c-home-desktop.png" alt="Yön C Kampüs masaüstü önizleme" />
+        <div class="body">
+          <div class="swatches">
+            <span class="sw" style="background:#F2EFF3" title="Zemin"></span>
+            <span class="sw" style="background:#FFFFFF" title="Sayfa"></span>
+            <span class="sw" style="background:#4A2A6B" title="Mürdüm"></span>
+            <span class="sw" style="background:#0F5C5C" title="Teal"></span>
+          </div>
+          <h2>C · Kampüs</h2>
+          <div class="tag">“Bugünkü çalışman hazır.”</div>
+          <ul>
+            <li>216px mürdüm sol şerit + eşitsiz bento Ana Sayfa</li>
+            <li>Ağaç seçici Katalog + Kartlar / Notlar / Çözüm dock'u</li>
+            <li>LGS'den TUS'a en güçlü renk ve ürün kimliği</li>
+          </ul>
+          <div class="links">
+            <a class="primary" href="direction-c.html?view=home">Ana Sayfa</a>
+            <a href="direction-c.html?view=catalog">Katalog</a>
+            <a href="direction-c.html?view=study">Çalışma</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="rec">
+      <strong>Opus 5.6 Önerisi: Yön C (Kampüs)</strong> — Genişliği gerçek masaüstü düzeniyle kullanıyor, mobilde karakterli renk ve tek net aksiyon sunuyor. İstenirse Katalog tarafında Yön B'nin 4 kolonlu drilldown hızı hibrit olarak eklenebilir. (Tüm renk kontrastları minimum <strong>5.62:1</strong> olarak hesaplandı.)
+    </div>
+  </div>
+</body>
+</html>
