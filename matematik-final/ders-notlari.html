@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Matematik – Ders Notları</title>
+    <!-- Created by: ChatGPT | Model: GPT-6.2 | Date: 2026-12-24 -->
+    <style>
+        * { box-sizing: border-box; }
+        body { max-width: 1000px; margin: 24px auto; padding: 0 16px; font: 17px/1.65 system-ui, sans-serif; color: #202923; background: #f7f9f6; }
+        a { color: #24583c; }
+        .back { display: inline-block; padding: 10px 14px; border: 1px solid #ccd8ce; border-radius: 10px; background: white; text-decoration: none; }
+        section { background: white; border: 1px solid #ccd8ce; border-radius: 12px; padding: 20px; margin: 16px 0; }
+        h2 { font-size: 23px; }
+        @media print { nav, .back { display: none; } section { border: 0; } }
+    </style>
+</head>
+<body>
+    <a class="back" href="./">← Sınav kampına dön</a>
+    <h1>Matematik – Ders Notları</h1>
+    <p>Konu anlatımı ve çözümlü örnekler.</p>
+    <nav>
+        <ol>
+            <li><a href="#konu-1">Kümeler</a></li>
+            <li><a href="#konu-2">Fonksiyonlar</a></li>
+            <li><a href="#konu-3">Limit</a></li>
+            <li><a href="#konu-4">Süreklilik</a></li>
+            <li><a href="#konu-5">Trigonometri: temel değerler</a></li>
+            <li><a href="#konu-6">Trigonometri: toplam, fark ve üçgen</a></li>
+            <li><a href="#konu-7">Türev: temel kurallar</a></li>
+            <li><a href="#konu-8">Türev: üstel, logaritmik ve trigonometrik</a></li>
+            <li><a href="#konu-9">Türev: teğet ve yüksek mertebe</a></li>
+        </ol>
+    </nav>
+    <section id="konu-1">
+        <h2>Kümeler</h2>
+        <p>Birleşim bütün elemanları, kesişim ortak elemanları, fark yalnız ilk kümedeki elemanları içerir. s(A∪B)=s(A)+s(B)−s(A∩B). Alt küme sayısı 2ⁿ, öz alt küme sayısı 2ⁿ−1. De Morgan kurallarında birleşim ve kesişim yer değiştirir.</p>
+        <p><strong>Çözümlü örnek:</strong> 40 kişiden 22'si İngilizce, 18'i Almanca, 8'i ikisini biliyorsa hiçbirini bilmeyen 40−(22+18−8)=8.</p>
+    </section>
+    <section id="konu-2">
+        <h2>Fonksiyonlar</h2>
+        <p>Her girdinin tek çıktısı vardır. Payda sıfır olamaz, çift dereceli kök içi negatif olamaz, logaritma içi pozitif olmalıdır. Bileşke içten dışa hesaplanır. Ters fonksiyon için bire bir ve örten olma gerekir.</p>
+        <p><strong>Çözümlü örnek:</strong> f(x)=4x−3 için y=4x−3 ⇒ x=(y+3)/4 ⇒ f⁻¹(x)=(x+3)/4. √(2x−6) için x≥3.</p>
+    </section>
+    <section id="konu-3">
+        <h2>Limit</h2>
+        <p>Sağ ve sol limit eşit olmalıdır. 0/0 belirsizliğinde çarpanlara ayırma veya eşlenik kullanılır. Sonsuzda rasyonel ifadelerin dereceleri karşılaştırılır. Radyanla lim x→0 sin x/x=1.</p>
+        <p><strong>Çözümlü örnek:</strong> lim x→2 (x²−4)/(x−2)=lim x→2 (x+2)=4. lim x→0 (√(1+x)−1)/x=lim x→0 1/(√(1+x)+1)=1/2.</p>
+    </section>
+    <section id="konu-4">
+        <h2>Süreklilik</h2>
+        <p>f(a) tanımlı, limit mevcut ve limit f(a)'ya eşit olmalıdır. Türevlenebilirlik sürekliliği gerektirir; tersi doğru değildir.</p>
+        <p><strong>Çözümlü örnek:</strong> x&lt;2 için ax+1, x≥2 için 7 olan fonksiyonda süreklilik: 2a+1=7 ⇒ a=3. |x| sıfırda sürekli fakat türevlenemez.</p>
+    </section>
+    <section id="konu-5">
+        <h2>Trigonometri: temel değerler</h2>
+        <p>30°,45°,60° sinüs değerleri 1/2, √2/2, √3/2; kosinüs ters sıradadır. I. bölgede hepsi, II. bölgede sinüs, III. bölgede tanjant ve kotanjant, IV. bölgede kosinüs pozitiftir. sin²x+cos²x=1; tan x=sin x/cos x. Dereceyi radyana çevirmek için π/180 ile çarp.</p>
+        <p><strong>Çözümlü örnek:</strong> sin x=3/5 ve II. bölge ise cos²x=16/25; cos x=−4/5. 150°=5π/6.</p>
+    </section>
+    <section id="konu-6">
+        <h2>Trigonometri: toplam, fark ve üçgen</h2>
+        <p>sin(a±b)=sin a cos b±cos a sin b; cos(a±b)=cos a cos b∓sin a sin b. sin2x=2sin x cos x; cos2x=2cos²x−1. Sinüs teoremi a/sin A=b/sin B=c/sin C; kosinüs teoremi a²=b²+c²−2bc cos A. Periyot hesaplaması kapsam dışıdır.</p>
+        <p><strong>Çözümlü örnek:</strong> sin75°=sin(45°+30°)=(√6+√2)/4. b=3, c=4, A=90° ise a²=9+16=25 ⇒ a=5.</p>
+    </section>
+    <section id="konu-7">
+        <h2>Türev: temel kurallar</h2>
+        <p>Sabitin türevi sıfırdır. (xⁿ)′=nxⁿ⁻¹. (uv)′=u′v+uv′; (u/v)′=(u′v−uv′)/v². Zincir kuralında dış türev iç türevle çarpılır.</p>
+        <p><strong>Çözümlü örnek:</strong> y=(3x²+1)⁴ ⇒ y′=4(3x²+1)³·6x=24x(3x²+1)³. y=x²sin x ⇒ y′=2x sin x+x²cos x.</p>
+    </section>
+    <section id="konu-8">
+        <h2>Türev: üstel, logaritmik ve trigonometrik</h2>
+        <p>(eᵘ)′=u′eᵘ; (aᵘ)′=u′aᵘ ln a; (ln|u|)′=u′/u; (sin u)′=u′cos u; (cos u)′=−u′sin u; (tan u)′=u′/cos²u. y=uᵛ için u&gt;0 iken ln y=v ln u.</p>
+        <p><strong>Çözümlü örnek:</strong> y=xˣ ⇒ ln y=x ln x ⇒ y′=xˣ(ln x+1). y=ln(2x²+1) ⇒ y′=4x/(2x²+1).</p>
+    </section>
+    <section id="konu-9">
+        <h2>Türev: teğet ve yüksek mertebe</h2>
+        <p>Teğet eğimi f′(a), denklemi y−f(a)=f′(a)(x−a). İkinci türev birinci türevin türevidir. (eᵃˣ)⁽ⁿ⁾=aⁿeᵃˣ.</p>
+        <p><strong>Çözümlü örnek:</strong> f(x)=x², a=2 ⇒ f(2)=4, f′(2)=4 ⇒ y=4x−4. e³ˣ üçüncü türevi 27e³ˣ.</p>
+    </section>
+    <a class="back" href="./">← Sınav kampına dön</a>
+</body>
+</html>
