@@ -1,0 +1,412 @@
+<!-- Created by: Antigravity | Date: 2026-12-24 | Purpose: Direction D Homepage Alternative 2 (İki Sütunlu Vitrin — Split Feature + Live Preview) prototype for owner review (#8041910142) -->
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>StudyAtlas — D2 · İki Sütunlu Vitrin (Ana Sayfa Önizleme)</title>
+<style>
+  :root {
+    --bg: #F1EDE0;
+    --surface: #FBF9F2;
+    --muted: #E6E0CF;
+    --ink: #1E2A22;
+    --ink-muted: #526056;
+    --green: #1F4D36;
+    --green-hover: #173B29;
+    --amber: #734806;
+    --amber-soft: #F3EAD6;
+    --border: #D2CBB6;
+    --border-strong: #B4AB92;
+    --on-accent: #FBF9F2;
+    --serif: Georgia, 'Times New Roman', serif;
+    --sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  button { font-family: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+  .proto-bar {
+    background: #1E2A22; color: #F1EDE0; font-size: 12px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px 16px; padding: 8px 20px;
+  }
+  .proto-bar a { color: #E5B869; text-decoration: none; font-weight: 600; }
+  .proto-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .proto-btn {
+    border: 1px solid #526056; background: transparent; color: #F1EDE0;
+    padding: 4px 10px; border-radius: 2px; font-size: 12px; font-weight: 600;
+  }
+  .proto-btn.active { background: #7FC4A0; color: #141A16; border-color: #7FC4A0; }
+
+  .masthead { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
+  .masthead-inner {
+    max-width: 1180px; margin: 0 auto; padding: 0 24px; height: 58px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand { font-family: var(--serif); font-size: 20px; font-weight: 700; text-decoration: none; }
+  .brand span { color: var(--green); }
+  .nav { display: flex; align-items: center; gap: 18px; font-size: 14px; }
+  .nav a { text-decoration: none; color: var(--ink-muted); font-weight: 500; }
+  .nav a:hover { color: var(--ink); }
+  .icon-btn {
+    border: 1px solid var(--border); background: transparent; color: var(--ink-muted);
+    padding: 5px 10px; border-radius: 2px; font-size: 12.5px; display: inline-flex; align-items: center; gap: 6px;
+  }
+
+  .wrap { max-width: 1180px; margin: 36px auto 64px; padding: 0 24px; }
+  .split {
+    display: grid; grid-template-columns: minmax(0, 1fr) 480px; gap: 40px; align-items: start;
+    background: var(--surface); border: 1px solid var(--border); border-top: 2px solid var(--ink);
+    padding: 40px 44px;
+  }
+  @media (max-width: 960px) {
+    .split { grid-template-columns: 1fr; padding: 28px 20px; gap: 28px; }
+    .hide-sm { display: none; }
+  }
+  .welcome h1 {
+    font-family: var(--serif); font-size: clamp(38px, 5vw, 52px); font-weight: 400;
+    line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 16px;
+  }
+  .welcome p.lead {
+    font-family: var(--serif); font-size: 18.5px; line-height: 1.6; color: var(--ink-muted);
+    margin: 0 0 26px; max-width: 480px;
+  }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .btn-primary {
+    background: var(--green); color: var(--on-accent); border: 1px solid var(--green);
+    padding: 11px 22px; border-radius: 2px; font-size: 15px; font-weight: 600; text-decoration: none;
+  }
+  .btn-primary:hover { background: var(--green-hover); }
+  .btn-secondary {
+    background: transparent; color: var(--ink); border: 1px solid var(--border-strong);
+    padding: 11px 18px; border-radius: 2px; font-size: 14px; font-weight: 600; text-decoration: none;
+  }
+  .btn-secondary:hover { border-color: var(--green); color: var(--green); }
+  .link-quiet {
+    background: transparent; border: none; color: var(--green); font-size: 14px;
+    font-weight: 600; text-decoration: underline; text-underline-offset: 4px; padding: 6px 4px;
+  }
+  .tiny-note { margin-top: 20px; font-size: 13px; color: var(--ink-muted); line-height: 1.5; }
+
+  /* Embedded interactive live showcase */
+  .showcase { border: 1px solid var(--border-strong); background: var(--bg); border-radius: 2px; overflow: hidden; }
+  .sc-tabs {
+    display: grid; grid-template-columns: repeat(5, 1fr); border-bottom: 1px solid var(--border-strong);
+    background: var(--muted);
+  }
+  .sc-tab {
+    border: none; border-right: 1px solid var(--border); background: transparent; color: var(--ink-muted);
+    padding: 10px 4px; font-size: 12.5px; font-weight: 600;
+  }
+  .sc-tab:last-child { border-right: none; }
+  .sc-tab.active { background: var(--surface); color: var(--green); box-shadow: inset 0 -2px 0 var(--green); }
+  .sc-body { padding: 20px; min-height: 290px; }
+  .sc-foot {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 16px; border-top: 1px solid var(--border); background: var(--surface); font-size: 12.5px; color: var(--ink-muted);
+  }
+
+  .formula { font-family: var(--serif); font-size: 18px; background: var(--surface); border-left: 3px solid var(--green); padding: 10px 14px; margin: 12px 0; }
+  .pin-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .pin-btn { border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink); padding: 5px 10px; border-radius: 2px; font-size: 12.5px; font-weight: 600; }
+  .pin-btn.revealed { background: var(--green); color: var(--on-accent); border-color: var(--green); }
+  .flashcard { background: var(--surface); border: 1px solid var(--border-strong); padding: 22px 16px; text-align: center; cursor: pointer; min-height: 128px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+  .fsrs-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+  .fsrs-btn { border: 1px solid var(--border-strong); background: var(--surface); padding: 7px 4px; border-radius: 2px; font-size: 12px; }
+  .fsrs-btn b { display: block; }
+  .fsrs-btn span { font-size: 11px; color: var(--ink-muted); }
+  .quiz-opt { display: block; width: 100%; text-align: left; margin-bottom: 6px; padding: 9px 12px; border: 1px solid var(--border-strong); background: var(--surface); border-radius: 2px; font-size: 13.5px; }
+  .quiz-opt.correct { border-color: var(--green); background: #E3EFE8; font-weight: 600; }
+  .quiz-opt.wrong { border-color: #9A2B2B; background: #F7E5E5; }
+  .goal-chip { display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; margin: 0 5px 7px 0; border: 1px solid var(--border-strong); background: var(--surface); border-radius: 2px; font-size: 13px; }
+  .goal-chip.on { background: var(--green); color: var(--on-accent); border-color: var(--green); }
+
+  /* Below-fold calm directory */
+  .dir-band {
+    margin-top: 28px; background: var(--surface); border: 1px solid var(--border); padding: 24px 36px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px;
+  }
+  .dir-links { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 14.5px; }
+  .dir-links a { text-decoration: none; font-weight: 500; }
+  .dir-links a:hover { color: var(--green); text-decoration: underline; }
+  .dir-links span { color: var(--ink-muted); font-size: 13px; margin-left: 4px; font-variant-numeric: tabular-nums; }
+
+  /* Returning User View */
+  .ret-grid { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 36px; align-items: start; }
+  @media (max-width: 860px) { .ret-grid { grid-template-columns: 1fr; } }
+  .card-panel { background: var(--surface); border: 1px solid var(--border); border-top: 2px solid var(--ink); padding: 30px 32px; }
+  .eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); margin: 0 0 10px; }
+  .ret-title { font-family: var(--serif); font-size: 30px; font-weight: 400; margin: 0 0 8px; line-height: 1.18; }
+  .list-plain { list-style: none; margin: 0; padding: 0; }
+  .list-plain li { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 14.5px; }
+  .list-plain li:last-child { border-bottom: none; }
+  .count { font-size: 13px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+  .goal-tag { display: flex; justify-content: space-between; border-left: 3px solid var(--amber); background: var(--amber-soft); padding: 8px 11px; font-size: 13.5px; font-weight: 600; margin-bottom: 6px; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+  <div class="proto-bar">
+    <span><strong>Önizleme D2 · İki Sütunlu Vitrin</strong> — Canlı etkileşimli önizleme sağda · Canlı siteye uygulanmadı</span>
+    <div class="proto-controls">
+      <button class="proto-btn active" id="btnFirst" type="button">İlk Ziyaret</button>
+      <button class="proto-btn" id="btnReturn" type="button">Geri Dönen Kullanıcı</button>
+      <a href="index.html">← Seçici</a>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="#">Study<span>Atlas</span></a>
+      <nav class="nav" aria-label="Ana navigasyon">
+        <a href="direction-d.html?view=catalog">Katalog</a>
+        <a href="direction-d.html?view=study" class="hide-sm">Kartlar</a>
+        <a href="direction-d.html?view=quiz" class="hide-sm">Test</a>
+        <button class="icon-btn" type="button" aria-label="Arama aç" onclick="alert('Önizleme: Global arama üst çubukta sessizce erişilebilir kalır (Ctrl+K).')">
+          <span aria-hidden="true">⌕</span><span class="hide-sm">Ara</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- FIRST VISIT -->
+    <div id="viewFirst">
+      <section class="split">
+        <div class="welcome">
+          <h1>Hoş geldin.</h1>
+          <p class="lead">Konu anlatımları, etkileşimli diyagramlar, hafıza kartları ve özgün testler. Sağdaki sekmelerden gerçek örnekleri hemen deneyebilirsin.</p>
+          <div class="actions">
+            <a class="btn-primary" href="direction-d.html?view=catalog">Kataloğu aç</a>
+            <button class="btn-secondary" type="button" id="btnJumpGoal">Hedef seç</button>
+          </div>
+          <p class="tiny-note">
+            129 ders · 502 bölüm · 3.504 özgün soru · 3.012 kart.<br />
+            Hesap açmadan kullanabilirsin; ilerlemen bu cihazda saklanır ve çevrimdışı çalışır.
+          </p>
+        </div>
+
+        <aside class="showcase" aria-label="Etkileşimli StudyAtlas tanıtımı">
+          <div class="sc-tabs" role="tablist">
+            <button class="sc-tab active" data-step="0" type="button">Ders</button>
+            <button class="sc-tab" data-step="1" type="button">Diyagram</button>
+            <button class="sc-tab" data-step="2" type="button">Kart</button>
+            <button class="sc-tab" data-step="3" type="button">Test</button>
+            <button class="sc-tab" data-step="4" type="button">Plan</button>
+          </div>
+          <div class="sc-body" id="scBody"></div>
+          <div class="sc-foot">
+            <span id="scLabel">Adım 1 / 5 · Gerçek ders örneği</span>
+            <div style="display:flex;gap:8px;">
+              <button class="link-quiet" style="padding:0;font-size:12.5px;" type="button" id="scPrev">←</button>
+              <button class="link-quiet" style="padding:0;font-size:12.5px;" type="button" id="scNext">Sonraki →</button>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="dir-band" aria-label="Katalog alanları">
+        <strong class="eyebrow" style="margin:0;">Katalog</strong>
+        <div class="dir-links">
+          <a href="direction-d.html?view=catalog">Ulusal Sınavlar<span>59</span></a>
+          <a href="direction-d.html?view=catalog">Üniversite<span>21</span></a>
+          <a href="direction-d.html?view=catalog">Yazılım ve Teknoloji<span>21</span></a>
+          <a href="direction-d.html?view=catalog">Sağlık ve Mesleki<span>18</span></a>
+          <a href="direction-d.html?view=catalog">Yabancı Dil<span>10</span></a>
+        </div>
+        <a href="direction-d.html?view=catalog" style="font-size:13.5px;font-weight:600;color:var(--green);text-decoration:none;">Tümünü gör →</a>
+      </section>
+    </div>
+
+    <!-- RETURNING USER -->
+    <div id="viewReturn" class="hidden">
+      <div class="ret-grid">
+        <div class="card-panel">
+          <p class="eyebrow">Kaldığın yerden · 2 / 4 bölüm</p>
+          <h1 class="ret-title">Fonksiyonlar ve İkinci Derece Denklemler</h1>
+          <p style="color:var(--ink-muted);margin:0 0 18px;font-size:15px;">TYT / AYT Matematik · ~18 dk kaldı</p>
+          <div class="actions">
+            <a class="btn-primary" href="direction-d.html?view=study">Okumaya devam et</a>
+            <a class="btn-secondary" href="direction-d.html?view=quiz">10 soruluk test</a>
+          </div>
+
+          <div style="margin-top:32px;padding-top:22px;border-top:1px solid var(--border);">
+            <h2 class="eyebrow">Bugünün Planı · ~35 dk</h2>
+            <ul class="list-plain">
+              <li><span>1. <strong>Tekrar bekleyen kartlar</strong></span><span class="count">14 kart</span></li>
+              <li><span>2. <strong>Konu:</strong> Parabol tepe noktası</span><span class="count">~12 dk</span></li>
+              <li><span>3. <strong>Zayıf konu testi:</strong> Optik ve kırılma</span><span class="count">~10 dk</span></li>
+            </ul>
+          </div>
+
+          <div style="margin-top:28px;padding-top:22px;border-top:1px solid var(--border);">
+            <h2 class="eyebrow">Kaydedilen Dersler</h2>
+            <ul class="list-plain">
+              <li><span>Faraday Yasası ve İndüksiyon</span><span class="count">AYT Fizik</span></li>
+              <li><span>Mendel Kalıtımı ve Punnett Karesi</span><span class="count">TYT Biyoloji</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="card-panel">
+          <h2 class="eyebrow">Rafım</h2>
+          <div class="goal-tag"><span>TYT · YKS</span><span class="count">178 gün</span></div>
+          <div class="goal-tag" style="border-left-color:var(--green);background:#E3EFE8;"><span>AYT Matematik</span><span class="count">2/4</span></div>
+          <div style="margin:18px 0;padding:14px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div>
+              <div style="font-family:var(--serif);font-size:28px;color:var(--green);">14</div>
+              <div class="count">tekrar bekleyen</div>
+            </div>
+            <div>
+              <div style="font-family:var(--serif);font-size:28px;color:var(--amber);">%54</div>
+              <div class="count">zayıf konu (Optik)</div>
+            </div>
+          </div>
+          <button class="btn-secondary" style="width:100%;" type="button" id="btnReplayFromReturn">Tanıtım turuna dön</button>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+<script>
+  const btnFirst = document.getElementById('btnFirst');
+  const btnReturn = document.getElementById('btnReturn');
+  const viewFirst = document.getElementById('viewFirst');
+  const viewReturn = document.getElementById('viewReturn');
+
+  function setMode(mode) {
+    const isReturn = mode === 'return';
+    viewFirst.classList.toggle('hidden', isReturn);
+    viewReturn.classList.toggle('hidden', !isReturn);
+    btnFirst.classList.toggle('active', !isReturn);
+    btnReturn.classList.toggle('active', isReturn);
+  }
+  btnFirst.addEventListener('click', () => setMode('first'));
+  btnReturn.addEventListener('click', () => setMode('return'));
+  document.getElementById('btnReplayFromReturn').addEventListener('click', () => { setMode('first'); step = 0; renderShowcase(); });
+
+  let step = 0;
+  let cardFlipped = false;
+  let quizChoice = null;
+  const revealedPins = new Set();
+  const chosenGoals = new Set(['TYT']);
+  const labels = [
+    'Adım 1 / 5 · Gerçek ders örneği',
+    'Adım 2 / 5 · Etkileşimli diyagram',
+    'Adım 3 / 5 · Aralıklı tekrar kartı',
+    'Adım 4 / 5 · Açıklamalı test',
+    'Adım 5 / 5 · İsteğe bağlı plan'
+  ];
+  const pinData = [
+    { id: 1, x: 112, y: 78, name: 'Kloroplast' },
+    { id: 2, x: 248, y: 72, name: 'Çekirdek' },
+    { id: 3, x: 222, y: 142, name: 'Mitokondri' },
+    { id: 4, x: 58, y: 138, name: 'Koful' }
+  ];
+
+  const scBody = document.getElementById('scBody');
+  const scLabel = document.getElementById('scLabel');
+
+  function renderShowcase() {
+    document.querySelectorAll('.sc-tab').forEach((el) => el.classList.toggle('active', Number(el.dataset.step) === step));
+    scLabel.textContent = labels[step];
+
+    if (step === 0) {
+      scBody.innerHTML = `
+        <div style="font-size:11px;font-weight:700;color:var(--amber);letter-spacing:0.08em;margin-bottom:6px;">TYT MATEMATİK · FONKSİYONLAR</div>
+        <p style="margin:0 0 8px;font-size:14.5px;"><strong>Çözümlü Örnek:</strong> f(x) = 2x − 3 ise f⁻¹(5) kaçtır?</p>
+        <div class="formula">2x − 3 = 5 &nbsp;⇒&nbsp; 2x = 8 &nbsp;⇒&nbsp; x = 4</div>
+        <p style="margin:10px 0 0;font-size:13.5px;color:var(--ink-muted);line-height:1.5;">Her bölüm kısa açıklamalar, formüller ve doğrulanmış kaynakçayla hazırlanır.</p>`;
+    } else if (step === 1) {
+      scBody.innerHTML = `
+        <div style="font-size:11px;font-weight:700;color:var(--amber);letter-spacing:0.08em;margin-bottom:6px;">BİTKİ HÜCRESİ · PİNE DOKUN</div>
+        <svg viewBox="0 0 340 180" role="img" aria-label="Bitki hücresi şeması" style="width:100%;max-height:165px;display:block;background:#FBF9F2;border:1px solid var(--border);">
+          <rect x="20" y="14" width="300" height="152" rx="16" fill="#E3EFE8" stroke="#1F4D36" stroke-width="5"/>
+          <ellipse cx="112" cy="78" rx="34" ry="18" fill="#B8D8C2" stroke="#1F4D36" stroke-width="1.5"/>
+          <circle cx="248" cy="72" r="24" fill="#F3EAD6" stroke="#734806" stroke-width="1.5"/>
+          <ellipse cx="222" cy="142" rx="28" ry="14" fill="#EBD5C5" stroke="#734806" stroke-width="1.5"/>
+          <rect x="44" y="108" width="90" height="42" rx="12" fill="#E6EEF5" stroke="#526056" stroke-width="1.5"/>
+          ${pinData.map((p) => {
+            const on = revealedPins.has(p.id);
+            return `<g style="cursor:pointer" data-pin="${p.id}">
+              <circle cx="${p.x}" cy="${p.y}" r="13" fill="${on ? '#1F4D36' : '#734806'}"/>
+              <text x="${p.x}" y="${p.y + 4}" text-anchor="middle" fill="#FBF9F2" font-size="12" font-weight="700" font-family="sans-serif">${p.id}</text>
+            </g>`;
+          }).join('')}
+        </svg>
+        <div class="pin-grid">
+          ${pinData.map((p) => `<button type="button" class="pin-btn ${revealedPins.has(p.id) ? 'revealed' : ''}" data-pin="${p.id}">${p.id}: ${revealedPins.has(p.id) ? p.name : 'Göster'}</button>`).join('')}
+        </div>`;
+      scBody.querySelectorAll('[data-pin]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const id = Number(el.dataset.pin);
+          revealedPins.has(id) ? revealedPins.delete(id) : revealedPins.add(id);
+          renderShowcase();
+        });
+      });
+    } else if (step === 2) {
+      scBody.innerHTML = `
+        <div class="flashcard" id="scCard" tabindex="0" role="button">
+          <span style="font-size:11px;font-weight:700;color:var(--amber);letter-spacing:0.08em;">TYT FİZİK · ${cardFlipped ? 'CEVAP' : 'SORU'}</span>
+          <strong style="font-family:var(--serif);font-size:19px;font-weight:400;">
+            ${cardFlipped ? 'F<sub>net</sub> = m · a (Newton)' : 'Newton’un 2. Hareket Yasası nedir?'}
+          </strong>
+          <span style="font-size:12px;color:var(--ink-muted);">${cardFlipped ? 'Zorluk seç:' : 'Çevirmek için tıkla'}</span>
+        </div>
+        ${cardFlipped ? `<div class="fsrs-row">
+          <button class="fsrs-btn" type="button"><b>Tekrar</b><span>1 dk</span></button>
+          <button class="fsrs-btn" type="button"><b>Zor</b><span>6 dk</span></button>
+          <button class="fsrs-btn" type="button" style="border-color:var(--green);"><b>İyi</b><span>10 dk</span></button>
+          <button class="fsrs-btn" type="button"><b>Kolay</b><span>4 gün</span></button>
+        </div>` : ''}`;
+      document.getElementById('scCard').addEventListener('click', () => { cardFlipped = !cardFlipped; renderShowcase(); });
+    } else if (step === 3) {
+      const opts = [
+        { k: 'A', t: 'Ribozom' },
+        { k: 'B', t: 'Mitokondri', ok: true },
+        { k: 'C', t: 'Lizozom' },
+        { k: 'D', t: 'Golgi aygıtı' }
+      ];
+      scBody.innerHTML = `
+        <p style="margin:0 0 10px;font-size:14px;"><strong>Oksijenli solunumla ATP üretiminin büyük kısmı hangi organelde yapılır?</strong></p>
+        ${opts.map((o) => {
+          let cls = 'quiz-opt';
+          if (quizChoice === o.k) cls += o.ok ? ' correct' : ' wrong';
+          else if (quizChoice && o.ok) cls += ' correct';
+          return `<button type="button" class="${cls}" data-opt="${o.k}"><strong>${o.k})</strong> ${o.t}</button>`;
+        }).join('')}
+        ${quizChoice ? `<p style="margin:8px 0 0;font-size:13px;color:var(--ink);"><strong>Çözüm:</strong> Mitokondride Krebs ve ETS basamaklarıyla ATP üretilir.</p>` : ''}`;
+      scBody.querySelectorAll('[data-opt]').forEach((el) => {
+        el.addEventListener('click', () => { quizChoice = el.dataset.opt; renderShowcase(); });
+      });
+    } else {
+      const allGoals = ['TYT', 'AYT', 'KPSS', 'LGS', 'YDS', 'Üniversite Fizik'];
+      scBody.innerHTML = `
+        <p style="margin:0 0 10px;font-size:14px;">İstediğin hedefleri işaretle; tekrarlar ve öneriler yalnızca seçtiklerine göre listelenir.</p>
+        <div>${allGoals.map((g) => `<button type="button" class="goal-chip ${chosenGoals.has(g) ? 'on' : ''}" data-goal="${g}">${chosenGoals.has(g) ? '✓ ' : '+ '}${g}</button>`).join('')}</div>
+        <p style="margin:10px 0 0;font-size:13px;color:var(--ink-muted);">
+          ${chosenGoals.size ? `Aktif kapsam: <strong>${[...chosenGoals].join(', ')}</strong>.` : 'Hedef seçilmedi — tüm katalog serbestçe gezilebilir.'}
+        </p>`;
+      scBody.querySelectorAll('[data-goal]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const g = el.dataset.goal;
+          chosenGoals.has(g) ? chosenGoals.delete(g) : chosenGoals.add(g);
+          renderShowcase();
+        });
+      });
+    }
+  }
+
+  document.querySelectorAll('.sc-tab').forEach((el) => el.addEventListener('click', () => { step = Number(el.dataset.step); renderShowcase(); }));
+  document.getElementById('scPrev').addEventListener('click', () => { step = (step + 4) % 5; renderShowcase(); });
+  document.getElementById('scNext').addEventListener('click', () => { step = (step + 1) % 5; renderShowcase(); });
+  document.getElementById('btnJumpGoal').addEventListener('click', () => { step = 4; renderShowcase(); document.querySelector('.showcase').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
+  renderShowcase();
+</script>
+</body>
+</html>
