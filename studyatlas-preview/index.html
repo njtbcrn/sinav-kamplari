@@ -11,7 +11,7 @@
   .wrap { max-width: 1280px; margin: 0 auto; }
   h1 { font-size: 28px; margin: 0 0 6px; }
   p.lead { color: #4A535E; margin: 0 0 28px; font-size: 15px; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
   .card { background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
   .thumb { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 1px solid #E5E7EB; display: block; background: #E5E7EB; }
   .body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
@@ -29,8 +29,8 @@
 </head>
 <body>
   <div class="wrap">
-    <h1>StudyAtlas — 3 Tasarım Yönü</h1>
-    <p class="lead">Opus 5.6 tasarım oturumundan çıkan 3 farklı masaüstü/mobil mimari. Hiçbiri canlı siteye uygulanmadı; seçimin bekleniyor.</p>
+    <h1>StudyAtlas — 4 Tasarım Yönü</h1>
+    <p class="lead">A, B ve C korundu; sahip onaylı hibrit yön <strong>D · Kütüphane Hybrid</strong> (#8039035608) yanına eklendi. Hiçbiri canlı siteye uygulanmadı.</p>
     <div class="grid">
       <article class="card">
         <img class="thumb" src="shots/a-home-desktop.png" alt="Yön A Kütüphane masaüstü önizleme" />
@@ -100,6 +100,31 @@
             <a class="primary" href="direction-c.html?view=home">Ana Sayfa</a>
             <a href="direction-c.html?view=catalog">Katalog</a>
             <a href="direction-c.html?view=study">Çalışma</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" style="border-color:#1F4D36;border-width:2px;">
+        <img class="thumb" src="shots/d-catalog-desktop.png" alt="Yön D Kütüphane Hybrid masaüstü önizleme" />
+        <div class="body">
+          <div class="swatches">
+            <span class="sw" style="background:#F1EDE0" title="Krem"></span>
+            <span class="sw" style="background:#FBF9F2" title="Kağıt"></span>
+            <span class="sw" style="background:#1F4D36" title="Orman Yeşili"></span>
+            <span class="sw" style="background:#734806" title="Ochre"></span>
+          </div>
+          <h2>D · Kütüphane Hybrid</h2>
+          <div class="tag">Sahip onaylı hibrit yön (#8039035608)</div>
+          <ul>
+            <li>A'nın krem/orman yeşili kimliği, Ana Sayfa &amp; mobil deneyimi</li>
+            <li>B'nin 4 kolonlu katalog navigasyonu (15/20/35/30%, bağımsız kaydırma)</li>
+            <li>C'nin Kartlar / Notlar / Çözüm sekmeleri kenar panelinde + ayrı Quiz modu</li>
+          </ul>
+          <div class="links">
+            <a class="primary" href="direction-d.html?view=home">Ana Sayfa</a>
+            <a href="direction-d.html?view=catalog">Katalog</a>
+            <a href="direction-d.html?view=study">Okuma</a>
+            <a href="direction-d.html?view=quiz">Quiz</a>
           </div>
         </div>
       </article>
