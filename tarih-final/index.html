@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>İnkılap Tarihi – Final Kampı</title>
     <!-- Created by: ChatGPT | Model: GPT-6.2 | Date: 2026-12-24 -->
+    <!-- Updated by: ChatGPT | Model: GPT-6.2 | Date: 2026-12-24 | Randomized exam topic distribution -->
     <style>
         * { box-sizing: border-box; }
         body { max-width: 1000px; margin: 24px auto; padding: 0 16px; font: 17px/1.55 system-ui, sans-serif; background: #f7f9f6; color: #202923; }
@@ -51,7 +52,7 @@
             <select id="topic" aria-label="Konu"></select>
             <button id="practice">Konu testi</button>
         </div>
-        <small>Final denemesinde 2 vize sorusu, 18 final konusu sorusu bulunur. Şıklar ve sorular karıştırılır. Konu testinde seçilen konunun tüm soruları gelir.</small>
+        <small>Final denemesinde 1–2 vize sorusu ve 18–19 final konusu sorusu bulunur. Konu dağılımı, sorular ve şıklar her denemede rastgele belirlenir. Konu testinde seçilen konunun tüm soruları gelir.</small>
     </div>
     <section id="panel" aria-live="polite"></section>
     <footer>Hazırlayan: ChatGPT (GPT-6.2), 24.12.2026. Ders materyallerinden hazırlanmıştır; gerçek sınav sorusu garantisi yoktur.</footer>
@@ -2302,8 +2303,33 @@
         });
 
         $('final').onclick = () => {
-            const counts = [1, 1, 2, 4, 3, 3, 2, 2, 2];
-            start(counts.flatMap((n,t) => shuffle(all.filter(q => q.t === t)).slice(0,n)), true);
+            // Her denemede 1–2 vize sorusu; kalanları ağırlıklı rastgele seç.
+            const midtermCount = 1 + Math.floor(Math.random() * 2);
+            const pool = shuffle(all.filter(q => q.t < 2)).slice(0, midtermCount);
+            const weights = [0, 0, 2, 4, 3, 3, 2, 2, 2];
+            const remaining = shuffle(all.filter(q => q.t >= 2));
+
+            // Her final konusu en az bir kez temsil edilir.
+            for (let t = 2; t < groups.length; t++) {
+                const index = remaining.findIndex(q => q.t === t);
+                if (index !== -1) {
+                    pool.push(remaining.splice(index, 1)[0]);
+                }
+            }
+
+            while (pool.length < 20 && remaining.length) {
+                const topics = weights.map((weight, t) => ({
+                    t,
+                    weight: remaining.some(q => q.t === t) ? weight : 0
+                }));
+                const total = topics.reduce((sum, topic) => sum + topic.weight, 0);
+                let draw = Math.random() * total;
+                const chosen = topics.find(topic => (draw -= topic.weight) < 0);
+                const index = remaining.findIndex(q => q.t === chosen.t);
+                pool.push(remaining.splice(index, 1)[0]);
+            }
+
+            start(pool, true);
         };
         $('practice').onclick = () => start(all.filter(q => q.t === Number($('topic').value)), false);
         $('wrong').onclick = () => start(all.filter(q => saved[q.id] === false), false);
