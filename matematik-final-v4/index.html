@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Matematik Final • V4</title>
+<!-- Created by ChatGPT | GPT-6.2 | 2026-12-27 -->
+<!-- Updated by ChatGPT | GPT-6.2 | 2026-12-27 | Native MathML formatting -->
+<!-- Updated by ChatGPT | GPT-6.2 | 2026-12-27 | Clarified question conditions -->
+<!-- Updated by ChatGPT | GPT-6.2 | 2026-12-27 | Short lessons and worked solutions -->
+<!-- Updated by ChatGPT | GPT-6.2 | 2026-12-27 | Published as separate V4 camp; question bank separated into bank.js and home navigation added. -->
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8f5;color:#17251e;font:16px/1.55 system-ui,sans-serif}main{max-width:820px;margin:auto;padding:24px 18px}header{border-bottom:1px solid #d6ded6;padding-bottom:18px}h1{font-size:32px;margin:8px 0}small{color:#52665a}button,select{font:inherit;padding:12px;border:1px solid #c9d5cc;border-radius:8px;background:white;color:inherit;cursor:pointer}button:hover{border-color:#28764b}nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.primary{background:#205b3b;color:white}.question{background:white;border:1px solid #d6ded6;border-radius:12px;padding:22px;margin:16px 0}.options{display:grid;gap:8px}.options button{text-align:left}.right{background:#d9f2df!important;border-color:#26834a}.wrong{background:#fbe0de!important;border-color:#b74a42}.solution{padding:12px;background:#eef3ed;margin-top:14px}.muted{color:#52665a}footer{margin-top:30px;font-size:13px;color:#52665a}#progress{height:5px;background:#dce6dc}#bar{height:100%;background:#28764b} @media(max-width:500px){h1{font-size:25px}.question{padding:15px}}
+
+math { font-size: 1.12em; vertical-align: middle; margin: 0 .08em; }
+.options button { min-height: 48px; }
+.question h2 { line-height: 1.9; }
+.solution { line-height: 2; }
+.home { color: #205b3b; display: inline-block; margin-bottom: 12px; }
+</style></head><body><main><header><a class="home" href="../">Ana sayfaya dön</a><br><small>MATEMATİK / FİNAL / V4</small><h1>Matematik sınav kampı</h1><p>PDF soru kalıplarına göre hazırlanmış özgün alıştırmalar. Periyot yok.</p><span id="count"></span></header><nav><button onclick="lesson()">Konu anlatımı</button><button onclick="solutions()">Soru çözümleri</button><select id="topic" aria-label="Konu"></select><button onclick="practice()">Konu testi</button><button class="primary" onclick="exam()">20 soruluk deneme</button><button onclick="review()">Yanlışlar</button></nav><div id="progress"><div id="bar"></div></div><div id="area"></div><footer>Matematik final kampı V4 · Sonuçlar bu oturumda tutulur.</footer></main><script src="bank.js"></script><script>
+
+// Native MathML: no CDN or network dependency.
+function mathText(value) {
+    const esc = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+    const sup = {'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','ⁿ':'n','ˣ':'x','ᵃ':'a','ᵘ':'u','ᵛ':'v','⁻':'−','⁺':'+','⁽':'(','⁾':')'};
+    let tokens = value.match(/\p{L}+|\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿˣᵃᵘᵛ⁻⁺⁽⁾]+|\s+|./gu) || [];
+    // Split mathematical names from attached variables, preserving ordinary prose.
+    tokens = tokens.flatMap(t => /^(?:arcsin|arccos|arctan|arccot|sin|cos|tan|cot|sec|csc|ln)[A-Za-z]$/.test(t) ? [t.slice(0,-1),t.slice(-1)] : [t]);
+    const m = x => '<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow>'+x+'</mrow></math>';
+    const atom = t => /^\d+$/.test(t) ? '<mn>'+t+'</mn>' : /^\p{L}+$/u.test(t) ? '<mi>'+esc(t)+'</mi>' : '<mo>'+esc(t)+'</mo>';
+    function group(a) {return '<mrow>'+a.map(atom).join('')+'</mrow>';}
+    // Match balanced parenthesized operands and compact powers in source text.
+    const expr = String.raw`(?:\([^()]*\)|\[[^\[\]]*\]|√\([^()]*\)|√\d+|(?:arc(?:sin|cos|tan|cot)|sin|cos|tan|cot|sec|csc|ln)\s*[⁰¹²³⁴⁵⁶⁷⁸⁹]*\s*(?:\d*[a-zπ]|\d+)|\d*[a-zπ]+|\d+)(?:\^\([^()]*\)|\^[\w−-]+|[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿˣᵃᵘᵛ⁻⁺⁽⁾]+)?`;
+    const pattern = new RegExp('('+expr+')\\s*/\\s*('+expr+')','gu');
+    function plainMath(t) {
+        t=t.replace(/^\((.*)\)$/s,'$1').replace(/^\[(.*)\]$/s,'$1');
+        const ts=t.match(/\^\([^()]*\)|\^[\w−-]+|[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿˣᵃᵘᵛ⁻⁺⁽⁾]+|\d+|arcsin|arccos|arctan|arccot|sin|cos|tan|cot|sec|csc|ln|\s+|./gu)||[];
+        let out=[];
+        for(let i=0;i<ts.length;i++){
+            const v=ts[i]; if(/^\s+$/.test(v))continue;
+            if(v==='√' && i+1<ts.length){let a=ts[++i];if(a==='('){let g=[],d=1;while(++i<ts.length){if(ts[i]==='(')d++;if(ts[i]===')'&&!--d)break;g.push(ts[i]);}out.push('<msqrt>'+plainMath(g.join(''))+'</msqrt>');}else out.push('<msqrt>'+atom(a)+'</msqrt>');}
+            else if((v[0]==='^'||sup[v[0]])&&out.length){const power=v[0]==='^'?v.slice(1).replace(/^\((.*)\)$/,'$1'):[...v].map(c=>sup[c]||c).join('');out.push('<msup>'+out.pop()+group([...power])+'</msup>');}
+            else out.push(atom(v));
+        }
+        return '<mrow>'+out.join('')+'</mrow>';
+    }
+    let parts=[], last=0;
+    for(const match of value.matchAll(pattern)){
+        parts.push(esc(value.slice(last,match.index)));
+        parts.push(m('<mfrac>'+plainMath(match[1])+plainMath(match[2])+'</mfrac>'));
+        last=match.index+match[0].length;
+    }
+    parts.push(esc(value.slice(last)));
+    return parts.map(p=>p.startsWith('<math')?p:p.replace(/lim\s+([xh])→([^\s;,]+)/g,(_,v,a)=>m('<munder><mi>lim</mi><mrow><mi>'+v+'</mi><mo>→</mo>'+plainMath(a)+'</mrow></munder>')).replace(/([a-z0-9]+)\^\(([^()]+)\)|([a-z0-9]+)\^([0-9n]+)/g,(_,a,b,c,d)=>m('<msup>'+plainMath(a||c)+plainMath(b||d)+'</msup>'))).join('');
+}
+function setMath(node, value) { node.innerHTML = mathText(value); }
+
+const topics = [...new Set(bank.map(q=>q.t))];
+const el = id=>document.getElementById(id);
+const shuffle = a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+let pool=[], pos=0, score=0, wrongs=[], answered=false, mode='';
+el('count').textContent=bank.length+' soru · 5 seçenek · 6 konu';
+for(const t of topics){const o=document.createElement('option');o.value=t;o.textContent=t+' ('+bank.filter(q=>q.t===t).length+')';el('topic').append(o);}
+function start(p,m){pool=shuffle(p);pos=0;score=0;mode=m;show();}
+function practice(){start(bank.filter(q=>q.t===el('topic').value),'Konu testi');}
+function exam(){const n=Math.random()<.5?6:7;const p=[...shuffle(bank.filter(q=>q.t==='Trigonometri')).slice(0,n),...shuffle(bank.filter(q=>q.t==='Türev')).slice(0,13-n)];const minor=shuffle(topics.filter(t=>!['Trigonometri','Türev'].includes(t)));minor.forEach((t,i)=>p.push(...shuffle(bank.filter(q=>q.t===t)).slice(0,i===3?1:2)));start(p,'Deneme');}
+function review(){start(wrongs,'Yanlışlar');}
+function show(){answered=false;el('bar').style.width=(pool.length?100*pos/pool.length:0)+'%';const area=el('area');area.replaceChildren();if(pos>=pool.length){area.textContent=pool.length?mode+' tamamlandı: '+score+'/'+pool.length:'Henüz soru yok.';return;}const q=pool[pos];const card=document.createElement('section');card.className='question';const meta=document.createElement('small');meta.textContent=mode+' · '+(pos+1)+'/'+pool.length+' · '+q.t;card.append(meta);const h=document.createElement('h2');setMath(h,q.q);card.append(h);const opts=document.createElement('div');opts.className='options';const solution=document.createElement('div');const next=document.createElement('button');next.textContent='Sonraki soru';next.hidden=true;next.onclick=()=>{pos++;show();};shuffle(q.o).forEach((o,i)=>{const b=document.createElement('button');setMath(b,'ABCDE'[i]+') '+o);b.dataset.answer=o;b.onclick=()=>{if(answered)return;answered=true;if(o===q.a)score++;else{b.classList.add('wrong');if(!wrongs.includes(q))wrongs.push(q);}for(const x of opts.children){x.disabled=true;if(x.dataset.answer===q.a)x.classList.add('right');}solution.className='solution';setMath(solution,'Doğru cevap: '+q.a+' — '+q.s);next.hidden=false;};opts.append(b);});card.append(opts,solution,next);area.append(card);}
+
+const lessons = [
+  [
+    "Kümeler",
+    "Birleşim: A∪B; kesişim: A∩B; fark: A∖B. |A∪B|=|A|+|B|−|A∩B|. n elemanlı kümenin 2ⁿ alt kümesi vardır.",
+    "22 ve 18 elemanlı iki kümenin kesişimi 8 ise birleşim 22+18−8=32."
+  ],
+  [
+    "Fonksiyonlar",
+    "Her girdinin tek çıktısı vardır. Payda sıfır olamaz; çift dereceli kökün içi negatif olamaz. Bileşke içten dışa uygulanır. Ters fonksiyon için y=f(x) denklemini x açısından çöz.",
+    "f(x)=4x−3 ise y=4x−3 → x=(y+3)/4 → f⁻¹(x)=(x+3)/4."
+  ],
+  [
+    "Limit",
+    "Sağ ve sol limit eşit olmalı. 0/0 durumunda çarpanlara ayır veya eşlenikle çarp. Radyanla sin x/x → 1.",
+    "lim x→2 (x²−4)/(x−2) = lim x→2 (x+2)=4."
+  ],
+  [
+    "Süreklilik",
+    "f(a) tanımlı, iki taraflı limit mevcut ve f(a) ile eşit olmalı. Türevlenebilirlik sürekliliği gerektirir.",
+    "x<2 için ax+1, x≥2 için 7: 2a+1=7 → a=3."
+  ],
+  [
+    "Trigonometri: oranlar ve özdeşlikler",
+    "sin²x+cos²x=1; tan x=sin x/cos x; cot x=1/tan x; sec x=1/cos x; csc x=1/sin x. sec²x−tan²x=1. Bölgelerde pozitif oranlar sırasıyla hepsi, sin, tan, cos.",
+    "sin x+cos x=1/2 ise kare al: 1+2sin x cos x=1/4 → sin x cos x=−3/8."
+  ],
+  [
+    "Trigonometri: açı formülleri",
+    "sin(a±b)=sin a cos b±cos a sin b; cos(a±b)=cos a cos b∓sin a sin b; tan(a±b)=(tan a±tan b)/(1∓tan a tan b). sin2x=2sin x cos x; cos2x=1−2sin²x; cos3x=4cos³x−3cos x.",
+    "sin75°=sin(45°+30°)=√2/2·√3/2+√2/2·1/2=(√6+√2)/4."
+  ],
+  [
+    "Trigonometri: dönüşümler",
+    "sin A+sin B=2sin((A+B)/2)cos((A−B)/2); cos A+cos B=2cos((A+B)/2)cos((A−B)/2); 2sin A cos B=sin(A+B)+sin(A−B).",
+    "(sin5x+sin x)/(cos5x+cos x)=2sin3x cos2x/(2cos3x cos2x)=tan3x."
+  ],
+  [
+    "Trigonometri: üçgen",
+    "a/sin A=b/sin B=c/sin C=2R; a²=b²+c²−2bc cos A; alan=bc sin A/2; u=(a+b+c)/2; alan=√[u(u−a)(u−b)(u−c)]; r=alan/u. Tanjant teoremi: (b−c)/(b+c)=tan((B−C)/2)/tan((B+C)/2).",
+    "13,14,15 kenarlı üçgende u=21; alan=√(21·8·7·6)=84; r=84/21=4."
+  ],
+  [
+    "Trigonometri: denklemler ve ters fonksiyonlar",
+    "Denklemi temel orana indir, verilen aralıktaki tüm kökleri bul. arcsin aralığı [−π/2,π/2], arccos [0,π], arctan (−π/2,π/2). sin ve cos grafikleri −1 ile 1 arasındadır. Periyot hesabı kapsam dışı.",
+    "2sin²x=1 → sin x=±√2/2 → [0,2π) içinde π/4, 3π/4, 5π/4, 7π/4."
+  ],
+  [
+    "Türev: tanım ve kurallar",
+    "f′(a)=lim h→0 [f(a+h)−f(a)]/h. (xⁿ)′=nxⁿ⁻¹; (uv)′=u′v+uv′; (u/v)′=(u′v−uv′)/v²; zincir: dış türev × iç türev.",
+    "f(x)=x³: [(x+h)³−x³]/h=3x²+3xh+h² → 3x²."
+  ],
+  [
+    "Türev: parçalı fonksiyonlar",
+    "Birleşme noktasında önce sürekliliği, sonra sağ ve sol türev eşitliğini kontrol et. Tam değer fonksiyonu tam sayı dışında yerel sabittir; işaret fonksiyonu sıfırda süreksizdir.",
+    "|x−2| için x=2 noktasında sağ türev 1, sol türev −1. Sürekli fakat türevlenemez."
+  ],
+  [
+    "Türev: üstel, logaritmik ve trigonometrik",
+    "(eᵘ)′=u′eᵘ; (aᵘ)′=u′aᵘ ln a; (ln|u|)′=u′/u; (sin u)′=u′cos u; (cos u)′=−u′sin u; (tan u)′=u′sec²u. y=uᵛ için y′=uᵛ(v′ln u+vu′/u), u>0.",
+    "y=xˣ → ln y=x ln x → y′/y=ln x+1 → y′=xˣ(ln x+1)."
+  ],
+  [
+    "Türev: ters, kapalı ve parametrik",
+    "(f⁻¹)′(b)=1/f′(a), f(a)=b. (arcsin u)′=u′/√(1−u²); (arccos u)′=−u′/√(1−u²); (arctan u)′=u′/(1+u²). Kapalı türevde y de x fonksiyonudur. Parametrik türev dy/dx=(dy/dt)/(dx/dt).",
+    "x²+y²=25 → 2x+2yy′=0 → y′=−x/y; (3,4) noktasında −3/4."
+  ],
+  [
+    "Türev: yüksek mertebe ve teğet",
+    "(eᵃˣ)⁽ⁿ⁾=aⁿeᵃˣ; [1/(ax+b)]⁽ⁿ⁾=(−1)ⁿn!aⁿ/(ax+b)ⁿ⁺¹. Teğet eğimi f′(a); normal eğimi −1/f′(a) (sıfır değilse).",
+    "f(x)=1/(3x+1) → f⁽⁴⁰⁾(0)=40!·3⁴⁰. f(x)=x², x=2 için teğet y−4=4(x−2)."
+  ]
+];
+function lesson() {
+    el('bar').style.width = '0%';
+    const area = el('area');
+    area.replaceChildren();
+    for (const [title, summary, example] of lessons) {
+        const section = document.createElement('section');
+        section.className = 'question';
+        const h = document.createElement('h2');
+        h.textContent = title;
+        const p = document.createElement('p');
+        setMath(p, summary);
+        const ex = document.createElement('p');
+        ex.className = 'solution';
+        setMath(ex, 'Çözümlü örnek: ' + example);
+        section.append(h, p, ex);
+        area.append(section);
+    }
+}
+function solutions() {
+    el('bar').style.width = '0%';
+    const area = el('area');
+    area.replaceChildren();
+    const topic = el('topic').value;
+    const h = document.createElement('h2');
+    h.textContent = topic + ' — çözümlü sorular';
+    area.append(h);
+    bank.filter(q => q.t === topic).forEach((q, i) => {
+        const section = document.createElement('details');
+        section.className = 'question';
+        const title = document.createElement('summary');
+        setMath(title, (i + 1) + '. ' + q.q);
+        const p = document.createElement('p');
+        p.className = 'solution';
+        setMath(p, q.s + ' Sonuç: ' + q.a);
+        section.append(title, p);
+        area.append(section);
+    });
+}
+
+lesson();
+</script></body></html>
