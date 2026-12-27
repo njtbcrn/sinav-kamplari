@@ -1,0 +1,86 @@
+/* Created by ChatGPT | GPT-6.2 | 2026-12-28 | Shared dark theme */
+#camp-theme-toggle {
+    position: fixed;
+    top: 8px;
+    right: 10px;
+    z-index: 100;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid #a8b8ad;
+    border-radius: 50%;
+    background: #fff;
+    color: #24583c;
+    font: 23px system-ui;
+    cursor: pointer;
+}
+@media screen {
+    html[data-camp-theme="dark"] {
+        color-scheme: dark;
+        --bg: #141b18;
+        --card: #202a25;
+        --tx: #e6eee8;
+        --mu: #b0c0b5;
+        --ac: #34764f;
+        --ac2: #2b4034;
+        --bd: #46574c;
+        --ok: #a3e9b5;
+        --okb: #193e2a;
+        --no: #ffb5b5;
+        --nob: #482729;
+        --wa: #ffda87;
+        --wab: #493b20;
+        background: var(--bg);
+    }
+    html[data-camp-theme="dark"] body {
+        background: var(--bg);
+        color: var(--tx);
+    }
+    html[data-camp-theme="dark"] :is(article, .card, .stat, #play, #result, main > section, body > section:not(#courses), .question, .questions, .login, .back, .toolbar, .home, #courses > a) {
+        background: var(--card);
+        color: var(--tx);
+        border-color: var(--bd);
+    }
+    html[data-camp-theme="dark"] :is(a, summary, h3, .eb, .tag, .big, .change-name) {
+        color: #a3e9b5;
+    }
+    html[data-camp-theme="dark"] :is(small, footer, .muted, .sub, .count, #status, header p, .src) {
+        color: var(--mu);
+    }
+    html[data-camp-theme="dark"] :is(button, input, select, textarea, .opt, .option, .qn) {
+        background: var(--card);
+        color: var(--tx);
+        border-color: var(--bd);
+    }
+    html[data-camp-theme="dark"] :is(button:hover, .opt.sel, .selected, .fc, .exp, .solution, details, .updates, .qn.a, th, .tag) {
+        background: var(--ac2);
+        color: var(--tx);
+        border-color: var(--bd);
+    }
+    html[data-camp-theme="dark"] :is(button.primary, button.active, nav button.on, button.b:not(.s), a.b, #toggle, .login button) {
+        background: var(--ac);
+        color: white;
+    }
+    html[data-camp-theme="dark"] :is(.opt.ok, button.good, .ok, .right, .correct:not(.option), .show-answers .correct, .show .option[data-correct="true"]) {
+        background: var(--okb) !important;
+        color: var(--ok) !important;
+        border-color: var(--ok);
+    }
+    html[data-camp-theme="dark"] :is(.opt.no, button.bad, .wrong, .incorrect) {
+        background: var(--nob) !important;
+        color: var(--no) !important;
+        border-color: var(--no);
+    }
+    html[data-camp-theme="dark"] .good { color: var(--ok); }
+    html[data-camp-theme="dark"] .bad { color: var(--no); }
+    html[data-camp-theme="dark"] :is(.trap, .tag.w) { background: var(--wab); color: var(--wa); }
+    html[data-camp-theme="dark"] :is(.prog, #progress) { background: var(--ac2); }
+    html[data-camp-theme="dark"] :is(hr, header, td, th, .question) { border-color: var(--bd); }
+    html[data-camp-theme="dark"] #camp-theme-toggle { background: var(--card); color: #ffda87; border-color: var(--bd); }
+}
+@media print {
+    #camp-theme-toggle { display: none !important; }
+}
