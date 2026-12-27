@@ -14,68 +14,174 @@
         h2 { font-size: 23px; }
         @media print { nav, .back { display: none; } section { border: 0; } }
     </style>
+    <!-- Updated by ChatGPT | GPT-6.2 | 2026-12-27 | Expand beginner lessons and worked examples. -->
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 </head>
 <body>
     <a class="back" href="./">← Sınav kampına dön</a>
     <h1>Matematik – Ders Notları</h1>
-    <p>Konu anlatımı ve çözümlü örnekler.</p>
-    <nav>
-        <ol>
-            <li><a href="#konu-1">Kümeler</a></li>
-            <li><a href="#konu-2">Fonksiyonlar</a></li>
-            <li><a href="#konu-3">Limit</a></li>
-            <li><a href="#konu-4">Süreklilik</a></li>
-            <li><a href="#konu-5">Trigonometri: temel değerler</a></li>
-            <li><a href="#konu-6">Trigonometri: toplam, fark ve üçgen</a></li>
-            <li><a href="#konu-7">Türev: temel kurallar</a></li>
-            <li><a href="#konu-8">Türev: üstel, logaritmik ve trigonometrik</a></li>
-            <li><a href="#konu-9">Türev: teğet ve yüksek mertebe</a></li>
-        </ol>
-    </nav>
+    <p>Temelden başlayarak kuralların anlamı, kullanım yeri ve adım adım örnekleri.</p><p><a href="../matematik-final-v4/">V4 kampına dön</a></p>
+    <nav><ol>
+        <li><a href="#konu-1">Kümeler</a></li>
+        <li><a href="#konu-2">Fonksiyonlar</a></li>
+        <li><a href="#konu-3">Limit</a></li>
+        <li><a href="#konu-4">L’Hôpital kuralı</a></li>
+        <li><a href="#konu-5">Süreklilik ve parçalı fonksiyonlar</a></li>
+        <li><a href="#konu-6">Trigonometri: temel oranlar</a></li>
+        <li><a href="#konu-7">Trigonometri: toplam, fark ve katlı açılar</a></li>
+        <li><a href="#konu-8">Trigonometri: dönüşümler ve denklemler</a></li>
+        <li><a href="#konu-9">Üçgende trigonometri</a></li>
+        <li><a href="#konu-10">Türev nedir? Kuvvet ve toplam kuralı</a></li>
+        <li><a href="#konu-11">Çarpım ve bölüm kuralları</a></li>
+        <li><a href="#konu-12">Zincir kuralı</a></li>
+        <li><a href="#konu-13">Üstel, logaritmik ve trigonometrik türevler</a></li>
+        <li><a href="#konu-14">Değişken taban ve üs, ters ve kapalı türev</a></li>
+        <li><a href="#konu-15">Teğet, normal ve yüksek mertebe</a></li>
+        <li><a href="#konu-16">Kritik noktalar ve maksimum-minimum</a></li>
+    </ol></nav>
     <section id="konu-1">
-        <h2>Kümeler</h2>
-        <p>Birleşim bütün elemanları, kesişim ortak elemanları, fark yalnız ilk kümedeki elemanları içerir. s(A∪B)=s(A)+s(B)−s(A∩B). Alt küme sayısı 2ⁿ, öz alt küme sayısı 2ⁿ−1. De Morgan kurallarında birleşim ve kesişim yer değiştirir.</p>
-        <p><strong>Çözümlü örnek:</strong> 40 kişiden 22'si İngilizce, 18'i Almanca, 8'i ikisini biliyorsa hiçbirini bilmeyen 40−(22+18−8)=8.</p>
+        <h2>1. Kümeler</h2>
+        <h3>Nedir, ne zaman kullanılır?</h3>
+        <p>Küme, birbirinden farklı nesnelerin topluluğudur. A∪B iki kümeden en az birinde bulunanları, A∩B ikisinde de bulunanları, A∖B yalnız A'da bulunanları gösterir. Birleşimde ortak elemanları iki kez saymamak gerekir.</p>
+        <h3>Kural ve formüller</h3>
+        <p>\( |A\cup B|=|A|+|B|-|A\cap B| \). Her eleman alt kümeye alınır veya alınmaz; n eleman için \(2^n\) alt küme vardır. Öz alt küme sayısı \(2^n-1\). De Morgan: \((A\cup B)^c=A^c\cap B^c\).</p>
+        <h3>Adım adım örnek</h3>
+        <p>40 kişiden 22'si İngilizce, 18'i Almanca, 8'i ikisini biliyor. En az bir dil bilen 22+18−8=32; hiçbirini bilmeyen 40−32=8.</p>
     </section>
     <section id="konu-2">
-        <h2>Fonksiyonlar</h2>
-        <p>Her girdinin tek çıktısı vardır. Payda sıfır olamaz, çift dereceli kök içi negatif olamaz, logaritma içi pozitif olmalıdır. Bileşke içten dışa hesaplanır. Ters fonksiyon için bire bir ve örten olma gerekir.</p>
-        <p><strong>Çözümlü örnek:</strong> f(x)=4x−3 için y=4x−3 ⇒ x=(y+3)/4 ⇒ f⁻¹(x)=(x+3)/4. √(2x−6) için x≥3.</p>
+        <h2>2. Fonksiyonlar</h2>
+        <h3>Nedir, ne zaman kullanılır?</h3>
+        <p>Fonksiyon her girdiye tam bir çıktı eşler. Tanım kümesi, işlemin yapılabildiği girdilerdir. Payda sıfır olamaz, çift dereceli kökün içi negatif olamaz, logaritmanın içi pozitif olmalıdır.</p>
+        <h3>Kural ve formüller</h3>
+        <p>Bileşke \( (f\circ g)(x)=f(g(x)) \): önce g, sonra f uygulanır. Ters fonksiyon çıktıyı tekrar girdiye çevirir; bire bir ve örten fonksiyonun tersi vardır.</p>
+        <h3>Adım adım örnek</h3>
+        <p>\(f(x)=4x-3\) için \(y=4x-3\) yazıp x'i yalnız bırak: \(x=\frac{y+3}{4}\). Değişkenleri değiştir: \(f^{-1}(x)=\frac{x+3}{4}\). Örneğin \(f^{-1}(9)=3\).</p>
     </section>
     <section id="konu-3">
-        <h2>Limit</h2>
-        <p>Sağ ve sol limit eşit olmalıdır. 0/0 belirsizliğinde çarpanlara ayırma veya eşlenik kullanılır. Sonsuzda rasyonel ifadelerin dereceleri karşılaştırılır. Radyanla lim x→0 sin x/x=1.</p>
-        <p><strong>Çözümlü örnek:</strong> lim x→2 (x²−4)/(x−2)=lim x→2 (x+2)=4. lim x→0 (√(1+x)−1)/x=lim x→0 1/(√(1+x)+1)=1/2.</p>
+        <h2>3. Limit</h2>
+        <h3>Nedir, ne zaman kullanılır?</h3>
+        <p>Limit, x belirli bir değere yaklaşırken fonksiyonun hangi değere yaklaştığını anlatır. O noktadaki gerçek değer farklı olabilir. Sağdan ve soldan yaklaşım aynı sonucu vermelidir. Önce doğrudan yerine koy. 0/0 çıkarsa sadeleştirme veya eşlenik kullan.</p>
+        <h3>Kural ve formüller</h3>
+        <p>Sonsuzda polinom oranlarında en büyük dereceleri karşılaştır. Dereceler eşitse baş katsayıların oranı, payın derecesi küçükse sıfır elde edilir. Temel limitler: \(\lim_{x\to0}\frac{\sin x}{x}=1\) (radyan), \(\lim_{n\to\infty}(1+\frac1n)^n=e\).</p>
+        <h3>Adım adım örnek</h3>
+        <p>\(\lim_{x\to2}\frac{x^2-4}{x-2}\) için payı \((x-2)(x+2)\) biçiminde ayır. x≠2 iken ortak çarpanı sadeleştir. Geriye x+2 kalır; limit 4. Köklü örnekte \(\frac{\sqrt{1+x}-1}{x}\) ifadesini eşlenikle genişletince \(\frac1{\sqrt{1+x}+1}\) kalır; limit 1/2.</p>
     </section>
     <section id="konu-4">
-        <h2>Süreklilik</h2>
-        <p>f(a) tanımlı, limit mevcut ve limit f(a)'ya eşit olmalıdır. Türevlenebilirlik sürekliliği gerektirir; tersi doğru değildir.</p>
-        <p><strong>Çözümlü örnek:</strong> x&lt;2 için ax+1, x≥2 için 7 olan fonksiyonda süreklilik: 2a+1=7 ⇒ a=3. |x| sıfırda sürekli fakat türevlenemez.</p>
+        <h2>4. L’Hôpital kuralı</h2>
+        <h3>Nedir, ne zaman kullanılır?</h3>
+        <p>Pay ve payda ayrı ayrı sıfıra veya sonsuza gidiyorsa, uygun türevlenebilirlik koşullarında oran limitini payın türevinin paydanın türevine oranıyla hesaplayabiliriz. Bu, bölümün türevini almak değildir. Yeni oran yine belirsizse koşulları tekrar kontrol et.</p>
+        <h3>Kural ve formüller</h3>
+        <p>\(\lim\frac{f(x)}{g(x)}=\lim\frac{f'(x)}{g'(x)}\), sağdaki limit mevcutsa ve kuralın koşulları sağlanıyorsa.</p>
+        <h3>Adım adım örnek</h3>
+        <p>\(\lim_{x\to1}\frac{x^2-1}{\ln x}\) doğrudan 0/0 verir. Payın türevi 2x, paydanın türevi 1/x. Yeni oran \(2x^2\); x=1 için sonuç 2.</p>
     </section>
     <section id="konu-5">
-        <h2>Trigonometri: temel değerler</h2>
-        <p>30°,45°,60° sinüs değerleri 1/2, √2/2, √3/2; kosinüs ters sıradadır. I. bölgede hepsi, II. bölgede sinüs, III. bölgede tanjant ve kotanjant, IV. bölgede kosinüs pozitiftir. sin²x+cos²x=1; tan x=sin x/cos x. Dereceyi radyana çevirmek için π/180 ile çarp.</p>
-        <p><strong>Çözümlü örnek:</strong> sin x=3/5 ve II. bölge ise cos²x=16/25; cos x=−4/5. 150°=5π/6.</p>
+        <h2>5. Süreklilik ve parçalı fonksiyonlar</h2>
+        <h3>Nedir, ne zaman kullanılır?</h3>
+        <p>Bir fonksiyon a noktasında sürekli ise o noktada kopukluk yoktur: değer tanımlıdır, sağ ve sol limit eşittir ve bu ortak limit fonksiyon değerine eşittir. Parçalı fonksiyonlarda birleşme noktasına her iki formülden yaklaş.</p>
+        <h3>Kural ve formüller</h3>
+        <p>Türevlenebilirlik sürekliliği gerektirir ama süreklilik türevlenebilirliği garanti etmez. \(|x|\) sıfırda süreklidir; sol eğim −1, sağ eğim 1 olduğu için türevi yoktur.</p>
+        <h3>Adım adım örnek</h3>
+        <p>x&lt;2 için ax+1, x≥2 için 7 verilirse sol limit 2a+1, sağ limit ve değer 7. Eşitle: 2a+1=7, 2a=6, a=3.</p>
     </section>
     <section id="konu-6">
-        <h2>Trigonometri: toplam, fark ve üçgen</h2>
-        <p>sin(a±b)=sin a cos b±cos a sin b; cos(a±b)=cos a cos b∓sin a sin b. sin2x=2sin x cos x; cos2x=2cos²x−1. Sinüs teoremi a/sin A=b/sin B=c/sin C; kosinüs teoremi a²=b²+c²−2bc cos A. Periyot hesaplaması kapsam dışıdır.</p>
-        <p><strong>Çözümlü örnek:</strong> sin75°=sin(45°+30°)=(√6+√2)/4. b=3, c=4, A=90° ise a²=9+16=25 ⇒ a=5.</p>
+        <h2>6. Trigonometri: temel oranlar</h2>
+        <h3>Nedir, ne zaman kullanılır?</h3>
+        <p>Dik üçgende sinüs karşı kenar/hipotenüs, kosinüs komşu kenar/hipotenüs, tanjant karşı/komşu, kotanjant komşu/karşıdır. Birim çemberde x koordinatı kosinüs, y koordinatı sinüstür. I. bölgede hepsi pozitif; II. bölgede sinüs, III. bölgede tanjant, IV. bölgede kosinüs pozitiftir.</p>
+        <h3>Kural ve formüller</h3>
+        <p>\(\sin^2x+\cos^2x=1,\quad \tan x=\frac{\sin x}{\cos x},\quad \cot x=\frac{\cos x}{\sin x}\). Sekant \(1/\cos x\), kosekant \(1/\sin x\). \(\sec^2x-\tan^2x=1\). 30°,45°,60° sinüs değerleri sırasıyla \(1/2,\sqrt2/2,\sqrt3/2\); kosinüs ters sıradadır. \(\pi\) radyan=180°.</p>
+        <h3>Adım adım örnek</h3>
+        <p>Sinüs 3/5 ve açı II. bölgede ise \(\cos^2x=1-9/25=16/25\). Kosinüs negatif olduğundan −4/5. Tanjant \( (3/5)/(-4/5)=-3/4\).</p>
     </section>
     <section id="konu-7">
-        <h2>Türev: temel kurallar</h2>
-        <p>Sabitin türevi sıfırdır. (xⁿ)′=nxⁿ⁻¹. (uv)′=u′v+uv′; (u/v)′=(u′v−uv′)/v². Zincir kuralında dış türev iç türevle çarpılır.</p>
-        <p><strong>Çözümlü örnek:</strong> y=(3x²+1)⁴ ⇒ y′=4(3x²+1)³·6x=24x(3x²+1)³. y=x²sin x ⇒ y′=2x sin x+x²cos x.</p>
+        <h2>7. Trigonometri: toplam, fark ve katlı açılar</h2>
+        <h3>Nedir, ne zaman kullanılır?</h3>
+        <p>75° veya 15° gibi açıları bildiğin özel açıların toplamı ya da farkı olarak yaz. İki kat açı formülleri aynı açının toplamından gelir.</p>
+        <h3>Kural ve formüller</h3>
+        <p>\(\sin(a\pm b)=\sin a\cos b\pm\cos a\sin b\). \(\cos(a\pm b)=\cos a\cos b\mp\sin a\sin b\). \(\tan(a\pm b)=\frac{\tan a\pm\tan b}{1\mp\tan a\tan b}\). \(\sin2x=2\sin x\cos x\), \(\cos2x=1-2\sin^2x=2\cos^2x-1\). \(\cos^2(x/2)=\frac{1+\cos x}{2}\), \(\sin^2(x/2)=\frac{1-\cos x}{2}\). \(\cos3x=4\cos^3x-3\cos x\), \(\sin3x=3\sin x-4\sin^3x\).</p>
+        <h3>Adım adım örnek</h3>
+        <p>\(\sin75^\circ=\sin(45^\circ+30^\circ)\). Formüle koy: \(\frac{\sqrt2}{2}\frac{\sqrt3}{2}+\frac{\sqrt2}{2}\frac12=\frac{\sqrt6+\sqrt2}{4}\).</p>
     </section>
     <section id="konu-8">
-        <h2>Türev: üstel, logaritmik ve trigonometrik</h2>
-        <p>(eᵘ)′=u′eᵘ; (aᵘ)′=u′aᵘ ln a; (ln|u|)′=u′/u; (sin u)′=u′cos u; (cos u)′=−u′sin u; (tan u)′=u′/cos²u. y=uᵛ için u&gt;0 iken ln y=v ln u.</p>
-        <p><strong>Çözümlü örnek:</strong> y=xˣ ⇒ ln y=x ln x ⇒ y′=xˣ(ln x+1). y=ln(2x²+1) ⇒ y′=4x/(2x²+1).</p>
+        <h2>8. Trigonometri: dönüşümler ve denklemler</h2>
+        <h3>Nedir, ne zaman kullanılır?</h3>
+        <p>Toplamı çarpıma dönüştürmek ortak çarpanları ortaya çıkarır. Denklem çözerken verilen aralıktaki bütün açıları kontrol et; sıfır olabilecek ifadeye bölerek kök kaybetme.</p>
+        <h3>Kural ve formüller</h3>
+        <p>\(\sin A+\sin B=2\sin\frac{A+B}{2}\cos\frac{A-B}{2}\). \(\cos A+\cos B=2\cos\frac{A+B}{2}\cos\frac{A-B}{2}\). \(2\sin A\cos B=\sin(A+B)+\sin(A-B)\). Arcsin değer aralığı \([-\pi/2,\pi/2]\), arccos \([0,\pi]\), arctan \((-\pi/2,\pi/2)\).</p>
+        <h3>Adım adım örnek</h3>
+        <p>\(\frac{\sin5x+\sin x}{\cos5x+\cos x}=\frac{2\sin3x\cos2x}{2\cos3x\cos2x}=\tan3x\) (orijinal payda sıfır değilse). Denklem örneği: \(2\sin^2x=1\) ise sinüs ±√2/2; [0,2π) aralığında dört kök: π/4, 3π/4, 5π/4, 7π/4.</p>
     </section>
     <section id="konu-9">
-        <h2>Türev: teğet ve yüksek mertebe</h2>
-        <p>Teğet eğimi f′(a), denklemi y−f(a)=f′(a)(x−a). İkinci türev birinci türevin türevidir. (eᵃˣ)⁽ⁿ⁾=aⁿeᵃˣ.</p>
-        <p><strong>Çözümlü örnek:</strong> f(x)=x², a=2 ⇒ f(2)=4, f′(2)=4 ⇒ y=4x−4. e³ˣ üçüncü türevi 27e³ˣ.</p>
+        <h2>9. Üçgende trigonometri</h2>
+        <h3>Nedir, ne zaman kullanılır?</h3>
+        <p>Dik olmayan üçgenlerde karşılıklı kenar ve açı çiftleri biliniyorsa sinüs teoremi; iki kenar ve aralarındaki açı biliniyorsa kosinüs teoremi kullanılır. Üç kenar biliniyorsa Heron ile alan bulunabilir.</p>
+        <h3>Kural ve formüller</h3>
+        <p>\(\frac a{\sin A}=\frac b{\sin B}=\frac c{\sin C}=2R\). \(a^2=b^2+c^2-2bc\cos A\). Alan \(S=\frac12bc\sin A\). Yarı çevre \(u=(a+b+c)/2\), Heron \(S=\sqrt{u(u-a)(u-b)(u-c)}\), iç çember yarıçapı \(r=S/u\).</p>
+        <h3>Adım adım örnek</h3>
+        <p>13,14,15 kenarlı üçgende u=21. \(S=\sqrt{21\cdot8\cdot7\cdot6}=84\). İç çember yarıçapı 84/21=4.</p>
+    </section>
+    <section id="konu-10">
+        <h2>10. Türev nedir? Kuvvet ve toplam kuralı</h2>
+        <h3>Nedir, ne zaman kullanılır?</h3>
+        <p>Türev, fonksiyonun bir noktadaki anlık değişim hızıdır; grafikte teğetin eğimidir. İki nokta arasındaki ortalama eğim, noktalar birbirine yaklaştırıldığında türeve dönüşür.</p>
+        <h3>Kural ve formüller</h3>
+        <p>\(f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}h\). Sabitin türevi sıfır. \((x^n)'=nx^{n-1}\): üssü katsayı olarak öne indir, üssü bir azalt. Toplamın türevini terim terim al.</p>
+        <h3>Adım adım örnek</h3>
+        <p>\(f(x)=3x^4-2x^2+5\). İlk terim \(12x^3\), ikinci terim \(-4x\), sabit 0. Sonuç \(12x^3-4x\). Tanımdan x² örneği: \(\frac{(x+h)^2-x^2}{h}=2x+h\to2x\).</p>
+    </section>
+    <section id="konu-11">
+        <h2>11. Çarpım ve bölüm kuralları</h2>
+        <h3>Nedir, ne zaman kullanılır?</h3>
+        <p>İki değişken fonksiyon çarpılıyorsa türevleri doğrudan çarpılmaz. İlkini türetip ikinciyi koru; sonra ilkini koruyup ikinciyi türet ve topla. Bölümde paydanın karesi kullanılır.</p>
+        <h3>Kural ve formüller</h3>
+        <p>\((uv)'=u'v+uv'\). \(\left(\frac uv\right)'=\frac{u'v-uv'}{v^2}\), v≠0.</p>
+        <h3>Adım adım örnek</h3>
+        <p>\(f=x^2e^x\): u=x², u′=2x, v=eˣ, v′=eˣ. \(f'=2xe^x+x^2e^x=(x^2+2x)e^x\). Bölüm örneği: \(f=\frac{x}{x+1}\), \(f'=\frac{(x+1)-x}{(x+1)^2}=\frac1{(x+1)^2}\).</p>
+    </section>
+    <section id="konu-12">
+        <h2>12. Zincir kuralı</h2>
+        <h3>Nedir, ne zaman kullanılır?</h3>
+        <p>Bir fonksiyonun içinde başka bir fonksiyon varsa zincir kuralı gerekir. Örneğin (x²+1)⁵ ifadesinde iç fonksiyon x²+1, dış fonksiyon beşinci kuvvettir. Önce içi değiştirmeden dışın türevini al; sonra iç fonksiyonun türeviyle çarp.</p>
+        <h3>Kural ve formüller</h3>
+        <p>\((F(g(x)))'=F'(g(x))g'(x)\). Kuvvet biçimi: \(([g(x)]^n)'=n[g(x)]^{n-1}g'(x)\).</p>
+        <h3>Adım adım örnek</h3>
+        <p>\(f(x)=(x^2+1)^{-1/2}\). İç türev 2x. Dış türev \(-\frac12(x^2+1)^{-3/2}\). Çarp: \(-\frac12(x^2+1)^{-3/2}\cdot2x=-\frac{x}{(x^2+1)^{3/2}}\). İç türevi unutmak en yaygın hatadır.</p>
+    </section>
+    <section id="konu-13">
+        <h2>13. Üstel, logaritmik ve trigonometrik türevler</h2>
+        <h3>Nedir, ne zaman kullanılır?</h3>
+        <p>e tabanlı üstel fonksiyonun türevi kendisidir; iç fonksiyon varsa zincir kuralı eklenir. Logaritmada iç türev iç fonksiyona bölünür. Trigonometrik türevlerde açı radyan olmalıdır.</p>
+        <h3>Kural ve formüller</h3>
+        <p>\((e^u)'=u'e^u\), \((a^u)'=u'a^u\ln a\), \((\ln|u|)'=u'/u\), \((\sin u)'=u'\cos u\), \((\cos u)'=-u'\sin u\), \((\tan u)'=u'/\cos^2u\), \((\cot u)'=-u'/\sin^2u\).</p>
+        <h3>Adım adım örnek</h3>
+        <p>\(f=\ln(\cos^2 2x)\). İç fonksiyon u=cos²2x. Önce kareyi türet: \(u'=2\cos2x(-2\sin2x)\). Logaritma kuralıyla \(f'=\frac{-4\cos2x\sin2x}{\cos^22x}=-4\tan2x\). x=π/12 için sonuç \(-4/\sqrt3\).</p>
+    </section>
+    <section id="konu-14">
+        <h2>14. Değişken taban ve üs, ters ve kapalı türev</h2>
+        <h3>Nedir, ne zaman kullanılır?</h3>
+        <p>Hem taban hem üs değişiyorsa logaritmik türev kullan. Ters fonksiyon türevi, orijinal fonksiyonun uygun noktadaki türevinin tersidir. Kapalı denklemlerde y'yi x'e bağlı düşün. Parametrik ifadelerde iki değişkeni ortak parametreye göre türet.</p>
+        <h3>Kural ve formüller</h3>
+        <p>\(y=u^v\) için u&gt;0 iken \(\ln y=v\ln u\), \(y'=u^v(v'\ln u+vu'/u)\). \((f^{-1})'(b)=1/f'(a)\), f(a)=b. \((\arcsin u)'=u'/\sqrt{1-u^2}\), \((\arccos u)'=-u'/\sqrt{1-u^2}\), \((\arctan u)'=u'/(1+u^2)\). Parametrik: \(dy/dx=(dy/dt)/(dx/dt)\).</p>
+        <h3>Adım adım örnek</h3>
+        <p>\(y=x^x\): \(\ln y=x\ln x\). İki tarafı türet: \(y'/y=\ln x+1\). Sonuç \(y'=x^x(\ln x+1)\). Kapalı örnek: \(x^2+y^2=25\) → \(2x+2yy'=0\) → \(y'=-x/y\). (3,4) noktasında −3/4.</p>
+    </section>
+    <section id="konu-15">
+        <h2>15. Teğet, normal ve yüksek mertebe</h2>
+        <h3>Nedir, ne zaman kullanılır?</h3>
+        <p>Teğet eğimi türev değeridir. Normal teğete dik olduğundan eğimi, sıfır olmayan teğet eğiminin negatif tersidir. İkinci türev, birinci türevin yeniden türetilmesidir. Yüksek mertebede tekrar eden örüntüyü bul.</p>
+        <h3>Kural ve formüller</h3>
+        <p>Teğet \(y-f(a)=f'(a)(x-a)\). Normal eğimi \(-1/f'(a)\). \((e^{ax})^{(n)}=a^ne^{ax}\). \(\left(\frac1{ax+b}\right)^{(n)}=\frac{(-1)^nn!a^n}{(ax+b)^{n+1}}\).</p>
+        <h3>Adım adım örnek</h3>
+        <p>\(f=x^2\), a=2: nokta (2,4), eğim 4. Teğet y−4=4(x−2), yani y=4x−4. Normal eğimi −1/4. \(e^{3x}\) için ilk türev 3e³ˣ, ikinci 9e³ˣ, üçüncü 27e³ˣ.</p>
+    </section>
+    <section id="konu-16">
+        <h2>16. Kritik noktalar ve maksimum-minimum</h2>
+        <h3>Nedir, ne zaman kullanılır?</h3>
+        <p>Kritik noktalar, fonksiyonun tanımlı olduğu ve türevin sıfır veya tanımsız olduğu noktalardır. Her kritik nokta ekstremum değildir. Türev işareti artıdan eksiye geçerse yerel maksimum, eksiden artıya geçerse yerel minimum vardır. Kapalı aralıkta uç noktaları da karşılaştır.</p>
+        <h3>Kural ve formüller</h3>
+        <p>İkinci türev testi: f′(a)=0 iken f″(a)&gt;0 yerel minimum, f″(a)&lt;0 yerel maksimum; sıfırsa test sonuç vermez. Optimizasyonda önce kısıtı kullanarak hedefi tek değişkenle yaz.</p>
+        <h3>Adım adım örnek</h3>
+        <p>Çevresi 40 olan dikdörtgende diğer kenar 20−x. \(A=x(20-x)=20x-x^2\). \(A'=20-2x=0\) → x=10. \(A''=-2\), dolayısıyla maksimum alan 100 cm². Kritik nokta örneği: \(f=x^3-6x^2+9x\), \(f'=3(x-1)(x-3)\); kritik x değerleri 1 ve 3.</p>
     </section>
     <a class="back" href="./">← Sınav kampına dön</a>
 </body>
