@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Matematik — Çıkmış Sorular</title>
+    <!-- Updated by ChatGPT | GPT-6.2 | 2026-12-27 | Restore limits and optimization questions. -->
     <!-- Created by ChatGPT | GPT-6.2 | 2026-12-27 | Transcribed past exam with worked solutions -->
     <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]}};</script>
     <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
@@ -25,7 +26,7 @@
 <main>
     <a href="./">Matematik kampına dön</a> · <a href="../matematik-final-v4/">V4 kampı</a> · <a href="../">Ana sayfa</a>
     <h1>Geçen yılın çıkmış soruları</h1>
-    <p>Orijinal soru numaraları ve şıklar korunmuştur. 5–8 fotoğraflarda yoktur; integral, L’Hôpital tipi limitler, optimizasyon/kritik nokta soruları ve şıkları kapalı 22. soru bu seçkiye alınmamıştır. 10 ve 25. sorulardaki sınav hataları çözümde açıklanmıştır.</p>
+    <p>Orijinal soru numaraları ve şıklar korunmuştur. 5–8 fotoğraflarda yoktur; integral soruları hariç tutulmuştur. 22. sorunun şıkları fotoğrafta kapalıdır. 10, 16 ve 25. sorulardaki sınav hataları çözümde açıklanmıştır.</p>
     <button id="toggle" type="button">Doğru cevapları göster</button>
     <section class="question">
         <h2>1. \(\sin x+\cos x=\frac12\) olduğuna göre \(\sin x\cos x\) çarpımı kaçtır?</h2>
@@ -90,7 +91,16 @@
         <div class="option" data-correct="false">E) \((x^2+x)e^x\)</div>
         <details><summary>Çözümü göster</summary><p>Çarpım kuralı: \((uv)'=u'v+uv'\). \(f'(x)=2xe^x+x^2e^x=(x^2+2x)e^x\).</p></details>
     </section>
-    <section class="question">
+        <section class="question">
+        <h2>12. \(\lim_{x\to\infty}\frac{\ln x}{x}=?\)</h2>
+        <div class="option" data-correct="true">A) \(0\)</div>
+        <div class="option" data-correct="false">B) \(1\)</div>
+        <div class="option" data-correct="false">C) \(\infty\)</div>
+        <div class="option" data-correct="false">D) \(\frac12\)</div>
+        <div class="option" data-correct="false">E) \(e\)</div>
+        <details><summary>Çözümü göster</summary><p>L’Hôpital: ∞/∞ belirsizliğinde pay ve paydanın türevini al: \(\lim_{x\to\infty}\frac{1/x}{1}=0\).</p></details>
+    </section>
+<section class="question">
         <h2>13. \(\lim_{x\to0}\frac{\sin x}{x}=?\)</h2>
         <div class="option" data-correct="false">A) \(0\)</div>
         <div class="option" data-correct="false">B) \(\frac12\)</div>
@@ -99,7 +109,48 @@
         <div class="option" data-correct="false">E) \(2\)</div>
         <details><summary>Çözümü göster</summary><p>Radyan cinsinden temel trigonometrik limit. Sıfıra yakın pozitif x için \(\cos x\le\frac{\sin x}{x}\le1\). Her iki sınır 1'e yaklaşır; negatif tarafta oran çift fonksiyondur. Sıkıştırma teoremiyle sonuç 1. L’Hôpital gerekmez.</p></details>
     </section>
+        <section class="question">
+        <h2>14. \(\lim_{x\to1}\frac{x^2-1}{\ln x}=?\)</h2>
+        <div class="option" data-correct="false">A) \(0\)</div>
+        <div class="option" data-correct="false">B) \(1\)</div>
+        <div class="option" data-correct="true">C) \(2\)</div>
+        <div class="option" data-correct="false">D) \(\infty\)</div>
+        <div class="option" data-correct="false">E) \(\frac12\)</div>
+        <details><summary>Çözümü göster</summary><p>0/0 belirsizliği vardır. L’Hôpital ile \(\lim_{x\to1}\frac{2x}{1/x}=\lim_{x\to1}2x^2=2\).</p></details>
+    </section>
     <section class="question">
+        <h2>15. Bir kenarı x olan dikdörtgenin çevresi 40 cm olacak şekilde tasarlanacaktır. Maksimum alan için x kaç olmalıdır?</h2>
+        <div class="option" data-correct="false">A) \(0\)</div>
+        <div class="option" data-correct="false">B) \(5\)</div>
+        <div class="option" data-correct="true">C) \(10\)</div>
+        <div class="option" data-correct="false">D) \(15\)</div>
+        <div class="option" data-correct="false">E) \(20\)</div>
+        <details><summary>Çözümü göster</summary><p>Diğer kenar 20−x. Alan \(A(x)=x(20-x)\). \(A'(x)=20-2x=0\) ise x=10. \(A''(x)=-2\) olduğundan maksimumdur.</p></details>
+    </section>
+    <section class="question">
+        <h2>16. Tabanı kare olan açık su deposu için toplam 300 m² malzeme kullanılacaktır. Deponun minimum hacmi kaçtır?</h2>
+        <div class="option" data-correct="false">A) \(400\)</div>
+        <div class="option" data-correct="false">B) \(450\)</div>
+        <div class="option" data-correct="false">C) \(480\)</div>
+        <div class="option" data-correct="false">D) \(500\)</div>
+        <div class="option" data-correct="false">E) \(512\)</div>
+        <details><summary>Çözümü göster</summary><p>Taban kenarı x, yükseklik h olsun. \(x^2+4xh=300\), \(V(x)=\frac{300x-x^3}{4}\). \(V'(x)=\frac{300-3x^2}{4}=0\) ise x=10, h=5 ve V=500 m³. Bu maksimumdur, minimum değildir. Pozitif boyutlarda hacim sıfıra yaklaşabilir ama minimuma ulaşmaz. Soru maksimum demek istediyse D doğrudur.</p></details>
+    </section>
+    <section class="question">
+        <h2>17. \(f(x)=x^3-6x^2+9x\) ise kritik noktaların toplamı kaçtır?</h2>
+        <div class="option" data-correct="false">A) \(1\)</div>
+        <div class="option" data-correct="false">B) \(2\)</div>
+        <div class="option" data-correct="false">C) \(3\)</div>
+        <div class="option" data-correct="false">D) \(0\)</div>
+        <div class="option" data-correct="true">E) \(4\)</div>
+        <details><summary>Çözümü göster</summary><p>\(f'(x)=3x^2-12x+9=3(x-1)(x-3)\). Kritik x değerleri 1 ve 3; toplam 4.</p></details>
+    </section>
+    <section class="question">
+        <h2>22. \(\lim_{n\to\infty}(1+\frac1n)^n=?\)</h2>
+        <div class="option" data-correct="false">A) \(0\)</div>
+        <details><summary>Çözümü göster</summary><p>Bu, Euler sayısının temel limit tanımıdır; sonuç \(e\). Fotoğrafta yalnızca A şıkkı (0) okunuyor; diğer şıklar kapalı olduğu için uydurulmamıştır.</p></details>
+    </section>
+<section class="question">
         <h2>25. \(2\sin x\cos x-\sin x=\cos 2x\) denkleminin \(0\le x\le2\pi\) aralığındaki çözümlerini bulunuz.</h2>
         <div class="option" data-correct="false">A) \(\{\frac\pi2,\frac{3\pi}2\}\)</div>
         <div class="option" data-correct="false">B) \(\{0,\pi\}\)</div>
