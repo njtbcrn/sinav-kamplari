@@ -1,5 +1,6 @@
 <!doctype html>
 <!-- Updated by ChatGPT | GPT-6.2 | 2026-12-27 | Clarify past exam scope. -->
+<!-- Updated by ChatGPT | GPT-6.2 | 2026-12-27 | Explain chain and product rules in question 10. -->
 <html lang="tr">
 <head>
     <meta charset="utf-8">
@@ -81,7 +82,17 @@
         <div class="option" data-correct="false">C) \(\frac1{x^2+1}\)</div>
         <div class="option" data-correct="true">D) \(\frac1{(x^2+1)^{1/2}}-\frac{x^2}{(x^2+1)^{3/2}}\)</div>
         <div class="option" data-correct="false">E) \(\frac1{(x^2+1)^{1/2}}+\frac{x^2}{(x^2+1)^{3/2}}\)</div>
-        <details><summary>Çözümü göster</summary><p>\(f(x)=x(x^2+1)^{-1/2}\). Çarpım ve zincir kurallarıyla \(f'(x)=(x^2+1)^{-1/2}-x^2(x^2+1)^{-3/2}\). Ortak payda alınca \(\frac{x^2+1-x^2}{(x^2+1)^{3/2}}=\frac1{(x^2+1)^{3/2}}\). Orijinal sınavda A ve D eşdeğerdir; ikisi de doğrudur.</p></details>
+        <details><summary>Çözümü göster</summary>
+        <p><strong>1. Kökü kuvvet olarak yaz:</strong> \(\sqrt{x^2+1}=(x^2+1)^{1/2}\). Paydayı paya taşıyınca \(f(x)=x(x^2+1)^{-1/2}\).</p>
+        <p><strong>2. Çarpım kuralını belirle:</strong> İki fonksiyon çarpılıyorsa \((uv)'=u'v+uv'\). Burada \(u=x\), \(v=(x^2+1)^{-1/2}\), \(u'=1\).</p>
+        <p><strong>3. Zincir kuralıyla v'nin türevini al:</strong> İç fonksiyon \(g=x^2+1\), iç türev \(g'=2x\). Dış fonksiyonun üssünü öne indirip üssü bir azalt, sonra iç türevle çarp:</p>
+        <p>\[v'=-\frac12(x^2+1)^{-3/2}\cdot2x=-x(x^2+1)^{-3/2}\]</p>
+        <p><strong>4. Çarpım kuralına yerleştir:</strong></p>
+        <p>\[f'=\frac1{\sqrt{x^2+1}}-\frac{x^2}{(x^2+1)^{3/2}}\]</p>
+        <p><strong>5. Ortak payda al:</strong> İlk kesri \(x^2+1\) ile genişlet.</p>
+        <p>\[f'=\frac{x^2+1-x^2}{(x^2+1)^{3/2}}=\frac1{(x^2+1)^{3/2}}\]</p>
+        <p>A ve D eşdeğerdir; orijinal sınavda iki doğru şık vardır. <a href="ders-notlari.html#konu-12">Zincir kuralı konu anlatımı</a>.</p>
+        </details>
     </section>
     <section class="question">
         <h2>11. \(f(x)=x^2e^x\) ise \(f'(x)=?\)</h2>
