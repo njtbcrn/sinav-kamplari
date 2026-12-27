@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <!-- Updated by ChatGPT | GPT-6.2 | 2026-12-27 | Add separate mathematics V4 camp link. -->
+<!-- Updated by ChatGPT | GPT-6.2 | 2026-12-27 | Add recent updates panel. -->
 <html lang="tr">
 
 <head>
@@ -79,6 +80,39 @@
             padding: 6px 12px;
             font-size: 14px;
         }
+    
+        .updates {
+            background: #eef5ee;
+            border: 1px solid #ccd8ce;
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin: 20px 0;
+        }
+
+        .updates h2 {
+            font-size: 19px;
+            margin: 0 0 10px;
+        }
+
+        .updates ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        .updates li {
+            margin: 8px 0;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .updates a {
+            display: inline;
+            padding: 0;
+            margin: 0;
+            border: 0;
+            background: transparent;
+            text-decoration: underline;
+        }
     </style>
 </head>
 
@@ -99,6 +133,20 @@
         <p id="greeting"></p>
         <p><small>İsim ve giriş zamanı ziyaretçi listesine kaydedilir.</small></p>
         <button type="button" id="change-name" class="change-name">İsmi değiştir</button>
+
+        <section class="updates" aria-labelledby="updates-title">
+            <h2 id="updates-title">Yeni eklenenler</h2>
+            <small>Son güncelleme: 27 Aralık 2026</small>
+            <ul>
+                <li><a href="matematik-final/cikmis-sorular.html">Matematik çıkmış soruları:</a> Geçen yılın 15 sorusu ve çözümleri.</li>
+                <li><a href="matematik-final-v4/">Matematik Final V4:</a> 145 beş şıklı soru, çözümler ve konu anlatımı.</li>
+                <li>Konu anlatımları eklendi: <a href="matematik-final/ders-notlari.html">Matematik</a>, <a href="botanik-final/ders-notlari.html">Botanik</a>, <a href="turk-dili/ders-notlari.html">Türk Dili</a> ve <a href="tarih-final/ders-notlari.html">İnkılap Tarihi</a>.</li>
+                <li>Botanik kampına geçen yılın çıkmış soruları eklendi.</li>
+                <li><a href="bahce-bitkileri-final/">Bahçe Bitkilerine Giriş:</a> 140 orijinal soru ve cevapları.</li>
+                <li><a href="tarih-final/">İnkılap Tarihi:</a> 231 soru ve değişken konu dağılımlı denemeler.</li>
+            </ul>
+        </section>
+
         <p>Çalışmak istediğin dersi seç.</p>
 
         <a href="botanik-final/">
