@@ -31,6 +31,13 @@ button,select {font:inherit;padding:10px;margin:5px;border:1px solid #789585;bor
 <p id="clock"></p>
 </section>
 <section id="lesson"></section>
+<section id="vocab">
+<h2>Kelime kartları</h2>
+<p id="word"></p>
+<button id="reveal-word">Türkçesini göster</button>
+<button id="next-word">Sonraki kart</button>
+<p id="meaning"></p>
+</section>
 <section id="quiz"></section>
 <script>
 const groups = [
@@ -217,6 +224,549 @@ const extra = [
         "He always ___ his homework before watching TV.|does|doing|is doing|do"
     ]
 ];
+// Updated by ChatGPT | GPT-6.2 | 2026-12-29 | Expanded practice bank and vocabulary cards.
+extra.push(...[
+    [
+        "To be",
+        "My parents ___ teachers.|are|is|am|be"
+    ],
+    [
+        "To be",
+        "It ___ cold yesterday.|was|were|are|am"
+    ],
+    [
+        "To be",
+        "___ she your sister?|Is|Do|Are|Does"
+    ],
+    [
+        "To be",
+        "We ___ not at home last night.|were|was|is|am"
+    ],
+    [
+        "To be",
+        "You ___ very kind.|are|is|am|be"
+    ],
+    [
+        "To be",
+        "The shops ___ closed now.|are|is|am|be"
+    ],
+    [
+        "To be",
+        "My name ___ Anna.|is|are|am|be"
+    ],
+    [
+        "To be",
+        "I ___ tired last night.|was|were|are|is"
+    ],
+    [
+        "To be",
+        "Where ___ your keys?|are|is|am|be"
+    ],
+    [
+        "Simple Present",
+        "My dad ___ to work by bus.|goes|go|going|gone"
+    ],
+    [
+        "Simple Present",
+        "We ___ English every day.|study|studies|studying|studied"
+    ],
+    [
+        "Simple Present",
+        "Does he ___ here?|live|lives|living|lived"
+    ],
+    [
+        "Simple Present",
+        "They ___ like onions.|don't|doesn't|isn't|wasn't"
+    ],
+    [
+        "Simple Present",
+        "The sun ___ in the east.|rises|rise|rising|rose"
+    ],
+    [
+        "Simple Present",
+        "What time ___ she get up?|does|do|is|are"
+    ],
+    [
+        "Simple Present",
+        "I usually ___ breakfast at seven.|have|has|having|had"
+    ],
+    [
+        "Simple Present",
+        "He doesn't ___ a car.|drive|drives|driving|drove"
+    ],
+    [
+        "Simple Present",
+        "My sister ___ TV every evening.|watches|watch|watching|watched"
+    ],
+    [
+        "Present Continuous",
+        "Listen! Someone ___ at the door.|is knocking|knock|knocks|knocked"
+    ],
+    [
+        "Present Continuous",
+        "We ___ dinner right now.|are having|has|have|had"
+    ],
+    [
+        "Present Continuous",
+        "What ___ you doing now?|are|is|do|does"
+    ],
+    [
+        "Present Continuous",
+        "The baby ___ crying at the moment.|is|are|am|does"
+    ],
+    [
+        "Present Continuous",
+        "I am ___ a letter now.|writing|write|writes|wrote"
+    ],
+    [
+        "Present Continuous",
+        "They aren't ___ today.|working|work|works|worked"
+    ],
+    [
+        "Present Continuous",
+        "Look! It ___.|is raining|rain|rains|rained"
+    ],
+    [
+        "Present Continuous",
+        "Why is he ___ now?|laughing|laugh|laughs|laughed"
+    ],
+    [
+        "Present Continuous",
+        "My friends ___ waiting outside.|are|is|am|does"
+    ],
+    [
+        "Simple Past",
+        "She ___ a new dress yesterday.|bought|buy|buys|buying"
+    ],
+    [
+        "Simple Past",
+        "They ___ to Ankara last week.|went|go|goes|going"
+    ],
+    [
+        "Simple Past",
+        "Did you ___ the film?|see|saw|seen|seeing"
+    ],
+    [
+        "Simple Past",
+        "He ___ his keys yesterday.|lost|lose|loses|losing"
+    ],
+    [
+        "Simple Past",
+        "We didn't ___ breakfast.|eat|ate|eaten|eating"
+    ],
+    [
+        "Simple Past",
+        "I ___ a letter last night.|wrote|write|writes|writing"
+    ],
+    [
+        "Simple Past",
+        "She ___ home at six yesterday.|came|come|comes|coming"
+    ],
+    [
+        "Simple Past",
+        "When did they ___?|arrive|arrived|arrives|arriving"
+    ],
+    [
+        "Simple Past",
+        "He ___ a glass of milk this morning.|drank|drink|drinks|drinking"
+    ],
+    [
+        "Future",
+        "We ___ going to visit Rome next year.|are|is|am|do"
+    ],
+    [
+        "Future",
+        "He is going to ___ a new phone.|buy|buys|buying|bought"
+    ],
+    [
+        "Future",
+        "___ she going to study tonight?|Is|Are|Do|Does"
+    ],
+    [
+        "Future",
+        "I am not going to ___ tonight.|cook|cooks|cooking|cooked"
+    ],
+    [
+        "Future",
+        "What are you going to ___ tomorrow?|do|does|doing|did"
+    ],
+    [
+        "Future",
+        "They are going to ___ football.|play|plays|playing|played"
+    ],
+    [
+        "Future",
+        "My sister ___ going to move next month.|is|are|am|do"
+    ],
+    [
+        "Future",
+        "Are you going ___ travel?|to|at|in|on"
+    ],
+    [
+        "Future",
+        "I have a ticket. I ___ going to fly tomorrow.|am|is|are|do"
+    ],
+    [
+        "Have / has",
+        "She ___ got two sisters.|has|have|is|are"
+    ],
+    [
+        "Have / has",
+        "We ___ got a garden.|have|has|is|are"
+    ],
+    [
+        "Have / has",
+        "___ he got a bike?|Has|Have|Is|Does"
+    ],
+    [
+        "Have / has",
+        "I haven't ___ a pen.|got|get|gets|getting"
+    ],
+    [
+        "Have / has",
+        "The dog ___ a long tail.|has|have|is|are"
+    ],
+    [
+        "Have / has",
+        "My cousins ___ a big house.|have|has|is|am"
+    ],
+    [
+        "Have / has",
+        "Anna ___ got blue eyes.|has|have|is|are"
+    ],
+    [
+        "Have / has",
+        "Have you got a pencil? Yes, I ___.|have|has|am|do"
+    ],
+    [
+        "Have / has",
+        "He hasn't ___ any money.|got|get|gets|getting"
+    ],
+    [
+        "Can / could",
+        "Birds can ___.|fly|flies|flying|to fly"
+    ],
+    [
+        "Can / could",
+        "Can she swim? No, she ___.|can't|doesn't|isn't|don't"
+    ],
+    [
+        "Can / could",
+        "I could ___ when I was five.|read|reads|reading|to read"
+    ],
+    [
+        "Can / could",
+        "Could you ___ the window, please?|open|opens|opening|to open"
+    ],
+    [
+        "Can / could",
+        "He can ___ very fast.|run|runs|running|to run"
+    ],
+    [
+        "Can / could",
+        "A baby can't ___ a car.|drive|drives|driving|to drive"
+    ],
+    [
+        "Can / could",
+        "___ you speak French?|Can|Is|Are|Has"
+    ],
+    [
+        "Can / could",
+        "She couldn't ___ yesterday.|come|came|comes|coming"
+    ],
+    [
+        "Can / could",
+        "Can they dance? Yes, they ___.|can|are|do|have"
+    ],
+    [
+        "There is / are",
+        "There ___ a cat under the table.|is|are|am|be"
+    ],
+    [
+        "There is / are",
+        "There ___ three chairs in the room.|are|is|am|be"
+    ],
+    [
+        "There is / are",
+        "___ there a bank near here?|Is|Are|Do|Does"
+    ],
+    [
+        "There is / are",
+        "There ___ any apples left.|aren't|isn't|am not|doesn't"
+    ],
+    [
+        "There is / are",
+        "There ___ some rice in the bowl.|is|are|am|be"
+    ],
+    [
+        "There is / are",
+        "Are there any shops? Yes, there ___.|are|is|do|have"
+    ],
+    [
+        "There is / are",
+        "There is ___ umbrella by the door.|an|a|many|any"
+    ],
+    [
+        "There is / are",
+        "There are ___ students in the class.|twenty|a|an|much"
+    ],
+    [
+        "There is / are",
+        "There isn't ___ milk in the fridge.|any|many|a few|an"
+    ],
+    [
+        "Some / any / much / many",
+        "How ___ books have you got?|many|much|long|far"
+    ],
+    [
+        "Some / any / much / many",
+        "How ___ sugar do you need?|much|many|long|often"
+    ],
+    [
+        "Some / any / much / many",
+        "There are ___ oranges on the table.|some|much|a|an"
+    ],
+    [
+        "Some / any / much / many",
+        "Are there ___ eggs in the fridge?|any|much|a|an"
+    ],
+    [
+        "Some / any / much / many",
+        "We don't have ___ bread.|any|many|a few|an"
+    ],
+    [
+        "Some / any / much / many",
+        "Would you like ___ tea?|some|many|a few|an"
+    ],
+    [
+        "Some / any / much / many",
+        "How ___ students are here?|many|much|long|far"
+    ],
+    [
+        "Some / any / much / many",
+        "There isn't ___ water left.|much|many|a few|an"
+    ],
+    [
+        "Some / any / much / many",
+        "I need ___ information.|some|many|a few|an"
+    ],
+    [
+        "Edatlar",
+        "My birthday is ___ May.|in|on|at|to"
+    ],
+    [
+        "Edatlar",
+        "The lesson starts ___ nine o'clock.|at|on|in|from"
+    ],
+    [
+        "Edatlar",
+        "We play tennis ___ Mondays.|on|in|at|to"
+    ],
+    [
+        "Edatlar",
+        "The picture is ___ the wall.|on|at|to|from"
+    ],
+    [
+        "Edatlar",
+        "The cat is ___ the table, not on it.|under|at|to|from"
+    ],
+    [
+        "Edatlar",
+        "I live ___ Turkey.|in|on|at|to"
+    ],
+    [
+        "Edatlar",
+        "See you ___ the weekend. (British English)|at|in|to|from"
+    ],
+    [
+        "Edatlar",
+        "She was born ___ 5 June.|on|in|at|from"
+    ],
+    [
+        "Edatlar",
+        "We sleep ___ night.|at|on|in|to"
+    ],
+    [
+        "Bağlaçlar",
+        "I was hungry, ___ I made a sandwich.|so|because|but|or"
+    ],
+    [
+        "Bağlaçlar",
+        "He stayed home ___ he was sick.|because|so|but|or"
+    ],
+    [
+        "Bağlaçlar",
+        "She is rich, ___ she isn't happy.|but|because|so|or"
+    ],
+    [
+        "Bağlaçlar",
+        "I bought apples ___ bananas.|and|because|so|but"
+    ],
+    [
+        "Bağlaçlar",
+        "Hurry up, ___ you'll miss the bus.|or|because|and|but"
+    ],
+    [
+        "Bağlaçlar",
+        "It was raining, ___ we took an umbrella.|so|because|but|or"
+    ],
+    [
+        "Bağlaçlar",
+        "I like English ___ it is useful.|because|so|but|or"
+    ],
+    [
+        "Bağlaçlar",
+        "He is tired, ___ he keeps working.|but|because|so|or"
+    ],
+    [
+        "Bağlaçlar",
+        "Would you like tea ___ coffee?|or|because|so|but"
+    ],
+    [
+        "Zamirler",
+        "I know Peter. I see ___ every day.|him|he|his|they"
+    ],
+    [
+        "Zamirler",
+        "We are here. Can you help ___?|us|we|our|they"
+    ],
+    [
+        "Zamirler",
+        "These are my books. I need ___.|them|they|their|he"
+    ],
+    [
+        "Zamirler",
+        "Sarah is nice. I like ___.|her|she|hers|he"
+    ],
+    [
+        "Zamirler",
+        "Please listen to ___. I am speaking.|me|I|my|mine"
+    ],
+    [
+        "Zamirler",
+        "This is John's bag. It belongs to ___.|him|he|his|they"
+    ],
+    [
+        "Zamirler",
+        "They are my friends. I visit ___ often.|them|they|their|we"
+    ],
+    [
+        "Zamirler",
+        "My mother loves my brother and ___.|me|I|my|mine"
+    ],
+    [
+        "Zamirler",
+        "Where is Lisa? I can't find ___.|her|she|hers|he"
+    ],
+    [
+        "Soru kalıpları",
+        "___ is your birthday? In July.|When|Where|Who|Why"
+    ],
+    [
+        "Soru kalıpları",
+        "___ are you sad? Because I failed.|Why|Where|Who|When"
+    ],
+    [
+        "Soru kalıpları",
+        "___ is that man? My uncle.|Who|Where|When|Why"
+    ],
+    [
+        "Soru kalıpları",
+        "___ do you go to school? By bus.|How|Who|Where|When"
+    ],
+    [
+        "Soru kalıpları",
+        "___ are you? Twenty years old.|How old|How long|How far|How many"
+    ],
+    [
+        "Soru kalıpları",
+        "___ is the station? Two kilometres away.|How far|How long|How old|How many"
+    ],
+    [
+        "Soru kalıpları",
+        "___ do you exercise? Twice a week.|How often|How far|How old|How many"
+    ],
+    [
+        "Soru kalıpları",
+        "___ is this bag? Ten pounds.|How much|How many|How long|How far"
+    ],
+    [
+        "Soru kalıpları",
+        "___ colour do you like? Blue.|What|Who|Where|When"
+    ],
+    [
+        "Kelime bilgisi",
+        "A person who teaches is a ___.|teacher|doctor|pilot|farmer"
+    ],
+    [
+        "Kelime bilgisi",
+        "You can borrow books from a ___.|library|hospital|bank|hotel"
+    ],
+    [
+        "Kelime bilgisi",
+        "Your father's brother is your ___.|uncle|cousin|nephew|son"
+    ],
+    [
+        "Kelime bilgisi",
+        "A person who flies a plane is a ___.|pilot|dentist|waiter|nurse"
+    ],
+    [
+        "Kelime bilgisi",
+        "You buy medicine at a ___.|pharmacy|cinema|library|museum"
+    ],
+    [
+        "Kelime bilgisi",
+        "The opposite of expensive is ___.|cheap|large|heavy|slow"
+    ],
+    [
+        "Kelime bilgisi",
+        "The opposite of early is ___.|late|fast|young|old"
+    ],
+    [
+        "Kelime bilgisi",
+        "A person who grows crops is a ___.|farmer|pilot|dentist|waiter"
+    ],
+    [
+        "Kelime bilgisi",
+        "Your brother's son is your ___.|nephew|niece|uncle|aunt"
+    ],
+    [
+        "Fiil kalıpları",
+        "I would like ___ a cup of tea.|to have|having|have|has"
+    ],
+    [
+        "Fiil kalıpları",
+        "She enjoys ___ books.|reading|read|reads|to reading"
+    ],
+    [
+        "Fiil kalıpları",
+        "We went to the park ___ football.|to play|plays|played|to playing"
+    ],
+    [
+        "Fiil kalıpları",
+        "He wants ___ a doctor.|to be|being|be|is"
+    ],
+    [
+        "Fiil kalıpları",
+        "Let's ___ to the cinema.|go|going|goes|to go"
+    ],
+    [
+        "Fiil kalıpları",
+        "They go ___ in winter.|skiing|ski|skis|to skiing"
+    ],
+    [
+        "Fiil kalıpları",
+        "I need ___ my homework.|to finish|finishing|finish|finishes"
+    ],
+    [
+        "Fiil kalıpları",
+        "She is good at ___ pictures.|drawing|draw|draws|to draw"
+    ],
+    [
+        "Fiil kalıpları",
+        "Would you like ___ with us?|to come|coming|come|comes"
+    ]
+]);
 const bank = groups.flatMap(g => g.slice(2).map(q => ({topic:g[0],q}))).concat(extra.map(e => ({topic:e[0],q:e[1]}))).map((e,id) => {
     const [question,answer,...wrong] = e.q.split('|');
     return {id,topic:e.topic,question,answer,wrong};
@@ -327,6 +877,268 @@ el('retry').onclick=()=>start(bank.filter(q=>progress[q.id]===false));
 el('reset').onclick=()=>{
     if(confirm('İngilizce ilerlemen silinsin mi?')) {progress={};save();}
 };
+const vocabulary = [
+    [
+        "always",
+        "her zaman"
+    ],
+    [
+        "usually",
+        "genellikle"
+    ],
+    [
+        "often",
+        "sık sık"
+    ],
+    [
+        "sometimes",
+        "bazen"
+    ],
+    [
+        "never",
+        "asla"
+    ],
+    [
+        "yesterday",
+        "dün"
+    ],
+    [
+        "tomorrow",
+        "yarın"
+    ],
+    [
+        "last week",
+        "geçen hafta"
+    ],
+    [
+        "next month",
+        "gelecek ay"
+    ],
+    [
+        "now",
+        "şimdi"
+    ],
+    [
+        "at the moment",
+        "şu anda"
+    ],
+    [
+        "because",
+        "çünkü"
+    ],
+    [
+        "so",
+        "bu yüzden"
+    ],
+    [
+        "but",
+        "ama"
+    ],
+    [
+        "although",
+        "-e rağmen"
+    ],
+    [
+        "behind",
+        "arkasında"
+    ],
+    [
+        "between",
+        "arasında"
+    ],
+    [
+        "under",
+        "altında"
+    ],
+    [
+        "next to",
+        "yanında"
+    ],
+    [
+        "opposite",
+        "karşısında"
+    ],
+    [
+        "uncle",
+        "amca/dayı"
+    ],
+    [
+        "aunt",
+        "hala/teyze"
+    ],
+    [
+        "cousin",
+        "kuzen"
+    ],
+    [
+        "nephew",
+        "erkek yeğen"
+    ],
+    [
+        "niece",
+        "kız yeğen"
+    ],
+    [
+        "daughter",
+        "kız evlat"
+    ],
+    [
+        "son",
+        "erkek evlat"
+    ],
+    [
+        "parents",
+        "ebeveynler"
+    ],
+    [
+        "farmer",
+        "çiftçi"
+    ],
+    [
+        "dentist",
+        "diş hekimi"
+    ],
+    [
+        "waiter",
+        "garson"
+    ],
+    [
+        "nurse",
+        "hemşire"
+    ],
+    [
+        "library",
+        "kütüphane"
+    ],
+    [
+        "pharmacy",
+        "eczane"
+    ],
+    [
+        "market",
+        "pazar"
+    ],
+    [
+        "theatre",
+        "tiyatro"
+    ],
+    [
+        "expensive",
+        "pahalı"
+    ],
+    [
+        "cheap",
+        "ucuz"
+    ],
+    [
+        "boring",
+        "sıkıcı"
+    ],
+    [
+        "amazing",
+        "harika"
+    ],
+    [
+        "tired",
+        "yorgun"
+    ],
+    [
+        "ill",
+        "hasta"
+    ],
+    [
+        "buy / bought",
+        "satın almak / aldı"
+    ],
+    [
+        "go / went",
+        "gitmek / gitti"
+    ],
+    [
+        "see / saw",
+        "görmek / gördü"
+    ],
+    [
+        "eat / ate",
+        "yemek / yedi"
+    ],
+    [
+        "drink / drank",
+        "içmek / içti"
+    ],
+    [
+        "write / wrote",
+        "yazmak / yazdı"
+    ],
+    [
+        "come / came",
+        "gelmek / geldi"
+    ],
+    [
+        "take / took",
+        "almak / aldı"
+    ],
+    [
+        "make / made",
+        "yapmak / yaptı"
+    ],
+    [
+        "have / had",
+        "sahip olmak / sahipti"
+    ],
+    [
+        "do / did",
+        "yapmak / yaptı"
+    ],
+    [
+        "read / read",
+        "okumak / okudu"
+    ],
+    [
+        "swim / swam",
+        "yüzmek / yüzdü"
+    ],
+    [
+        "find / found",
+        "bulmak / buldu"
+    ],
+    [
+        "lose / lost",
+        "kaybetmek / kaybetti"
+    ],
+    [
+        "speak / spoke",
+        "konuşmak / konuştu"
+    ],
+    [
+        "how often",
+        "ne sıklıkla"
+    ],
+    [
+        "how far",
+        "ne kadar uzak"
+    ],
+    [
+        "how long",
+        "ne kadar süre"
+    ],
+    [
+        "how much",
+        "ne kadar"
+    ],
+    [
+        "how many",
+        "kaç tane"
+    ]
+];
+let cardIndex=0;
+function showWord() {
+    el('word').textContent=(cardIndex+1)+' / '+vocabulary.length+' — '+vocabulary[cardIndex][0];
+    el('meaning').textContent='';
+}
+el('reveal-word').onclick=()=>{el('meaning').textContent=vocabulary[cardIndex][1];};
+el('next-word').onclick=()=>{cardIndex=(cardIndex+1)%vocabulary.length;showWord();};
+showWord();
 lesson();
 save();
 </script>
