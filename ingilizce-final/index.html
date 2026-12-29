@@ -1,0 +1,334 @@
+<!doctype html>
+<!-- Created by ChatGPT | GPT-6.2 | 2026-12-29 -->
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İngilizce I Final Kampı</title>
+<link rel="stylesheet" href="../theme.css">
+<script src="../theme.js"></script>
+<style>
+body {max-width:780px;margin:32px auto;padding:16px;font:17px/1.6 system-ui;background:#f4f7f4;color:#202923}
+section {background:var(--card,#fff);border:1px solid var(--bd,#ccd8ce);border-radius:10px;padding:16px;margin:16px 0}
+button,select {font:inherit;padding:10px;margin:5px;border:1px solid #789585;border-radius:7px;cursor:pointer}
+.option {display:block;width:100%;text-align:left;margin:8px 0}
+.good {background:#c9ebd2!important;color:#174b29!important}
+.bad {background:#f8d0d0!important;color:#722!important}
+</style>
+</head>
+<body>
+<a href="../">Ana sayfaya dön</a>
+<h1>İngilizce I Final Kampı</h1>
+<p>Sıfırdan öğren, konu testlerini çöz, deneme yap.</p>
+<p id="progress"></p>
+<button id="reset">İlerlemeyi sıfırla</button>
+<section>
+<h2>Çalışma modu</h2>
+<select id="topic"></select>
+<button id="start">Konu testi</button>
+<button id="exam">25 soruluk deneme</button>
+<button id="retry">Yanlışlarım</button>
+<p id="clock"></p>
+</section>
+<section id="lesson"></section>
+<section id="quiz"></section>
+<script>
+const groups = [
+    [
+        "To be",
+        "I am; he/she/it is; you/we/they are. Geçmişte I/he/she/it was, diğerleri were. İsim veya sıfat önünde kullanılır.",
+        "She ___ at home now.|is|are|am|be",
+        "They ___ happy yesterday.|were|was|is|be",
+        "I ___ a student.|am|is|are|be",
+        "___ you at school yesterday?|Were|Did|Was|Do"
+    ],
+    [
+        "Simple Present",
+        "Alışkanlık: he/she/it ile fiile -s gelir. Olumsuzda doesn't veya don't + yalın fiil. Soruda does/do + yalın fiil.",
+        "He often ___ football.|plays|play|playing|to play",
+        "She ___ drink coffee.|doesn't|don't|isn't|aren't",
+        "___ your sisters listen to music?|Do|Does|Is|Was",
+        "My brothers ___ eggs every morning.|eat|eats|eating|to eat"
+    ],
+    [
+        "Present Continuous",
+        "Şu anda: am/is/are + fiil-ing. Look!, now, at the moment ipucudur.",
+        "Look! They ___ football.|are playing|plays|play|played",
+        "She ___ now.|is sleeping|sleep|sleeps|slept",
+        "___ you listening to music?|Are|Do|Is|Does",
+        "I ___ studying at the moment.|am|is|are|do"
+    ],
+    [
+        "Simple Past",
+        "Yesterday, last week geçmiş zaman ipuçlarıdır. Olumlu fiil geçmiş biçimde; did/didn't sonrası yalın fiil.",
+        "We ___ our grandparents last Sunday.|visited|visit|visiting|visits",
+        "___ you go to the cinema last weekend?|Did|Do|Were|Are",
+        "I ___ my homework and went to bed.|did|do|does|doing",
+        "I ___ go to school because I was ill.|didn't|wasn't|don't|weren't"
+    ],
+    [
+        "Future",
+        "Plan: am/is/are going to + yalın fiil.",
+        "I ___ call you next weekend.|am going to|is going to|going|was",
+        "She is going to ___ a cake.|make|makes|making|made",
+        "They ___ going to travel.|are|is|am|do",
+        "We are going ___ study.|to|at|on|in"
+    ],
+    [
+        "Have / has",
+        "I/you/we/they have; he/she/it has. Sahiplik için kullanılır.",
+        "Tom's brothers ___ a bicycle.|have|has|is|are",
+        "David is rich and he ___ expensive cars.|has|have|is|are",
+        "I ___ some books.|have|has|am|is",
+        "Pamela ___ an exam today.|has|is|are|have"
+    ],
+    [
+        "Can / could",
+        "Can + yalın fiil. Could geçmiş yetenek veya kibar rica. Can you? Yes, I can.",
+        "She can ___ Spanish meals.|cook|cooks|cooking|to cook",
+        "Can you ride it? Yes, ___.|I can|I am|I have|he can",
+        "My father ___ run well when he was young.|could|can|is|does",
+        "___ you help me, please?|Could|Did|Does|Is"
+    ],
+    [
+        "There is / are",
+        "Tekil ve sayılamayan isim: there is. Çoğul: there are. Olumsuz: isn't/aren't.",
+        "There is ___ outside the cinema.|a red car|tall trees|any dogs|many people",
+        "There are ___ on the table.|some bags|a book|some cheese|a lot of money",
+        "___ there any water? No, there isn't.|Is|Are|Do|Does",
+        "There aren't ___ buses.|any|a|an|much"
+    ],
+    [
+        "Some / any / much / many",
+        "Some olumlu ve ikramlarda; any çoğunlukla soru ve olumsuzda. Much sayılamayan, many sayılabilen çoğul isimlerle.",
+        "How ___ tea is there?|much|many|what|long",
+        "There is ___ milk in the bottle.|some|a few|many|a",
+        "I haven't got ___ money.|any|many|a|an",
+        "Would you like ___ coffee?|some|many|a few|to"
+    ],
+    [
+        "Edatlar",
+        "Yıl/mevsim: in; gün/tarih: on; saat: at. Next to yanında, behind arkasında.",
+        "Atatürk was born ___ 1881.|in|on|at|from",
+        "We can meet ___ 10th February.|on|in|at|from",
+        "I called her ___ two o'clock.|at|on|in|from",
+        "The restaurant is ___ to the library.|next|near|behind|by"
+    ],
+    [
+        "Bağlaçlar",
+        "Because çünkü (neden), so bu yüzden (sonuç), but ama (zıtlık), and ve.",
+        "I have an exam tomorrow ___ I cannot go out.|so|but|because|or",
+        "She can buy a car ___ she has a lot of money.|because|so|but|or",
+        "The questions were easy, ___ I failed.|but|because|so|or",
+        "I am very ill, ___ I cannot go to school.|so|because|but|or"
+    ],
+    [
+        "Zamirler",
+        "I→me, he→him, she→her, we→us, they→them. Fiilden sonra nesne zamiri kullanılır.",
+        "Mary has a brother. She calls ___ every weekend.|him|he|her|they",
+        "Ali is Fatma's best friend. He helps ___ every day.|her|she|he|they",
+        "My boyfriend calls ___ every day.|me|I|he|she",
+        "Kenan is a good student. His teachers like ___.|him|he|she|they"
+    ],
+    [
+        "Soru kalıpları",
+        "What ne, where nerede, when ne zaman, how long ne kadar süre, how far ne kadar uzak, what do you do mesleğin ne.",
+        "___ can you play football? About 90 minutes.|How long|How far|Where|Who",
+        "___? I am a dentist.|What do you do|Where are you|Who is your friend|What day is it",
+        "___ is the hospital? Next to the museum.|Where|Who|How long|When",
+        "___ is a musician? A person who plays music.|What exactly|How far|How old|When"
+    ],
+    [
+        "Kelime bilgisi",
+        "Grandfather dede, grandmother büyükanne, cousin kuzen, daughter kız evlat, wife eş. Market pazar, theatre tiyatro, hotel otel.",
+        "Your mother's father is your ___.|grandfather|nephew|cousin|uncle",
+        "Your aunt's daughter is your ___.|cousin|brother|son|uncle",
+        "Tourists stay in a ___ on holiday.|hotel|shop|cinema|market",
+        "A doctor ___.|treats patients|brings letters|fights crime|serves food"
+    ],
+    [
+        "Fiil kalıpları",
+        "Go shopping, go swimming; like/love + -ing kullanılabilir. Would like to + fiil. Amaç: to + fiil.",
+        "We go ___ at weekends.|shopping|shop|to shopping|on shopping",
+        "My mother likes ___ a newspaper.|reading|read|reads|to reading",
+        "They love ___ to rock music.|listening|listen|listens|to listening",
+        "People go to the theatre ___.|to see a play|to buy clothes|for coffee|to eat"
+    ]
+];
+const extra = [
+    [
+        "Simple Past",
+        "We ___ like that film because it was boring.|didn't|don't|aren't|weren't"
+    ],
+    [
+        "Edatlar",
+        "We went ___ a business trip last month.|on|to|at|in"
+    ],
+    [
+        "Edatlar",
+        "We went to Antalya ___ summer last year.|in|on|at|from"
+    ],
+    [
+        "Fiil kalıpları",
+        "I go ___ three times a month.|swimming|swims|swim|to swimming"
+    ],
+    [
+        "Kelime bilgisi",
+        "She is a(n) ___ singer. She is my favourite.|amazing|terrible|easy|dangerous"
+    ],
+    [
+        "Kelime bilgisi",
+        "We buy fresh fruit and vegetables at the ___.|market|museum|restaurant|station"
+    ],
+    [
+        "Bağlaçlar",
+        "There is some coffee, ___ we don't need more.|so|but|because|or"
+    ],
+    [
+        "Simple Present",
+        "A student ___ to school at weekends.|doesn't go|don't go|aren't going|doesn't goes"
+    ],
+    [
+        "Can / could",
+        "A fish ___ swim ___.|can / well|can't / well|can / good|can / bad"
+    ],
+    [
+        "Some / any / much / many",
+        "I bought ___ eggs and I am going to make a cake.|some|any|much|a"
+    ],
+    [
+        "Kelime bilgisi",
+        "My uncle can ___ pictures. He is a good artist.|draw|ski|juggle|ride"
+    ],
+    [
+        "Kelime bilgisi",
+        "Tom is Mary's father. Mary is Tom's ___.|daughter|parent|son|parents"
+    ],
+    [
+        "Fiil kalıpları",
+        "Let's visit the art gallery ___.|to see the paintings|to watch a film|to buy clothes|for dinner"
+    ],
+    [
+        "Have / has",
+        "Hakan's sisters ___ bicycles.|have|has|is|are"
+    ],
+    [
+        "Simple Present",
+        "He always ___ his homework before watching TV.|does|doing|is doing|do"
+    ]
+];
+const bank = groups.flatMap(g => g.slice(2).map(q => ({topic:g[0],q}))).concat(extra.map(e => ({topic:e[0],q:e[1]}))).map((e,id) => {
+    const [question,answer,...wrong] = e.q.split('|');
+    return {id,topic:e.topic,question,answer,wrong};
+});
+const key = 'ingilizce-final-progress-v1';
+let progress = {};
+try { progress = JSON.parse(localStorage.getItem(key) || '{}'); } catch (_) {}
+const el = id => document.getElementById(id);
+const shuffle = a => {
+    const b = [...a];
+    for (let i=b.length-1;i>0;i--) {
+        const j=Math.floor(Math.random()*(i+1));
+        [b[i],b[j]]=[b[j],b[i]];
+    }
+    return b;
+};
+let queue=[], index=0, score=0, timer, deadline=0, examMode=false, answers=[];
+function save() {
+    try {localStorage.setItem(key,JSON.stringify(progress));} catch (_) {}
+    el('progress').textContent = 'Çözülen: '+Object.keys(progress).length+' / '+bank.length+' · Doğru: '+Object.values(progress).filter(Boolean).length;
+}
+function lesson() {
+    const g=groups.find(g=>g[0]===el('topic').value);
+    el('lesson').textContent='';
+    const h=document.createElement('h2');
+    h.textContent=g[0];
+    const p=document.createElement('p');
+    p.textContent=g[1];
+    el('lesson').append(h,p);
+}
+function finish() {
+    clearInterval(timer);
+    el('clock').textContent='';
+    el('quiz').textContent='';
+    const h=document.createElement('h2');
+    h.textContent='Sonuç: '+score+' / '+queue.length;
+    el('quiz').append(h);
+    if(examMode) answers.forEach(({q,chosen})=>{
+        const p=document.createElement('p');
+        p.textContent=q.question+' — Cevabın: '+chosen+' | Doğru: '+q.answer+' | '+groups.find(g=>g[0]===q.topic)[1];
+        el('quiz').append(p);
+    });
+}
+function render() {
+    if(index>=queue.length) return finish();
+    const q=queue[index];
+    const box=el('quiz');
+    box.textContent='';
+    const h=document.createElement('h2');
+    h.textContent=(index+1)+' / '+queue.length+' — '+q.question;
+    box.append(h);
+    const feedback=document.createElement('p');
+    const next=document.createElement('button');
+    next.textContent='Sonraki soru';
+    next.disabled=true;
+    next.onclick=()=>{index++;render();};
+    shuffle([q.answer,...q.wrong]).forEach((option,i)=>{
+        const b=document.createElement('button');
+        b.className='option';
+        b.textContent='ABCD'[i]+') '+option;
+        b.onclick=()=>{
+            box.querySelectorAll('.option').forEach(x=>x.disabled=true);
+            const ok=option===q.answer;
+            progress[q.id]=ok;
+            if(ok) score++;
+            answers.push({q,chosen:option});
+            save();
+            if(!examMode) {
+                b.classList.add(ok?'good':'bad');
+                feedback.textContent=(ok?'Doğru! ':'Doğru cevap: '+q.answer+'. ')+groups.find(g=>g[0]===q.topic)[1];
+            } else feedback.textContent='Cevap kaydedildi.';
+            next.disabled=false;
+        };
+        box.append(b);
+    });
+    box.append(feedback,next);
+}
+function start(items,exam=false) {
+    clearInterval(timer);
+    el('clock').textContent='';
+    queue=shuffle(items);
+    index=0;
+    score=0;
+    answers=[];
+    examMode=exam;
+    if(!queue.length) {el('quiz').textContent='Tekrar edilecek yanlış yok.';return;}
+    if(exam) {
+        deadline=Date.now()+1800000;
+        const tick=()=>{
+            const s=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+            el('clock').textContent='Kalan süre: '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+            if(!s) finish();
+        };
+        timer=setInterval(tick,1000);
+        tick();
+    }
+    render();
+}
+groups.forEach(g=>{
+    const o=document.createElement('option');
+    o.value=o.textContent=g[0];
+    el('topic').append(o);
+});
+el('topic').onchange=lesson;
+el('start').onclick=()=>start(bank.filter(q=>q.topic===el('topic').value));
+el('exam').onclick=()=>start(shuffle(bank).slice(0,25),true);
+el('retry').onclick=()=>start(bank.filter(q=>progress[q.id]===false));
+el('reset').onclick=()=>{
+    if(confirm('İngilizce ilerlemen silinsin mi?')) {progress={};save();}
+};
+lesson();
+save();
+</script>
+</body>
+</html>
