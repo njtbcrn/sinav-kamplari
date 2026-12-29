@@ -15,7 +15,12 @@ summary {cursor:pointer;font-weight:bold}
 li {margin:10px 0}
 svg {display:block;margin:16px auto}
 .answer {font-size:20px;font-weight:bold}
+.formula {display:block;text-align:center;font-size:1.15em;line-height:1.8;margin:10px 0;overflow-wrap:anywhere}
+.frac {display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 .15em}
+.frac > span:first-child {border-bottom:1px solid currentColor;padding:0 .2em}
+.frac > span:last-child {padding:0 .2em}
 </style>
+<!-- Updated by ChatGPT | GPT-6.2 | 2026-12-30 | Display equations on separate lines -->
 </head>
 <body>
 <nav><a href="../">Ana sayfaya dön</a> · <a href="./">Fizik kampına dön</a></nav>
@@ -29,12 +34,12 @@ svg {display:block;margin:16px auto}
 <details>
 <summary>Adım adım çözümü göster</summary>
 <ol>
-<li>Katı basıncı formülü: P = F/A. Yatay zeminde F, toplam ağırlıktır.</li>
-<li>Şekil I’de temas alanı 2A ve yalnız X vardır: P = Gₓ/(2A).</li>
-<li>Her iki tarafı 2A ile çarp: Gₓ = 2PA.</li>
-<li>Şekil II’de temas alanı A, toplam ağırlık Gₓ + Gᵧ: 5P = (Gₓ + Gᵧ)/A.</li>
-<li>5PA = 2PA + Gᵧ olduğundan Gᵧ = 3PA.</li>
-<li>Oran: Gₓ/Gᵧ = 2PA/3PA = 2/3.</li>
+<li>Katı basıncı formülü:<div class="formula">P = <span class="frac"><span>F</span><span>A</span></span></div>Yatay zeminde F, toplam ağırlıktır.</li>
+<li>Şekil I’de temas alanı 2A ve yalnız X vardır.<div class="formula">P = Gₓ/(2A)</div></li>
+<li>Her iki tarafı 2A ile çarp.<div class="formula">Gₓ = 2PA</div></li>
+<li>Şekil II’de temas alanı A, toplam ağırlık Gₓ + Gᵧ.<div class="formula">5P = (Gₓ + Gᵧ)/A</div></li>
+<li><div class="formula">5PA = 2PA + Gᵧ</div><div class="formula">Gᵧ = 5PA − 2PA</div><div class="formula">Gᵧ = 3PA</div></li>
+<li>Oran:<div class="formula"><span class="frac"><span>Gₓ</span><span>Gᵧ</span></span> = 2<span class="frac"><span>PA</span><span>3</span></span>PA</div><div class="formula"><span class="frac"><span>Gₓ</span><span>Gᵧ</span></span> = <span class="frac"><span>2</span><span>3</span></span></div></li>
 </ol>
 <p class="answer">Cevap: 2/3</p>
 <p><strong>Dikkat:</strong> Y’nin taban alanını değil, zemine değen X’in alanını kullan.</p>
@@ -48,11 +53,11 @@ svg {display:block;margin:16px auto}
 <summary>Adım adım çözümü göster</summary>
 <ol>
 <li>Sıvı basıncı P = hdg. Birden fazla sıvı tabakası varsa üzerlerindeki tabakaların basınçları toplanır.</li>
-<li>K, üst sıvının yüzeyinden h kadar aşağıdadır: Pₖ = hd₂g.</li>
-<li>L’nin üzerinde 2h yüksekliğinde d₂ ve h yüksekliğinde d₁ sıvısı vardır: Pₗ = 2hd₂g + hd₁g.</li>
-<li>Oranı yaz: hd₂g/(2hd₂g + hd₁g) = 1/4.</li>
-<li>hg sadeleşir: d₂/(2d₂ + d₁) = 1/4.</li>
-<li>İçler dışlar çarpımı: 4d₂ = 2d₂ + d₁ → 2d₂ = d₁ → d₂/d₁ = 1/2.</li>
+<li>K, üst sıvının yüzeyinden h kadar aşağıdadır:<div class="formula">Pₖ</div><div class="formula">= hd₂g</div></li>
+<li>L’nin üzerinde 2h yüksekliğinde d₂ ve h yüksekliğinde d₁ sıvısı vardır:<div class="formula">Pₗ</div><div class="formula">= 2hd₂g + hd₁g</div></li>
+<li>Oranı yaz:<div class="formula">hd₂g/(2hd₂g + hd₁g)</div><div class="formula">= <span class="frac"><span>1</span><span>4</span></span></div></li>
+<li>hg sadeleşir:<div class="formula">d₂/(2d₂ + d₁)</div><div class="formula">= <span class="frac"><span>1</span><span>4</span></span></div></li>
+<li>İçler dışlar çarpımı:<div class="formula">4d₂ = 2d₂ + d₁</div><div class="formula">2d₂ = d₁</div><div class="formula"><span class="frac"><span>d₂</span><span>d₁</span></span> = <span class="frac"><span>1</span><span>2</span></span></div></li>
 </ol>
 <p class="answer">Cevap: 1/2</p>
 <p><strong>Dikkat:</strong> L’nin basıncında üstteki iki h kalınlığındaki sıvıyı unutma.</p>
@@ -65,10 +70,10 @@ svg {display:block;margin:16px auto}
 <details>
 <summary>Adım adım çözümü göster</summary>
 <ol>
-<li>İlk hacim: V₀ = uzunluk × genişlik × yükseklik = 50 × 20 × 20 = 20.000 cm³.</li>
-<li>Sıcaklık değişimi: ΔT = 50 − 0 = 50°C.</li>
+<li>İlk hacim:<div class="formula">V₀</div><div class="formula">= uzunluk × genişlik × yükseklik</div><div class="formula">= 50 × 20 × 20</div><div class="formula">= 20.000 cm³</div></li>
+<li>Sıcaklık değişimi:<div class="formula">ΔT</div><div class="formula">= 50 − 0</div><div class="formula">= 50°C</div></li>
 <li>Katılarda hacimce genleşme katsayısı β ≈ 3α = 72 × 10⁻⁶ °C⁻¹.</li>
-<li>Hacim artışı: ΔV = V₀βΔT.</li>
+<li>Hacim artışı:<div class="formula">ΔV</div><div class="formula">= V₀βΔT</div></li>
 <li>ΔV = 20.000 × 72 × 10⁻⁶ × 50 = 72 cm³.</li>
 <li>Son hacim yaklaşık 20.072 cm³ olur; soru yalnız artışı istiyor.</li>
 </ol>
@@ -83,12 +88,12 @@ svg {display:block;margin:16px auto}
 <details>
 <summary>Adım adım çözümü göster</summary>
 <ol>
-<li>Sıcak suyun 0°C’ye kadar verebileceği ısı: Q = mcΔT = 40 × 1 × 80 = 3.200 cal.</li>
+<li>Sıcak suyun 0°C’ye kadar verebileceği ısı:<div class="formula">Q</div><div class="formula">= mcΔT</div><div class="formula">= 40 × 1 × 80</div><div class="formula">= 3.200 cal</div></li>
 <li>100 g buzun tamamını eritmek için Q = mL = 100 × 80 = 8.000 cal gerekir.</li>
 <li>3.200 cal yeterli değildir; buzun bir kısmı kalır ve denge sıcaklığı 0°C olur.</li>
-<li>Eriyen buz kütlesi: m = Q/L = 3.200/80 = 40 g.</li>
-<li>Son su kütlesi: başlangıçtaki 40 g su + eriyen 40 g buz = 80 g.</li>
-<li>Kalan buz: 100 − 40 = 60 g. Oran: 80/60 = 4/3.</li>
+<li>Eriyen buz kütlesi:<div class="formula">m</div><div class="formula">= <span class="frac"><span>Q</span><span>L</span></span></div><div class="formula">= 3.<span class="frac"><span>200</span><span>80</span></span></div><div class="formula">= 40 g</div></li>
+<li>Son su kütlesi:<div class="formula">başlangıçtaki 40 g su + eriyen 40 g buz</div><div class="formula">= 80 g</div></li>
+<li>Kalan buz:<div class="formula">100 − 40</div><div class="formula">= 60 g. Oran: <span class="frac"><span>80</span><span>60</span></span></div><div class="formula">= <span class="frac"><span>4</span><span>3</span></span></div></li>
 </ol>
 <p class="answer">Cevap: 4/3</p>
 <p><strong>Dikkat:</strong> Buz başlangıçta 0°C olduğundan buzun özısısını kullanmaya gerek yoktur.</p>
@@ -101,12 +106,12 @@ svg {display:block;margin:16px auto}
 <details>
 <summary>Adım adım çözümü göster</summary>
 <ol>
-<li>Kütle-hacim grafiğinin eğimi özkütledir: d = m/V.</li>
-<li>M doğrusu (6 cm³, 30 g) noktasından geçer: dₘ = 30/6 = 5 g/cm³.</li>
-<li>N doğrusu (10 cm³, 18 g) noktasından geçer: dₙ = 18/10 = 1,8 g/cm³.</li>
-<li>Karışım doğrusu (10 cm³, 30 g) noktasından geçer: dₖ = 30/10 = 3 g/cm³.</li>
+<li>Kütle-hacim grafiğinin eğimi özkütledir:<div class="formula">d</div><div class="formula">= <span class="frac"><span>m</span><span>V</span></span></div></li>
+<li>M doğrusu (6 cm³, 30 g) noktasından geçer:<div class="formula">dₘ</div><div class="formula">= <span class="frac"><span>30</span><span>6</span></span></div><div class="formula">= 5 <span class="frac"><span>g</span><span>cm</span></span>³</div></li>
+<li>N doğrusu (10 cm³, 18 g) noktasından geçer:<div class="formula">dₙ</div><div class="formula">= <span class="frac"><span>18</span><span>10</span></span></div><div class="formula">= 1,8 <span class="frac"><span>g</span><span>cm</span></span>³</div></li>
+<li>Karışım doğrusu (10 cm³, 30 g) noktasından geçer:<div class="formula">dₖ</div><div class="formula">= <span class="frac"><span>30</span><span>10</span></span></div><div class="formula">= 3 <span class="frac"><span>g</span><span>cm</span></span>³</div></li>
 <li>Hacimler toplanabilir kabul edilirse 3 = (5Vₘ + 1,8Vₙ)/(Vₘ + Vₙ).</li>
-<li>3Vₘ + 3Vₙ = 5Vₘ + 1,8Vₙ → 1,2Vₙ = 2Vₘ.</li>
+<li><div class="formula">3Vₘ + 3Vₙ = 5Vₘ + 1,8Vₙ</div><div class="formula">3Vₙ − 1,8Vₙ = 5Vₘ − 3Vₘ</div><div class="formula">1,2Vₙ = 2Vₘ</div></li>
 <li>Vₘ/Vₙ = 1,2/2 = 0,6 = 3/5.</li>
 </ol>
 <p class="answer">Cevap: 3/5</p>
