@@ -26,7 +26,10 @@ button,select {font:inherit;padding:10px;margin:5px;border:1px solid #789585;bor
 <h2>Çalışma modu</h2>
 <select id="topic"></select>
 <button id="start">Konu testi</button>
-<button id="exam">25 soruluk deneme</button>
+<button id="exam">Rastgele deneme</button>
+<label for="fixed-exam">Sabit final denemesi</label>
+<select id="fixed-exam"></select>
+<button id="start-fixed">Denemeyi başlat</button>
 <button id="retry">Yanlışlarım</button>
 <p id="clock"></p>
 </section>
@@ -165,7 +168,7 @@ const groups = [
 const extra = [
     [
         "Simple Past",
-        "We ___ like that film because it was boring.|didn't|don't|aren't|weren't"
+        "We ___ like that film when we watched it yesterday.|didn't|don't|aren't|weren't"
     ],
     [
         "Edatlar",
@@ -788,6 +791,24 @@ function save() {
     try {localStorage.setItem(key,JSON.stringify(progress));} catch (_) {}
     el('progress').textContent = 'Çözülen: '+Object.keys(progress).length+' / '+bank.length+' · Doğru: '+Object.values(progress).filter(Boolean).length;
 }
+// Updated by ChatGPT | GPT-6.2 | 2026-12-29 | Expanded lessons and fixed mock exams.
+const detailedNotes = {
+    "To be": "Özne + am/is/are + isim/sıfat/yer. I am a student (öğrenciyim). She is at home (evde). They are happy (mutlular). Olumsuz: She isn't happy. Soru: Is she happy? Geçmiş: She was happy yesterday; They were happy yesterday. Did ile was/were birlikte kullanılmaz.",
+    "Simple Present": "I play / She plays. He goes, she watches, he studies. Does she play? She doesn't play. Does ve doesn't zaten üçüncü tekil şahıs işaretini taşıdığı için plays yazılmaz. Always, usually, often, every day alışkanlık bildirir.",
+    "Present Continuous": "I am working; she is working; they are working. Soru: Are they working? Olumsuz: They aren't working. Now, look, listen, at the moment ipuçlarıdır. He plays every day (alışkanlık), he is playing now (şu anda). Make → making, run → running.",
+    "Simple Past": "I visited my friend yesterday. I went home last night. Düzenli fiil -ed alır; go→went, buy→bought, see→saw, do→did. Did you go? I didn't go. Did/didn't sonrası went değil go. Sıfat ve yer için was/were: I was ill.",
+    "Future": "I am going to study tomorrow. She is going to study. Are they going to study? He isn't going to study. Going to sonrasında yalın fiil gelir. Next week ve tomorrow gelecek zaman ipucu olabilir.",
+    "Have / has": "I have a bike; she has a bike. I have got a bike; she has got a bike. Have you got a bike? Yes, I have. She hasn't got a bike. Does she have a bike? Does sonrasında has değil have.",
+    "Can / could": "I can swim (yüzebilirim). She can't swim. Can she swim? Yes, she can. I could swim when I was five (beş yaşındayken yüzebiliyordum). Could you help me? (yardım eder misiniz?). Can/could sonrası fiil yalındır. Good sıfat, well zarf: swim well.",
+    "There is / are": "There is a book; there are two books; there is some water. Is there a book? Are there any books? There isn't any water. There aren't any books. A/an yalnızca tekil sayılabilir isimlerle: a book, an apple, a university (ses esas alınır).",
+    "Some / any / much / many": "Books sayılabilir, water sayılamaz. How many books? How much water? Some books/some water olumlu; any books/any water soru ve olumsuzda. İkram istisnası: Would you like some tea? A few books, a little water.",
+    "Edatlar": "At 7 o'clock, at night, at home; on Monday, on 10 February; in 1881, in summer, in the morning. Yer: on the table (üstünde), under the table (altında), behind the library (arkasında), next to the library (yanında). Go on a trip; go to school.",
+    "Bağlaçlar": "I stayed home because I was ill (neden). I was ill, so I stayed home (sonuç). I studied, but I failed (zıtlık). I bought tea and coffee (ekleme). Tea or coffee? (seçim). Önce iki cümlenin anlam ilişkisini Türkçeye çevir.",
+    "Zamirler": "Özne: I, you, he, she, it, we, they. Nesne: me, you, him, her, it, us, them. Sahiplik: my, your, his, her, its, our, their. She calls him (onu arar). Her brother calls her (erkek kardeşi onu arar).",
+    "Soru kalıpları": "Where→yer; when→zaman; who→kişi; why→neden; how→yöntem. How long→süre; how far→mesafe; how often→sıklık; how old→yaş; how much→fiyat/miktar; how many→adet. What do you do? meslek sorar. What are you doing? şu anki eylemi sorar.",
+    "Kelime bilgisi": "Aile: grandfather, grandmother, uncle, aunt, cousin, nephew, niece. Meslek: doctor treats patients, teacher teaches, dentist treats teeth. Yer: market→alışveriş, hotel→konaklama, theatre→oyun, art gallery→resim. Talented/amazing olumlu; awful/terrible olumsuz. Turn left/right; go straight on.",
+    "Fiil kalıpları": "Go shopping/swimming/skiing. Like/love/enjoy reading (okumayı sevmek); like ve love ayrıca to + fiil alabilir. Would like to drink (içmek isterim). Let's go (hadi gidelim). Amaç: go to a café to drink tea. Can go, want to go, enjoy going: kalıpları karıştırma."
+};
 function lesson() {
     const g=groups.find(g=>g[0]===el('topic').value);
     el('lesson').textContent='';
@@ -795,7 +816,9 @@ function lesson() {
     h.textContent=g[0];
     const p=document.createElement('p');
     p.textContent=g[1];
-    el('lesson').append(h,p);
+    const detail=document.createElement('p');
+    detail.textContent=detailedNotes[g[0]];
+    el('lesson').append(h,p,detail);
 }
 function finish() {
     clearInterval(timer);
@@ -804,7 +827,8 @@ function finish() {
     const h=document.createElement('h2');
     h.textContent='Sonuç: '+score+' / '+queue.length;
     el('quiz').append(h);
-    if(examMode) answers.forEach(({q,chosen})=>{
+    if(examMode) queue.forEach(q=>{
+        const chosen=answers.find(a=>a.q.id===q.id)?.chosen || 'Boş';
         const p=document.createElement('p');
         p.textContent=q.question+' — Cevabın: '+chosen+' | Doğru: '+q.answer+' | '+groups.find(g=>g[0]===q.topic)[1];
         el('quiz').append(p);
@@ -836,7 +860,7 @@ function render() {
             save();
             if(!examMode) {
                 b.classList.add(ok?'good':'bad');
-                feedback.textContent=(ok?'Doğru! ':'Doğru cevap: '+q.answer+'. ')+groups.find(g=>g[0]===q.topic)[1];
+                feedback.textContent=(ok?'Doğru! ':'Doğru cevap: '+q.answer+'. ')+q.question.replace('___',q.answer)+' — '+groups.find(g=>g[0]===q.topic)[1];
             } else feedback.textContent='Cevap kaydedildi.';
             next.disabled=false;
         };
@@ -873,6 +897,24 @@ groups.forEach(g=>{
 el('topic').onchange=lesson;
 el('start').onclick=()=>start(bank.filter(q=>q.topic===el('topic').value));
 el('exam').onclick=()=>start(shuffle(bank).slice(0,25),true);
+// Deterministic balanced forms; each contains all 15 topics.
+const forms=Array.from({length:10},(_,n)=>{
+    const pools=groups.map(g=>bank.filter(q=>q.topic===g[0]));
+    const selected=pools.map((p,i)=>p[(n+i)%p.length]);
+    for(let i=0;i<10;i++){
+        const p=pools[(i+n)%pools.length];
+        const candidate=p[(n+(i+n)%pools.length+5)%p.length];
+        if(!selected.includes(candidate)) selected.push(candidate);
+    }
+    return selected;
+});
+forms.forEach((form,i)=>{
+    const option=document.createElement('option');
+    option.value=String(i);
+    option.textContent='Final denemesi '+(i+1)+' (25 soru)';
+    el('fixed-exam').append(option);
+});
+el('start-fixed').onclick=()=>start(forms[Number(el('fixed-exam').value)],true);
 el('retry').onclick=()=>start(bank.filter(q=>progress[q.id]===false));
 el('reset').onclick=()=>{
     if(confirm('İngilizce ilerlemen silinsin mi?')) {progress={};save();}
