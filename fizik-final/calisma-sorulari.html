@@ -1,5 +1,6 @@
 <!doctype html>
 
+<!-- Updated by ChatGPT | GPT-6.2 | 2026-12-30 | Beginner-friendly explanations for every solution step -->
 <html lang="tr">
 <head>
 <meta charset="utf-8">
@@ -32,11 +33,20 @@ svg {display:block;margin:16px auto}
 <p>50 mL su, görünür hacmi 40 mL olan kuru kumun üzerine dökülüyor. Karışımın hacmi 85 mL oluyor. Kumun içindeki hava hacminin kuru kum hacmine oranı nedir?</p>
 
 <details><summary>Adım adım çözümü göster</summary>
-<ol><li>Su, kum tanecikleri arasındaki boşlukları doldurur. Boşluk olmasaydı toplam hacim 90 mL olurdu.<div class="formula">V = 50 + 40</div>
-<div class="formula">V = 90 mL</div></li>
-<li>Hava boşluğunun hacmini bul.<div class="formula">V<sub>hava</sub> = 90 − 85</div>
-<div class="formula">V<sub>hava</sub> = 5 mL</div></li>
-<li>İstenen oran:<div class="formula"><span class="frac"><span>5</span><span>40</span></span> = <span class="frac"><span>1</span><span>8</span></span></div></li></ol>
+<ol><li>
+<p>40 mL kumun görünür hacmi hem tanecikleri hem aralarındaki havayı içerir. Su bu boşluklara girince aynı yer iki kez sayılmaz. Boşluk olmasaydı 50 ve 40 doğrudan toplanırdı.</p>
+<div class="formula">V = 50 + 40</div>
+<div class="formula">V = 90 mL</div>
+</li>
+<li>
+<p>Gerçekte 85 mL ölçüldüğüne göre beklenen 90 mL'den 5 mL eksik. Bu fark suyun doldurduğu hava boşluğudur.</p>
+<div class="formula">V<sub>hava</sub> = 90 − 85</div>
+<div class="formula">V<sub>hava</sub> = 5 mL</div>
+</li>
+<li>
+<p>Soru hava hacminin başlangıçtaki kuru kum hacmine oranını istiyor. Bu nedenle 5'i 85'e değil 40'a bölüyoruz. İkisini 5'e bölerek sadeleştiriyoruz.</p>
+<div class="formula"><span class="frac"><span>5</span><span>40</span></span> = <span class="frac"><span>1</span><span>8</span></span></div>
+</li></ol>
 <p class="answer">Cevap: 1/8</p>
 </details>
 </section>
@@ -45,17 +55,26 @@ svg {display:block;margin:16px auto}
 <p>X sıvısından 20 g, Y sıvısından 10 cm³ alınarak karıştırılıyor. Grafiğe göre karışımın özkütlesi nedir?</p>
 <svg viewBox="0 0 340 220" role="img" aria-label="Kütle hacim grafiği" fill="none" stroke="currentColor" style="width:100%;max-width:420px"><path d="M40 180V15 M40 180H310"/><g fill="currentColor" stroke="none" font-size="12"><text x="42" y="12">Kütle (g)</text><text x="235" y="212">Hacim (cm³)</text><text x="25" y="195">0</text></g><path d="M40 180L94.54545454545455 60"/><path d="M40 60H94.54545454545455V180" stroke-dasharray="3 4" opacity=".5"/><g fill="currentColor" stroke="none" font-size="12"><text x="99.54545454545455" y="55">X</text><text x="94.54545454545455" y="195">5</text><text x="8" y="64">20</text></g><path d="M40 180L258.1818181818182 60"/><path d="M40 60H258.1818181818182V180" stroke-dasharray="3 4" opacity=".5"/><g fill="currentColor" stroke="none" font-size="12"><text x="263.1818181818182" y="55">Y</text><text x="258.1818181818182" y="195">20</text><text x="8" y="64">20</text></g></svg>
 <details><summary>Adım adım çözümü göster</summary>
-<ol><li>Grafiğin eğimi özkütledir.<div class="formula">d<sub>X</sub> = <span class="frac"><span>20</span><span>5</span></span></div>
+<ol><li>
+<p>d=m/V: d özkütle, m gram cinsinden kütle, V cm³ cinsinden hacim. Grafiğin dikey ekseninden kütleyi, yatay ekseninden aynı noktaya ait hacmi oku. X için 20 g ve 5 cm³; Y için 20 g ve 20 cm³ okunuyor.</p>
+<div class="formula">d<sub>X</sub> = <span class="frac"><span>20</span><span>5</span></span></div>
 <div class="formula">d<sub>X</sub> = 4 g/cm³</div>
 <div class="formula">d<sub>Y</sub> = <span class="frac"><span>20</span><span>20</span></span></div>
-<div class="formula">d<sub>Y</sub> = 1 g/cm³</div></li>
-<li>X'in hacmini ve Y'nin kütlesini hesapla.<div class="formula">V<sub>X</sub> = <span class="frac"><span>20</span><span>4</span></span></div>
+<div class="formula">d<sub>Y</sub> = 1 g/cm³</div>
+</li>
+<li>
+<p>Soruda X'in kütlesi 20 g, Y'nin hacmi 10 cm³ verilmiş. Karışım için her ikisinin hem kütlesi hem hacmi lazım. d=m/V denkleminden V=m/d ve m=d×V elde edilir. Grafikten bulduğumuz 4 ve 1 değerlerini kullanıyoruz.</p>
+<div class="formula">V<sub>X</sub> = <span class="frac"><span>20</span><span>4</span></span></div>
 <div class="formula">V<sub>X</sub> = 5 cm³</div>
 <div class="formula">m<sub>Y</sub> = 1 × 10</div>
-<div class="formula">m<sub>Y</sub> = 10 g</div></li>
-<li>Toplam kütleyi toplam hacme böl.<div class="formula">d = <span class="frac"><span>20 + 10</span><span>5 + 10</span></span></div>
+<div class="formula">m<sub>Y</sub> = 10 g</div>
+</li>
+<li>
+<p>X 20 g ve 5 cm³, Y 10 g ve 10 cm³. Hacimler toplanabilir kabul edilir. Özkütleleri değil kütleleri ve hacimleri ayrı ayrı toplayıp bölüyoruz.</p>
+<div class="formula">d = <span class="frac"><span>20 + 10</span><span>5 + 10</span></span></div>
 <div class="formula">d = <span class="frac"><span>30</span><span>15</span></span></div>
-<div class="formula">d = 2 g/cm³</div></li></ol>
+<div class="formula">d = 2 g/cm³</div>
+</li></ol>
 <p class="answer">Cevap: 2 g/cm³</p>
 </details>
 </section>
@@ -64,14 +83,23 @@ svg {display:block;margin:16px auto}
 <p>Her biri 5 g olan demir bilyeler 100°C'ye kadar ısıtılıyor. 20°C'deki 750 g suyun son sıcaklığını 25°C yapmak için kaç bilye gerekir? c demir = 0,1; c su = 1 cal/(g·°C).</p>
 
 <details><summary>Adım adım çözümü göster</summary>
-<ol><li>Suyun aldığı ısı:<div class="formula">Q<sub>su</sub> = mcΔT</div>
+<ol><li>
+<p>Q=m c ΔT. Q ısı, m kütle, c özısı, ΔT sıcaklık değişimi. Su 20'den 25°C'ye çıkıyor; fark 5°C. 750 suyun kütlesi, 1 suyun verilen özısısıdır.</p>
+<div class="formula">Q<sub>su</sub> = mcΔT</div>
 <div class="formula">Q<sub>su</sub> = 750 × 1 × (25 − 20)</div>
-<div class="formula">Q<sub>su</sub> = 3750 cal</div></li>
-<li>Bir bilyenin verdiği ısı:<div class="formula">Q<sub>bilye</sub> = 5 × 0,1 × (100 − 25)</div>
-<div class="formula">Q<sub>bilye</sub> = 37,5 cal</div></li>
-<li>Isı kaybı yok kabul edilirse:<div class="formula">n × 37,5 = 3750</div>
+<div class="formula">Q<sub>su</sub> = 3750 cal</div>
+</li>
+<li>
+<p>Bilyeler 100°C'den ortak son sıcaklık olan 25°C'ye iner. Verdiği ısı için sıcaklık düşüşünü pozitif 100−25=75 alıyoruz. 5 bir bilyenin kütlesi, 0,1 demirin özısısıdır.</p>
+<div class="formula">Q<sub>bilye</sub> = 5 × 0,1 × (100 − 25)</div>
+<div class="formula">Q<sub>bilye</sub> = 37,5 cal</div>
+</li>
+<li>
+<p>n bilye sayısı olsun. Her bilye 37,5 cal verdiği için n bilye n×37,5 cal verir. Bu, suyun aldığı 3750 cal'e eşit olmalı. İki tarafı 37,5'e bölerek n'yi buluyoruz.</p>
+<div class="formula">n × 37,5 = 3750</div>
 <div class="formula">n = <span class="frac"><span>3750</span><span>37,5</span></span></div>
-<div class="formula">n = 100</div></li></ol>
+<div class="formula">n = 100</div>
+</li></ol>
 <p class="answer">Cevap: 100 bilye</p>
 </details>
 </section>
@@ -80,17 +108,29 @@ svg {display:block;margin:16px auto}
 <p>0°C'de 100 cm³ cıva, cam kabın küresel haznesini dolduruyor. Sistem 100°C'ye ısıtılıyor. Hacimce genleşme katsayıları cıva için 18 × 10⁻⁵, cam için 1 × 10⁻⁵ °C⁻¹ olarak alınmıştır. a) Cıvanın hacim artışı b) Haznenin hacim artışı c) Boruda 6 cm yükselme olursa borunun kesit alanı nedir? Borunun genleşmesini ihmal edin.</p>
 
 <details><summary>Adım adım çözümü göster</summary>
-<ol><li>Hacimce genleşme formülü (verilen katsayılar hacimsel):<div class="formula">ΔV = V₀βΔT</div>
-<div class="formula">ΔT = 100°C</div></li>
-<li>a) Cıva:<div class="formula">ΔV = 100 × 18 × 10⁻⁵ × 100</div>
-<div class="formula">ΔV = 1,8 cm³</div></li>
-<li>b) Cam hazne:<div class="formula">ΔV = 100 × 1 × 10⁻⁵ × 100</div>
-<div class="formula">ΔV = 0,1 cm³</div></li>
-<li>c) Boruya çıkan fazla hacim:<div class="formula">ΔV<sub>fark</sub> = 1,8 − 0,1</div>
+<ol><li>
+<p>ΔV hacim artışı, V₀ başlangıç hacmi, β hacimce genleşme katsayısı, ΔT sıcaklık farkıdır. Soruda iki katsayı da hacimce verilmiş; cam için ayrıca 3 ile çarpmıyoruz. Sıcaklık farkı 100−0=100°C.</p>
+<div class="formula">ΔV = V₀βΔT</div>
+<div class="formula">ΔT = 100°C</div>
+</li>
+<li>
+<p>Cıvanın başlangıç hacmi 100 cm³, katsayısı 18×10⁻⁵. 10⁻⁵, 1/100.000 demektir. Değerleri formüle koyunca 1,8 cm³ artış elde edilir.</p>
+<div class="formula">ΔV = 100 × 18 × 10⁻⁵ × 100</div>
+<div class="formula">ΔV = 1,8 cm³</div>
+</li>
+<li>
+<p>Hazne başlangıçta tamamen dolu olduğundan onun başlangıç iç hacmi de 100 cm³. Camın verilen hacim katsayısı 1×10⁻⁵. Aynı sıcaklık farkıyla hazne 0,1 cm³ büyür.</p>
+<div class="formula">ΔV = 100 × 1 × 10⁻⁵ × 100</div>
+<div class="formula">ΔV = 0,1 cm³</div>
+</li>
+<li>
+<p>Cıva 1,8 cm³ büyürken hazne 0,1 cm³ ek yer açıyor. Yalnız aradaki 1,7 cm³ boruya çıkar. Borudaki sıvı sütununun hacmi kesit alanı × yüksekliktir. Yükseklik 6 cm verildiğinden alanı bulmak için 1,7'yi 6'ya bölüyoruz.</p>
+<div class="formula">ΔV<sub>fark</sub> = 1,8 − 0,1</div>
 <div class="formula">ΔV<sub>fark</sub> = 1,7 cm³</div>
 <div class="formula">1,7 = A × 6</div>
 <div class="formula">A = <span class="frac"><span>1,7</span><span>6</span></span></div>
-<div class="formula">A ≈ 0,283 cm²</div></li></ol>
+<div class="formula">A ≈ 0,283 cm²</div>
+</li></ol>
 <p class="answer">Cevap: a) 1,8 cm³ · b) 0,1 cm³ · c) 0,283 cm²</p>
 </details>
 </section>
@@ -99,13 +139,22 @@ svg {display:block;margin:16px auto}
 <p>0°C'de hacmi 4000 cm³ olan kurşun küre 300°C'ye ısıtılıyor. Boyca genleşme katsayısı α = 30 × 10⁻⁶ °C⁻¹. Son hacim nedir?</p>
 
 <details><summary>Adım adım çözümü göster</summary>
-<ol><li>Hacimce genleşme katsayısı yaklaşık 3α'dır.<div class="formula">β = 3 × 30 × 10⁻⁶</div>
-<div class="formula">β = 90 × 10⁻⁶ °C⁻¹</div></li>
-<li>Hacim artışı:<div class="formula">ΔV = V₀βΔT</div>
+<ol><li>
+<p>α boyca katsayıdır. Hacim üç yönde değiştiği için küçük genleşme yaklaşımında β=3α kullanılır. 30'u 3 ile çarpınca 90 elde edilir.</p>
+<div class="formula">β = 3 × 30 × 10⁻⁶</div>
+<div class="formula">β = 90 × 10⁻⁶ °C⁻¹</div>
+</li>
+<li>
+<p>V₀=4000 cm³, β=90×10⁻⁶, ΔT=300−0=300°C. 10⁻⁶ bir milyonda bir demektir. Çarpımı bir milyona bölünce 108 cm³ artış çıkar.</p>
+<div class="formula">ΔV = V₀βΔT</div>
 <div class="formula">ΔV = 4000 × 90 × 10⁻⁶ × 300</div>
-<div class="formula">ΔV = 108 cm³</div></li>
-<li>Son hacim:<div class="formula">V = 4000 + 108</div>
-<div class="formula">V = 4108 cm³</div></li></ol>
+<div class="formula">ΔV = 108 cm³</div>
+</li>
+<li>
+<p>108 yalnız artış miktarıdır. Soru son hacmi istediği için ilk hacme ekliyoruz.</p>
+<div class="formula">V = 4000 + 108</div>
+<div class="formula">V = 4108 cm³</div>
+</li></ol>
 <p class="answer">Cevap: 4108 cm³</p>
 </details>
 </section>
@@ -114,14 +163,23 @@ svg {display:block;margin:16px auto}
 <p>Grafikten a) M ve L'nin özkütlelerini b) gösterilen karışımın özkütlesini c) eşit hacimlerde hazırlanacak yeni karışımın özkütlesini bulun.</p>
 <svg viewBox="0 0 340 220" role="img" aria-label="Kütle hacim grafiği" fill="none" stroke="currentColor" style="width:100%;max-width:420px"><path d="M40 180V15 M40 180H310"/><g fill="currentColor" stroke="none" font-size="12"><text x="42" y="12">Kütle (g)</text><text x="235" y="212">Hacim (cm³)</text><text x="25" y="195">0</text></g><path d="M40 180L94.54545454545455 55"/><path d="M40 55H94.54545454545455V180" stroke-dasharray="3 4" opacity=".5"/><g fill="currentColor" stroke="none" font-size="12"><text x="99.54545454545455" y="50">M</text><text x="94.54545454545455" y="195">10</text><text x="8" y="59">40</text></g><path d="M40 180L149.0909090909091 55"/><path d="M40 55H149.0909090909091V180" stroke-dasharray="3 4" opacity=".5"/><g fill="currentColor" stroke="none" font-size="12"><text x="154.0909090909091" y="50">Karışım</text><text x="149.0909090909091" y="195">20</text><text x="8" y="59">40</text></g><path d="M40 180L258.1818181818182 55"/><path d="M40 55H258.1818181818182V180" stroke-dasharray="3 4" opacity=".5"/><g fill="currentColor" stroke="none" font-size="12"><text x="263.1818181818182" y="50">L</text><text x="258.1818181818182" y="195">40</text><text x="8" y="59">40</text></g></svg>
 <details><summary>Adım adım çözümü göster</summary>
-<ol><li>a) Eğimleri hesapla.<div class="formula">d<sub>M</sub> = <span class="frac"><span>40</span><span>10</span></span></div>
+<ol><li>
+<p>Grafikte dikey eksen gram, yatay eksen cm³. Özkütle d=m/V'dir. M için 40 g ve 10 cm³, L için 40 g ve 40 cm³ okunuyor. Her birinin kütlesini kendi hacmine bölüyoruz.</p>
+<div class="formula">d<sub>M</sub> = <span class="frac"><span>40</span><span>10</span></span></div>
 <div class="formula">d<sub>M</sub> = 4 g/cm³</div>
 <div class="formula">d<sub>L</sub> = <span class="frac"><span>40</span><span>40</span></span></div>
-<div class="formula">d<sub>L</sub> = 1 g/cm³</div></li>
-<li>b) Grafikteki karışım:<div class="formula">d = <span class="frac"><span>40</span><span>20</span></span></div>
-<div class="formula">d = 2 g/cm³</div></li>
-<li>c) Eşit hacimlerde aritmetik ortalama alınabilir (hacimler toplanabilir kabul edilir).<div class="formula">d = <span class="frac"><span>4 + 1</span><span>2</span></span></div>
-<div class="formula">d = 2,5 g/cm³</div></li></ol>
+<div class="formula">d<sub>L</sub> = 1 g/cm³</div>
+</li>
+<li>
+<p>Grafikteki karışım doğrusunda 40 g kütleye 20 cm³ karşılık geliyor. Bu karışımın özkütlesi 40/20'dir.</p>
+<div class="formula">d = <span class="frac"><span>40</span><span>20</span></span></div>
+<div class="formula">d = 2 g/cm³</div>
+</li>
+<li>
+<p>Yeni karışım eşit hacimlidir; grafikteki karışımla aynı olmak zorunda değil. Örneğin her birinden 1 cm³ alırsak M 4 g, L 1 g olur. Toplam 5 g ve 2 cm³; bu nedenle aritmetik ortalama geçerlidir.</p>
+<div class="formula">d = <span class="frac"><span>4 + 1</span><span>2</span></span></div>
+<div class="formula">d = 2,5 g/cm³</div>
+</li></ol>
 <p class="answer">Cevap: a) 4 ve 1 · b) 2 · c) 2,5 g/cm³</p>
 </details>
 </section>
@@ -130,14 +188,23 @@ svg {display:block;margin:16px auto}
 <p>Özkütleleri 0,75 ve 2,25 g/cm³ olan iki sıvı eşit hacimde karıştırılıyor. 120 g karışımda ikinci sıvı kaç gramdır?</p>
 
 <details><summary>Adım adım çözümü göster</summary>
-<ol><li>Eşit hacimlerde karışım özkütlesi:<div class="formula">d = <span class="frac"><span>0,75 + 2,25</span><span>2</span></span></div>
-<div class="formula">d = 1,5 g/cm³</div></li>
-<li>Toplam hacim:<div class="formula">V = <span class="frac"><span>120</span><span>1,5</span></span></div>
-<div class="formula">V = 80 cm³</div></li>
-<li>İkinci sıvı toplam hacmin yarısıdır.<div class="formula">V₂ = <span class="frac"><span>80</span><span>2</span></span></div>
+<ol><li>
+<p>Eşit hacim, eşit kütle demek değildir. Her sıvıdan 1 cm³ alsak toplam kütle 0,75+2,25=3 g, toplam hacim 2 cm³ olur. Böylece karışım özkütlesini buluruz.</p>
+<div class="formula">d = <span class="frac"><span>0,75 + 2,25</span><span>2</span></span></div>
+<div class="formula">d = 1,5 g/cm³</div>
+</li>
+<li>
+<p>d=m/V denkleminden V=m/d çıkar. Soruda toplam kütle 120 g, az önce bulduğumuz özkütle 1,5 g/cm³. 120'yi 1,5'e bölerek toplam hacmi buluyoruz.</p>
+<div class="formula">V = <span class="frac"><span>120</span><span>1,5</span></span></div>
+<div class="formula">V = 80 cm³</div>
+</li>
+<li>
+<p>İki sıvının hacimleri eşit olduğundan ikinci sıvı 80/2=40 cm³ yer kaplar. Kütle için m=d×V kullanıyoruz. İkinci sıvının kendi özkütlesi 2,25'tir; karışımın 1,5 değerini kullanmıyoruz.</p>
+<div class="formula">V₂ = <span class="frac"><span>80</span><span>2</span></span></div>
 <div class="formula">V₂ = 40 cm³</div>
 <div class="formula">m₂ = 2,25 × 40</div>
-<div class="formula">m₂ = 90 g</div></li></ol>
+<div class="formula">m₂ = 90 g</div>
+</li></ol>
 <p class="answer">Cevap: 90 g</p>
 </details>
 </section>
@@ -146,20 +213,29 @@ svg {display:block;margin:16px auto}
 <p>60 cm³ hacimli kabın 2/3'ü X, kalanı Y sıvısıyla dolduruluyor. Grafiğe göre kabın kütlesi kaç gram artar?</p>
 <svg viewBox="0 0 340 220" role="img" aria-label="Kütle hacim grafiği" fill="none" stroke="currentColor" style="width:100%;max-width:420px"><path d="M40 180V15 M40 180H310"/><g fill="currentColor" stroke="none" font-size="12"><text x="42" y="12">Kütle (g)</text><text x="235" y="212">Hacim (cm³)</text><text x="25" y="195">0</text></g><path d="M40 180L113.84615384615384 41.53846153846155"/><path d="M40 41.53846153846155H113.84615384615384V180" stroke-dasharray="3 4" opacity=".5"/><g fill="currentColor" stroke="none" font-size="12"><text x="118.84615384615384" y="36.53846153846155">X</text><text x="113.84615384615384" y="195">80</text><text x="8" y="45.53846153846155">240</text></g><path d="M40 180L261.53846153846155 110.76923076923077"/><path d="M40 110.76923076923077H261.53846153846155V180" stroke-dasharray="3 4" opacity=".5"/><g fill="currentColor" stroke="none" font-size="12"><text x="266.53846153846155" y="105.76923076923077">Y</text><text x="261.53846153846155" y="195">240</text><text x="8" y="114.76923076923077">120</text></g></svg>
 <details><summary>Adım adım çözümü göster</summary>
-<ol><li>Grafikten özkütleleri bul.<div class="formula">d<sub>X</sub> = <span class="frac"><span>240</span><span>80</span></span></div>
+<ol><li>
+<p>Grafikte X için 240 g kütleye 80 cm³, Y için 120 g kütleye 240 cm³ karşılık geliyor. d=m/V ile her sıvının bir cm³ başına kütlesini hesaplıyoruz.</p>
+<div class="formula">d<sub>X</sub> = <span class="frac"><span>240</span><span>80</span></span></div>
 <div class="formula">d<sub>X</sub> = 3 g/cm³</div>
 <div class="formula">d<sub>Y</sub> = <span class="frac"><span>120</span><span>240</span></span></div>
-<div class="formula">d<sub>Y</sub> = 0,5 g/cm³</div></li>
-<li>Hacimleri hesapla.<div class="formula">V<sub>X</sub> = 60 × <span class="frac"><span>2</span><span>3</span></span></div>
+<div class="formula">d<sub>Y</sub> = 0,5 g/cm³</div>
+</li>
+<li>
+<p>Kabın tamamı 60 cm³. Üç eşit parçaya bölersek her biri 20 cm³; iki parçası X, kalan bir parçası Y. Bu yüzden X 40, Y 20 cm³.</p>
+<div class="formula">V<sub>X</sub> = 60 × <span class="frac"><span>2</span><span>3</span></span></div>
 <div class="formula">V<sub>X</sub> = 40 cm³</div>
 <div class="formula">V<sub>Y</sub> = 60 − 40</div>
-<div class="formula">V<sub>Y</sub> = 20 cm³</div></li>
-<li>Kütleleri topla.<div class="formula">m<sub>X</sub> = 3 × 40</div>
+<div class="formula">V<sub>Y</sub> = 20 cm³</div>
+</li>
+<li>
+<p>m=d×V ile her sıvının kütlesini kendi özkütlesinden hesaplıyoruz. Kabın boş kütlesi sorulmuyor; artış sadece eklenen iki sıvının toplam kütlesidir.</p>
+<div class="formula">m<sub>X</sub> = 3 × 40</div>
 <div class="formula">m<sub>X</sub> = 120 g</div>
 <div class="formula">m<sub>Y</sub> = 0,5 × 20</div>
 <div class="formula">m<sub>Y</sub> = 10 g</div>
 <div class="formula">m = 120 + 10</div>
-<div class="formula">m = 130 g</div></li></ol>
+<div class="formula">m = 130 g</div>
+</li></ol>
 <p class="answer">Cevap: 130 g</p>
 </details>
 </section>
